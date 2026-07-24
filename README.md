@@ -1,26 +1,47 @@
-# Artículo sobre matrimonios y divorcios
+# Matrimonios y divorcios en Ecuador
 
-Esta carpeta conserva el borrador recibido y documenta su revisión editorial,
-metodológica y técnica antes de incorporarlo al sitio de El Quantificador.
+## Overview
 
-## Archivos
+This repository rebuilds the 2014 marriage cohort analysis from the Ecuador REMD files with a cleaner, reproducible workflow. The goal is to rebuild the linkage, the charts, and the survival analysis from code rather than from one long article file.
 
-- `Draft_Articulo3_LIDE_REMD_original.Rmd`: copia sin modificaciones del archivo
-  entregado por Christian Javier Salas Márquez.
-- `REVISION.md`: hallazgos de la revisión con la skill `el-quanti-voice` y de la
-  auditoría general del análisis.
-- `REPRODUCIBILIDAD.md`: requisitos y estructura propuesta para convertir el
-  análisis en un proyecto reproducible.
+## How to Replicate
 
-## Estado
+1. Clone the repository.
+2. Open the project from the repository root.
+3. Run `MASTER.R`.
 
-El artículo **no está listo para publicación**. Antes de editar la prosa o moverlo
-a `content/post/`, se debe corregir y validar el enlace entre los registros de
-matrimonios y divorcios. El resultado principal puede cambiar después de esa
-corrección.
+The pipeline downloads the required REMD files, prepares an analysis-ready cohort, and exports tables and graphs.
 
-## Integridad del original
+## Current Scope
 
-El archivo terminado en `_original.Rmd` debe permanecer sin cambios. Las futuras
-versiones corregidas deben guardarse con otro nombre para conservar la trazabilidad.
+- Cohort: marriages registered in 2014.
+- Follow-up window: divorces observed from 2014 to 2019.
+- Core outputs:
+  - linkage audit tables;
+  - descriptive charts for the 2014 cohort;
+  - Kaplan-Meier curves with full y-axis and confidence bands;
+  - simple group comparisons and Cox models for selected covariates.
 
+## Software & Versions
+
+- R 4.5.x
+- Packages used in the scripts are installed automatically if missing.
+
+## Data Access
+
+The raw files come from the public repository linked in the original draft by Christian Salas. This repository does not commit raw `.sav` files by default. Instead, the cleaning pipeline downloads them into `data/raw/`.
+
+## Repository Map
+
+- `Draft_Articulo3_LIDE_REMD_original.Rmd`: original source draft.
+- `REVISION.md`: editorial and technical review of the original draft.
+- `REPRODUCIBILIDAD.md`: reproducibility audit and recommendations.
+- `MASTER.R`: single entry point for the full rebuild.
+- `code/`: data preparation and analysis scripts.
+- `data/`: raw, intermediate, and final datasets.
+- `outputs/`: exported figures and tables.
+- `documentation/`: notes on variables, assumptions, and source structure.
+
+## Important Limitation
+
+The original linkage relies on registration-side marriage records and divorce-side marriage fields that may not line up perfectly. This rebuild makes that limitation explicit and reports linkage rates so the final results stay proportional to what the data can actually support.
