@@ -1,0 +1,16 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+renv/library/
+renv/staging/
+data/raw/*
+data/intermediate/*
+data/final/*
+outputs/graphs/*
+outputs/tables/*
+!data/raw/README.md
+!data/intermediate/README.md
+!data/final/README.md
+!outputs/graphs/README.md
+!outputs/tables/README.md
