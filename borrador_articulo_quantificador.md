@@ -1,95 +1,95 @@
 ---
-title: "El 94,4% de los matrimonios de 2014 no se enlazó con un divorcio en los cinco años siguientes"
+title: "La mayoría de los matrimonios de 2014 no aparece entre los divorcios enlazados hasta 2019"
 date: "[pendiente]"
 slug: "[pendiente]"
 authors:
   - christian-salas
 categories:
-  - "[pendiente]"
+  - Valores y comportamiento
 tags:
   - matrimonios
   - divorcios
-  - ecuador
-  - inec
-  - remd
-description: "Christian Salas reconstruye la cohorte de matrimonios inscritos en 2014 y muestra que 94,4% no se enlazó con un divorcio registrado en los cinco años siguientes, con límites importantes por la calidad del emparejamiento administrativo."
+  - Ecuador
+  - INEC
+  - REMD
+description: "Christian Salas reconstruye el seguimiento de los matrimonios inscritos en Ecuador durante 2014 y examina qué parte aparece en los registros de divorcio hasta 2019, junto con los límites del emparejamiento administrativo."
 thumbnail: "[pendiente]"
 images:
   - "[pendiente]"
 edition: "[pendiente]"
 ---
 
-*En esta entrega, Christian Salas reconstruye el seguimiento de los matrimonios inscritos en Ecuador durante 2014 con los registros de divorcio observados entre 2014 y 2019. La pregunta es concreta: qué parte de esa cohorte aparece luego asociada con un divorcio en los datos del INEC. El resultado principal es que 94,4% de los matrimonios analizados llegó a cinco años sin un divorcio enlazado. 
+*En esta entrega, Christian Salas reconstruye el seguimiento de los matrimonios inscritos en Ecuador durante 2014 y busca esos mismos registros entre los divorcios observados hasta 2019. El ejercicio permite describir qué parte de la cohorte aparece luego asociada con un divorcio, pero también muestra cuánto depende el resultado de la calidad del enlace entre bases administrativas.*
 
-# El enlace identifica 3.336 divorcios entre 60.103 matrimonios
+# Seguimos 60.103 matrimonios durante el periodo 2014-2019
 
-Los registros administrativos permiten seguir a una cohorte concreta: los matrimonios inscritos en 2014. A partir de ahí, el ejercicio empareja esos matrimonios con divorcios registrados entre 2014 y 2019. La palabra clave es empareja: el análisis no observa a las parejas directamente año tras año. Enlaza registros que fueron levantados en momentos distintos.
+¿Qué parte de los matrimonios registrados en un año aparece después en los registros de divorcio? Para aproximarme a esa pregunta, sigo la cohorte de matrimonios inscritos en Ecuador durante 2014 y la comparo con los divorcios registrados entre 2014 y 2019 por el Instituto Nacional de Estadística y Censos (INEC).
 
-Después de depurar casos con problemas de llave y retirar emparejamientos ambiguos, la cohorte analítica queda en 60.103 matrimonios. De ese grupo, 3.336 aparecen asociados con un divorcio inscrito entre 2014 y 2019. Eso equivale a una proporción de 94,4% sin divorcio enlazado al cabo de cinco años.
+El análisis comienza con 60.328 matrimonios. Después de retirar registros sin las fechas necesarias y llaves que no identifican un caso de manera única, la cohorte analítica queda en 60.103. Dentro de ella, 3.336 matrimonios se enlazan con un divorcio registrado durante el periodo estudiado. En la estimación actual, 94,4% llega al cierre del seguimiento sin un divorcio enlazado.
 
-En el análisis de supervivencia, esa proporción se llama supervivencia porque mide cuántas unidades siguen sin registrar el evento observado. En este artículo, el evento es un divorcio que puede enlazarse de vuelta con un matrimonio de 2014. La palabra funciona aquí como una medida estadística basada en registros, no como una evaluación social o afectiva de la relación.
+Esta última expresión es importante. El análisis no observa directamente si una pareja continuó junta. Un matrimonio puede aparecer sin divorcio enlazado porque no se divorció durante el periodo, porque el divorcio quedó fuera de los años cubiertos o porque los dos registros no pudieron emparejarse. La cifra de 94,4% describe el resultado del enlace administrativo disponible y no debe interpretarse como una medida exacta de cuántos matrimonios permanecieron unidos.
+
+El gráfico 1 muestra cómo cambia esa proporción durante los cinco años considerados. El método se conoce como Kaplan-Meier y calcula qué parte de la cohorte sigue sin registrar el evento analizado conforme avanza el seguimiento. Aquí, el evento es un divorcio que puede enlazarse con uno de los matrimonios de 2014. La palabra supervivencia pertenece al método estadístico y no evalúa la calidad social o afectiva de una relación.
 
 *Gráfico 1: Proporción de matrimonios de 2014 sin divorcio enlazado*
 
-![Gráfico 1](outputs/graphs/fig_km_overall.png)
+![Proporción de matrimonios inscritos en 2014 que permanece sin un divorcio enlazado durante el seguimiento](outputs/graphs/fig_km_overall.png)
 
-*Fuente: REMD 2014-2019, INEC. Elaboración propia. La curva resume la proporción de matrimonios de la cohorte que sigue sin un divorcio enlazado conforme pasan los años.*
+*Fuente: Registro Estadístico de Matrimonios y Divorcios (REMD) 2014-2019, INEC. Elaboración propia. Nota: la curva corresponde a la cohorte analítica de 60.103 matrimonios con llaves completas y no ambiguas. “Sin divorcio enlazado” indica que el procedimiento no encontró un registro de divorcio asociado dentro del periodo.*
 
-# La cobertura del emparejamiento cambia entre años
+# El resultado depende de cuánto logra enlazar cada año
 
-El punto metodológico más importante está en la calidad del enlace. Para unir matrimonios y divorcios, el análisis usa una llave construida con la fecha de matrimonio, la fecha de nacimiento del hombre y la fecha de nacimiento de la mujer. Esa llave permite buscar el mismo matrimonio en dos bases administrativas distintas, pero también deja fuera casos cuando falta información, cuando hay duplicados o cuando dos registros no calzan de forma única.
+Para buscar el mismo matrimonio en las bases de divorcio construyo una llave con tres componentes: una fecha asociada con el matrimonio y las fechas de nacimiento de ambas personas. El procedimiento excluye registros incompletos y casos en los que la llave se repite, pero conserva una limitación decisiva: la base de matrimonios aporta la fecha de inscripción, mientras que las bases de divorcio reportan la fecha de celebración del matrimonio. Ambos campos se refieren al mismo vínculo, aunque no miden necesariamente el mismo momento.
 
-De los 60.328 matrimonios originalmente inscritos en 2014, 60.170 tienen las fechas necesarias para construir la llave. Luego, al retirar llaves duplicadas o ambiguas, la cohorte analítica queda en 60.103 casos. Del lado de matrimonios, la pérdida es pequeña. El lado más delicado está en los divorcios.
+Esta diferencia puede impedir el enlace incluso cuando el divorcio pertenece realmente a la cohorte. En la práctica, un divorcio que no encuentra pareja en la base de matrimonios queda fuera del conteo de eventos. Por esa razón, los enlaces fallidos pueden elevar la proporción estimada sin divorcio enlazado.
 
-Entre los divorcios que declaran matrimonio en 2014 y tienen una llave utilizable, la tasa de emparejamiento alcanza 41,3% para los divorcios inscritos en 2014, 74,4% en 2015, 78,2% en 2016, 80,1% en 2017, 83,2% en 2018 y 83,3% en 2019. La cifra de 2014 debe leerse con especial cuidado porque el denominador es muy pequeño: son apenas 46 divorcios candidatos. A partir de 2015, la cobertura se estabiliza cerca de cuatro de cada cinco casos utilizables.
+El gráfico 2 permite dimensionar el problema. Entre los divorcios que declaran un matrimonio celebrado en 2014 y tienen una llave utilizable, el emparejamiento alcanza 41,3% en 2014, 74,4% en 2015, 78,2% en 2016, 80,1% en 2017, 83,2% en 2018 y 83,3% en 2019. El primer porcentaje se calcula sobre apenas 46 divorcios candidatos, por lo que debe leerse con especial cuidado. Desde 2015, el procedimiento logra enlazar aproximadamente entre tres cuartas partes y cuatro quintas partes de los registros utilizables.
 
-Eso cambia la forma correcta de leer el resultado principal. El artículo no responde a la pregunta amplia de si un matrimonio “duró” en sentido social. Responde a una pregunta más estrecha y verificable: qué parte de la cohorte de matrimonios inscritos en 2014 llegó a cinco años sin un divorcio registrado que además pudiera enlazarse de forma confiable con el registro original.
+*Gráfico 2: Emparejamiento de divorcios candidatos por año de registro*
 
-*Gráfico 2: Emparejamiento de divorcios candidatos por año de divorcio*
+![Proporción de divorcios candidatos que logra emparejarse con un matrimonio de la cohorte, por año](outputs/graphs/fig_linkage_rate_by_divorce_year.png)
 
-![Gráfico 2](outputs/graphs/fig_linkage_rate_by_divorce_year.png)
+*Fuente: REMD 2014-2019, INEC. Elaboración propia. Nota: el denominador incluye divorcios que declaran un matrimonio en 2014 y cuentan con los componentes necesarios para construir la llave. La tasa indica qué proporción se enlaza con una llave elegible de la cohorte.*
 
-*Fuente: REMD 2014-2019, INEC. Elaboración propia. La tasa se calcula sobre divorcios que declaran matrimonio en 2014 y tienen una llave utilizable.*
+La cobertura incompleta cambia la pregunta que el artículo puede responder. Los resultados permiten saber cuántos matrimonios de la cohorte no tienen un divorcio registrado que el procedimiento haya podido enlazar. Todavía no permiten estimar con precisión cuántas parejas continuaron casadas ni cuántos divorcios reales quedaron sin identificar.
 
 # Los hijos reconocidos marcan la mayor diferencia descriptiva
 
-Una vez fijado ese límite, se puede mirar cómo cambia la proporción sin divorcio enlazado entre grupos. La diferencia más visible aparece en los hijos reconocidos al momento del matrimonio.
+Con ese límite presente, comparo la proporción sin divorcio enlazado entre distintos grupos. La diferencia más amplia aparece según el número de hijos reconocidos al momento de inscribir el matrimonio.
 
-Entre los matrimonios de la cohorte con 0 hijos reconocidos, la proporción sin divorcio enlazado a cinco años es de 93,6%. En los matrimonios con 1 hijo sube a 95,0%. Con 2 hijos llega a 97,6%. Con 3 hijos alcanza 98,0%. Entre quienes registran 4 o más hijos, la estimación sube a 99,3%.
+Entre los matrimonios con 0 hijos reconocidos, 93,6% permanece sin un divorcio enlazado al final del seguimiento. La estimación sube a 95,0% con 1 hijo, 97,6% con 2 hijos, 98,0% con 3 hijos y 99,3% con 4 o más hijos.
 
-La lectura prudente es que, dentro de esta cohorte, los matrimonios que llegan al registro con hijos reconocidos aparecen menos frecuentemente en el registro de divorcios durante los cinco años siguientes. Eso no demuestra que los hijos “protejan” al matrimonio. También puede reflejar diferencias de edad, selección previa o trayectorias familiares distintas. Lo que sí muestra el dato es que la separación entre grupos es grande frente a las demás comparaciones del artículo.
+Dentro de esta cohorte, los matrimonios inscritos con hijos reconocidos aparecen con menor frecuencia en los registros de divorcio enlazados durante los años siguientes. La comparación describe una asociación y no demuestra que tener hijos reduzca el riesgo de divorcio. Los grupos también pueden diferir en edad, duración previa de la relación, situación económica y otras trayectorias familiares que este análisis no identifica por completo.
 
-El gráfico 3 junta las estimaciones a cinco años para las tres comparaciones principales. Esta forma ayuda a ver la magnitud de las brechas sin obligar al lector a comparar varias curvas muy parecidas entre sí.
+El gráfico 3 reúne esta comparación con las diferencias por nacionalidad y antecedente de divorcio. Los puntos muestran la estimación de cada grupo y las líneas representan su intervalo de confianza de 95%, es decir, el rango de valores compatible con la información observada y el método utilizado.
 
-*Gráfico 3: Proporción sin divorcio enlazado a cinco años, por grupo*
+*Gráfico 3: Proporción sin divorcio enlazado al final del seguimiento, por grupo*
 
-![Gráfico 3](outputs/graphs/fig_five_year_estimates.png)
+![Estimaciones de la proporción sin divorcio enlazado según hijos reconocidos, nacionalidad y antecedente de divorcio](outputs/graphs/fig_five_year_estimates.png)
 
-*Fuente: REMD 2014-2019, INEC. Elaboración propia. Las estimaciones corresponden a matrimonios inscritos en 2014 y seguidos hasta cinco años mediante divorcios enlazados en el registro.*
+*Fuente: REMD 2014-2019, INEC. Elaboración propia. Nota: las estimaciones corresponden a matrimonios inscritos en 2014 y a divorcios enlazados hasta 2019. Las líneas muestran intervalos de confianza de 95%. Los grupos se definen con la información registrada al momento del matrimonio.*
 
-# La brecha por nacionalidad es pequeña y debe leerse con cautela
+# La diferencia por nacionalidad se reduce después del ajuste
 
-Otra diferencia aparece al comparar parejas de misma nacionalidad con parejas de distinta nacionalidad. El contraste es bastante más pequeño que el de hijos reconocidos.
+En la cohorte analítica, 58.940 matrimonios corresponden a parejas de la misma nacionalidad y 1.163 a parejas de distinta nacionalidad. Al final del seguimiento, la proporción sin divorcio enlazado es de 94,5% para el primer grupo y de 92,3% para el segundo. La diferencia descriptiva llega a 2,2 puntos porcentuales.
 
-En la cohorte analítica, 58.940 matrimonios corresponden a parejas de misma nacionalidad y 1.163 a parejas de distinta nacionalidad. A cinco años, la proporción sin divorcio enlazado es de 94,5% para las primeras y de 92,3% para las segundas. La brecha es de 2,2 puntos porcentuales.
-
-Esa distancia no basta para explicar por qué ocurre. Puede estar asociada con edad, migración, composición socioeconómica, diferencias en trayectorias familiares o incluso con la estabilidad administrativa del propio registro. Además, cuando se ajusta por hijos reconocidos, divorcio previo y diferencia de edad, el modelo ya no deja una señal clara para nacionalidad: la estimación es compatible tanto con una brecha pequeña como con ausencia de diferencia estadística. Por eso, conviene tratar este resultado como una pista descriptiva, no como una conclusión fuerte sobre parejas binacionales.
+Esa distancia no explica por qué los grupos difieren. Puede relacionarse con edad, migración, composición socioeconómica, trayectorias familiares o con la estabilidad del propio registro. Cuando el modelo considera al mismo tiempo los hijos reconocidos, el antecedente de divorcio y la diferencia de edad, la nacionalidad deja de mostrar una asociación estadísticamente clara. La evidencia ajustada es compatible tanto con una diferencia pequeña como con la ausencia de una diferencia entre ambos grupos.
 
 # Un divorcio previo coincide con más divorcios enlazados
 
-El patrón más intuitivo del artículo aparece cuando se comparan parejas en las que al menos una persona ya había estado divorciada con parejas donde ninguna lo había estado. En este caso, la brecha vuelve a ser clara.
+La segunda diferencia clara aparece en el estado civil anterior. La cohorte incluye 8.866 matrimonios en los que al menos una persona ya había estado divorciada. En ese grupo, 91,9% permanece sin un divorcio enlazado al final del seguimiento. La estimación llega a 94,9% entre los 50.558 matrimonios donde ninguna persona reportó un divorcio previo.
 
-Dentro de la cohorte, 8.866 matrimonios incluyen al menos una persona divorciada previamente. En ese grupo, la proporción sin divorcio enlazado a cinco años es de 91,9%. Entre los 50.558 matrimonios donde ninguna persona reporta un divorcio previo, la estimación sube a 94,9%.
+El antecedente de divorcio coincide con una mayor presencia en los registros enlazados durante el periodo. También puede resumir otras diferencias en edad, experiencia de pareja o trayectoria familiar. El análisis identifica una asociación dentro de la cohorte, pero no permite atribuirle una causa por sí sola.
 
-Aquí también conviene mantener la cautela. Un antecedente de divorcio puede condensar muchas otras diferencias de trayectoria vital. El registro muestra que ese grupo vuelve a aparecer con mayor frecuencia entre los divorcios observados en el quinquenio, pero no permite aislar una causa por sí solo.
+# La calidad del registro define lo que podemos aprender
 
-# La calidad del registro define el alcance del resultado
+La reconstrucción deja tres resultados principales. Primero, 3.336 de los 60.103 matrimonios de la cohorte analítica se enlazan con un divorcio registrado entre 2014 y 2019. Segundo, las diferencias descriptivas más amplias aparecen según los hijos reconocidos y el antecedente de divorcio. Tercero, todas estas estimaciones dependen de un enlace que deja sin emparejar una parte de los divorcios candidatos.
 
-La reconstrucción deja tres ideas principales. La primera es que la mayoría de matrimonios inscritos en 2014 llegó a cinco años sin un divorcio enlazado en los registros disponibles. La segunda es que las diferencias más claras aparecen por hijos reconocidos y por antecedente de divorcio. La tercera es que todo el resultado depende de una infraestructura administrativa que todavía no permite enlazar todos los divorcios candidatos.
+La principal tarea pendiente es construir una llave con campos que tengan el mismo significado en las bases de matrimonios y divorcios, y luego volver a calcular los resultados. También conviene presentar escenarios que muestren cuánto cambiaría la cifra central si una parte de los divorcios no enlazados perteneciera realmente a la cohorte. Esas comprobaciones permitirían saber si el 94,4% se mantiene o si depende demasiado de la forma actual de emparejar los registros.
 
-Ese último punto importa tanto como los porcentajes. Si el país quiere entender mejor la dinámica familiar, no basta con publicar tablas finales. Hace falta que los registros administrativos sean más trazables, más estables entre años y más fáciles de auditar. Sin eso, el análisis cuantitativo termina condicionado por problemas de emparejamiento que podrían reducirse desde el diseño del dato.
+El ejercicio también señala una necesidad pública más amplia. Los registros administrativos pueden ayudar a estudiar cambios familiares que una encuesta aislada difícilmente captura. Para aprovecharlos, el país necesita variables estables entre años, definiciones comparables y mecanismos de enlace que puedan auditarse sin ambigüedad.
 
-Este artículo no pretende decir qué matrimonios duran más en sentido amplio, ni explicar por qué unas parejas se divorcian y otras no. Lo que sí ofrece es una lectura precisa de lo que los datos permiten afirmar hoy: qué parte de la cohorte de matrimonios inscritos en 2014 llegó a cinco años sin un divorcio registrado y enlazable, y qué diferencias descriptivas aparecen dentro de ese seguimiento.
+Por ahora, estos datos permiten describir matrimonios sin un divorcio registrado y enlazado durante el periodo. Las separaciones sin trámite legal, los divorcios fuera del seguimiento y los eventos que el procedimiento no logra emparejar permanecen fuera del alcance del análisis.
 
-*Este borrador se elaboró a partir de una reconstrucción reproducible de la cohorte de matrimonios de 2014 y de los registros de divorcio entre 2014 y 2019. Los datos procesados, tablas y gráficos del análisis están disponibles en este repositorio.*
+*Este borrador se elaboró con los registros REMD del INEC para matrimonios inscritos en 2014 y divorcios registrados entre 2014 y 2019. El código, los datos procesados, las tablas y los gráficos utilizados en el análisis están disponibles en este repositorio.*
 
