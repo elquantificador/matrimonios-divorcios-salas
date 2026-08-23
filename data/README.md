@@ -12,7 +12,7 @@ This folder stores the data pipeline from untouched source files to analysis-rea
 
 ## Naming Convention
 
-Use descriptive file names tied to their role in the pipeline, such as `remd_divorcios_2017_standardized.rds` or `cohort_2014_final.rds`.
+Use descriptive file names tied to their role in the pipeline, such as `remd_divorcios_2025_standardized.rds` or `cohort_2020_final.rds`.
 
 ## Dependencies
 

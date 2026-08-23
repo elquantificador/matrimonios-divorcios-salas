@@ -1,2 +1,2 @@
-marriages,matched_divorces,matched_share,median_male_age,median_female_age
-60103,3336,0.05550471690265045,28,25
+marriages,linked_divorces,linked_divorce_share,median_age_1,median_age_2
+34990,1714,0.04898542440697342,30,28

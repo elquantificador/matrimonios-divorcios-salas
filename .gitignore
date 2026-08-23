@@ -14,3 +14,8 @@ outputs/tables/*
 !data/final/README.md
 !outputs/graphs/README.md
 !outputs/tables/README.md
+!outputs/graphs/fig_age_hex_2020_cohort.png
+!outputs/graphs/fig_linked_divorces_by_year.png
+!outputs/tables/tab_linkage_collisions.csv
+!outputs/tables/tab_linkage_strategy_summary.csv
+!outputs/tables/tab_overall_survival.csv

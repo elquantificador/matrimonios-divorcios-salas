@@ -7,6 +7,7 @@
 # ============================================================
 
 # 0. Setup ----
+# set.seed(42)
 library(ggplot2)
 library(scales)
 
@@ -53,19 +54,25 @@ quanti_theme <- function(base_size = 12) {
     )
 }
 
-quanti_table_theme <- function(base_size = 10.5) {
-  theme_minimal(base_size = base_size, base_family = "sans") +
-    theme(
-      plot.title = element_blank(),
-      axis.title = element_blank(),
-      axis.text.x = element_text(colour = quanti_cols[["ink"]]),
-      axis.text.y = element_text(colour = quanti_cols[["ink"]]),
-      panel.grid.minor = element_blank(),
-      panel.grid.major.x = element_blank(),
-      panel.grid.major.y = element_line(colour = quanti_cols[["grid"]], linewidth = 0.35),
-      strip.background = element_blank(),
-      strip.text = element_blank(),
-      plot.background = element_rect(fill = "white", colour = NA),
-      panel.background = element_rect(fill = "white", colour = NA)
-    )
-}
+quanti_risk_table_theme <- theme_minimal(
+  base_size = 10.5,
+  base_family = "sans"
+) +
+  theme(
+    plot.title = element_blank(),
+    axis.title = element_blank(),
+    axis.text.x = element_text(colour = quanti_cols[["ink"]]),
+    axis.text.y = element_text(colour = quanti_cols[["ink"]]),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_line(
+      colour = quanti_cols[["grid"]],
+      linewidth = 0.35
+    ),
+    strip.background = element_blank(),
+    strip.text = element_blank(),
+    plot.background = element_rect(fill = "white", colour = NA),
+    panel.background = element_rect(fill = "white", colour = NA)
+  )
+
+invisible(sessionInfo())

@@ -7,6 +7,13 @@
 # ============================================================
 
 # 0. Setup ----
+# set.seed(42)
+utf8_locale <- Sys.setlocale("LC_CTYPE", ".UTF-8")
+
+if (is.na(utf8_locale) || !nzchar(utf8_locale)) {
+  stop("R could not activate a UTF-8 locale.", call. = FALSE)
+}
+
 required_packages <- c(
   "here",
   "dplyr",
@@ -15,21 +22,27 @@ required_packages <- c(
   "stringr",
   "forcats",
   "haven",
+  "lubridate",
   "ggplot2",
-  "hexbin",
+  "ggpointdensity",
   "survival",
   "survminer",
-  "broom",
   "tibble"
 )
 
 missing_packages <- required_packages[!vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)]
 
 if (length(missing_packages) > 0) {
-  install.packages(missing_packages, repos = "https://cloud.r-project.org")
+  stop(
+    sprintf(
+      "Missing R packages: %s. Install them before running MASTER.R.",
+      paste(missing_packages, collapse = ", ")
+    ),
+    call. = FALSE
+  )
 }
 
-invisible(lapply(required_packages, library, character.only = TRUE))
+purrr::walk(required_packages, library, character.only = TRUE)
 
 path_raw <- here::here("data", "raw")
 path_intermediate <- here::here("data", "intermediate")
@@ -45,15 +58,39 @@ dir.create(path_graphs, recursive = TRUE, showWarnings = FALSE)
 dir.create(path_tables, recursive = TRUE, showWarnings = FALSE)
 dir.create(path_docs, recursive = TRUE, showWarnings = FALSE)
 
-# 1. Load Data ----
-source(here::here("code", "cleaning", "01_download_raw_data.R"))
+# 1. Acquire inputs ----
+source(
+  here::here("code", "cleaning", "01_download_raw_data.R"),
+  encoding = "UTF-8"
+)
 
-# 2. Clean / Transform ----
-source(here::here("code", "cleaning", "02_build_cohort.R"))
+# 2. Check inputs ----
+source(
+  here::here("code", "cleaning", "00_check.R"),
+  encoding = "UTF-8"
+)
 
-# 3. Analysis ----
-source(here::here("code", "analysis", "01_descriptive_outputs.R"))
-source(here::here("code", "analysis", "02_survival_outputs.R"))
+# 3. Clean / Transform ----
+source(
+  here::here("code", "cleaning", "02_build_cohort.R"),
+  encoding = "UTF-8"
+)
 
-# 4. Export ----
+# 4. Analysis ----
+source(
+  here::here("code", "analysis", "01_descriptive_outputs.R"),
+  encoding = "UTF-8"
+)
+source(
+  here::here("code", "analysis", "02_survival_outputs.R"),
+  encoding = "UTF-8"
+)
+
+# 5. Export ----
+writeLines(
+  capture.output(sessionInfo()),
+  here::here("outputs", "tables", "session_info.txt")
+)
+
 message("Rebuild completed. Review outputs/tables and outputs/graphs.")
+invisible(sessionInfo())

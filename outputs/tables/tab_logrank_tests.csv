@@ -1,3 +1,4 @@
 comparison,chisq,df,p_value
-same_nationality,11.054960144458708,1,8.845024720099959e-4
-children_group,268.5799360774288,4,0
+same_nationality,0.06971091802002587,1,0.7917581487639946
+children_group,164.94755836391008,4,0
+either_previously_divorced,79.81020139230506,1,0

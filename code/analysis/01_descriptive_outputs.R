@@ -1,78 +1,118 @@
 # ============================================================
 # Descriptive outputs
-# Author: OpenAI Codex
+# Author: El Quantificador
 # Purpose: Export descriptive tables and charts for the rebuilt
-#          2014 marriage cohort
+#          2020 marriage cohort
 # Inputs:  Final cohort file and linkage audit table
 # Outputs: Descriptive charts and summary tables
 # ============================================================
 
 # 0. Setup ----
+# set.seed(42)
 library(dplyr)
 library(ggplot2)
+library(ggpointdensity)
 library(readr)
 library(scales)
-source(here::here("code", "analysis", "00_plot_style.R"))
+source(
+  here::here("code", "analysis", "00_plot_style.R"),
+  encoding = "UTF-8"
+)
 
 path_final <- here::here("data", "final")
 path_graphs <- here::here("outputs", "graphs")
 path_tables <- here::here("outputs", "tables")
 
-cohort <- readRDS(file.path(path_final, "cohort_2014_final.rds"))
-linkage_audit <- readr::read_csv(file.path(path_tables, "tab_linkage_audit.csv"), show_col_types = FALSE)
+cohort <- readRDS(file.path(path_final, "cohort_2020_final.rds"))
+linkage_audit <- read_csv(
+  file.path(path_tables, "tab_linkage_audit.csv"),
+  show_col_types = FALSE
+)
 
-analysis_cohort <- cohort %>%
-  filter(analysis_eligible) %>%
-  filter(!is.na(edad_hom), !is.na(edad_muj)) %>%
-  filter(edad_hom > 0, edad_muj > 0, edad_hom < 100, edad_muj < 100)
-
-# 1. Load Data ----
-
-# 2. Clean / Transform ----
-children_summary <- cohort %>%
-  filter(analysis_eligible) %>%
-  count(children_group, event_registered_divorce, name = "n") %>%
-  mutate(children_group = if_else(is.na(children_group), "Sin categoría", children_group))
-
-linkage_audit <- linkage_audit %>%
-  mutate(
-    divorce_year = factor(divorce_year),
-    matched_label = percent(matched_share, accuracy = 0.1)
+analysis_cohort <- cohort |>
+  filter(
+    primary_link_eligible,
+    !is.na(age_1),
+    !is.na(age_2)
   )
 
-# 3. Analysis ----
-fig_age_hex <- ggplot(analysis_cohort, aes(x = edad_hom, y = edad_muj)) +
-  geom_hex(bins = 34, colour = "white", linewidth = 0.15) +
-  scale_fill_gradient(low = quanti_cols[["blue_pale"]], high = quanti_cols[["ink"]]) +
+# 1. Clean and transform ----
+children_summary <- cohort |>
+  filter(primary_link_eligible) |>
+  count(children_group, event_registered_divorce, name = "n") |>
+  mutate(
+    children_group = if_else(
+      is.na(children_group),
+      "Sin categoría",
+      children_group
+    )
+  )
+
+linkage_audit <- linkage_audit |>
+  mutate(
+    source_year = factor(source_year),
+    linked_label = label_number(big.mark = ".", decimal.mark = ",")(
+      linked_within_five_years
+    )
+  )
+
+# 2. Build figures ----
+fig_age_density <- ggplot(analysis_cohort, aes(x = age_1, y = age_2)) +
+  geom_pointdensity(size = 0.65) +
+  scale_color_gradient(
+    low = quanti_cols[["blue_pale"]],
+    high = quanti_cols[["ink"]],
+    breaks = pretty_breaks(4),
+    labels = label_number(big.mark = ".", decimal.mark = ",")
+  ) +
   scale_x_continuous(breaks = pretty_breaks(8)) +
   scale_y_continuous(breaks = pretty_breaks(8)) +
   labs(
-    title = "Edades de las parejas en la cohorte de 2014",
-    subtitle = "Cada hexágono agrupa parejas con edades parecidas",
-    x = "Edad del esposo",
-    y = "Edad de la esposa",
-    fill = "Parejas",
-    caption = "Fuente: REMD 2014, INEC. Elaboración propia."
+    title = "Edades de las parejas en la cohorte de 2020",
+    subtitle = "Cada punto es un matrimonio; el color muestra su concentración",
+    x = "Edad del contrayente 1",
+    y = "Edad del contrayente 2",
+    color = "Matrimonios cercanos",
+    caption = "Fuente: REMD 2020, INEC. Elaboración propia."
   ) +
-  quanti_theme(base_size = 12)
+  quanti_theme(base_size = 12) +
+  theme(legend.position = "right")
 
-fig_linkage <- ggplot(linkage_audit, aes(x = divorce_year, y = matched_share)) +
+fig_linked_divorces <- ggplot(
+  linkage_audit,
+  aes(x = source_year, y = linked_within_five_years)
+) +
   geom_col(width = 0.68, fill = quanti_cols[["ink"]]) +
-  geom_text(aes(label = matched_label), vjust = -0.45, size = 3.6, colour = quanti_cols[["ink"]]) +
-  scale_y_continuous(labels = percent_format(accuracy = 1), limits = c(0, 0.9), breaks = seq(0, 0.8, 0.2)) +
+  geom_text(
+    aes(label = linked_label),
+    vjust = -0.45,
+    size = 3.6,
+    colour = quanti_cols[["ink"]]
+  ) +
+  scale_y_continuous(
+    labels = label_number(big.mark = ".", decimal.mark = ","),
+    breaks = pretty_breaks(5),
+    expand = expansion(mult = c(0, 0.12))
+  ) +
   labs(
-    title = "Emparejamiento de divorcios por año de registro del divorcio",
-    subtitle = "La tasa se calcula sobre divorcios con llave utilizable y matrimonio declarado en 2014",
-    x = "Año de divorcio",
-    y = "Proporción emparejada",
-    caption = "Fuente: REMD 2014-2019, INEC. Elaboración propia."
+    title = "Divorcios enlazados por año de registro",
+    subtitle = paste(
+      "Cada matrimonio se observa durante cinco años",
+      "desde su inscripción en 2020"
+    ),
+    x = "Año de registro del divorcio",
+    y = "Divorcios enlazados",
+    caption = paste(
+      "Fuente: REMD 2020-2025, INEC. Elaboración propia.",
+      "Solo incluye enlaces únicos con fecha exacta de matrimonio."
+    )
   ) +
   quanti_theme(base_size = 12)
 
-# 4. Export ----
+# 3. Export ----
 ggsave(
-  filename = file.path(path_graphs, "fig_age_hex_2014_cohort.png"),
-  plot = fig_age_hex,
+  filename = file.path(path_graphs, "fig_age_hex_2020_cohort.png"),
+  plot = fig_age_density,
   width = 8.8,
   height = 6.6,
   dpi = 320,
@@ -80,13 +120,16 @@ ggsave(
 )
 
 ggsave(
-  filename = file.path(path_graphs, "fig_linkage_rate_by_divorce_year.png"),
-  plot = fig_linkage,
+  filename = file.path(path_graphs, "fig_linked_divorces_by_year.png"),
+  plot = fig_linked_divorces,
   width = 8.8,
   height = 5.8,
   dpi = 320,
   bg = "white"
 )
 
-write_csv(children_summary, file.path(path_tables, "tab_children_event_summary.csv"))
-
+write_csv(
+  children_summary,
+  file.path(path_tables, "tab_children_event_summary.csv")
+)
+invisible(sessionInfo())
