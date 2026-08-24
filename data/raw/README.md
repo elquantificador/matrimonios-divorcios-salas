@@ -6,7 +6,7 @@ This folder stores source files exactly as downloaded.
 
 ## Contents
 
-Expected files include the 2020 marriages file and the 2020 to 2025 divorce files used in the rebuilt cohort analysis.
+Expected files include the annual marriage and divorce files for 2015 to 2025. The full series supports the descriptive comparison; the 2020 marriage file and the 2020 to 2025 divorce files support the cohort analysis.
 
 ## Naming Convention
 

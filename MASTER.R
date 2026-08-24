@@ -85,6 +85,10 @@ source(
   here::here("code", "analysis", "02_survival_outputs.R"),
   encoding = "UTF-8"
 )
+source(
+  here::here("code", "analysis", "03_compare_cohorts.R"),
+  encoding = "UTF-8"
+)
 
 # 5. Export ----
 writeLines(

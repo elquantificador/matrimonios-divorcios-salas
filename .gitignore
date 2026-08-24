@@ -4,6 +4,7 @@
 .Rproj.user/
 renv/library/
 renv/staging/
+articulo_final_files/
 data/raw/*
 data/intermediate/*
 data/final/*
@@ -15,7 +16,17 @@ outputs/tables/*
 !outputs/graphs/README.md
 !outputs/tables/README.md
 !outputs/graphs/fig_age_hex_2020_cohort.png
-!outputs/graphs/fig_linked_divorces_by_year.png
+!outputs/graphs/fig_records_2015_2025.png
+!outputs/graphs/fig_records_2015_2025.svg
+!outputs/graphs/fig_cohort_five_year_divorce.png
+!outputs/graphs/fig_cohort_five_year_divorce.svg
+!outputs/graphs/fig_km_overall.svg
+!outputs/graphs/fig_km_children.svg
+!outputs/graphs/fig_km_prior_status.svg
+!outputs/graphs/fig_five_year_estimates.svg
 !outputs/tables/tab_linkage_collisions.csv
 !outputs/tables/tab_linkage_strategy_summary.csv
 !outputs/tables/tab_overall_survival.csv
+!outputs/tables/tab_annual_records_2015_2025.csv
+!outputs/tables/tab_cohort_five_year_divorce.csv
+!outputs/tables/tab_prepandemic_cohort_summary.csv

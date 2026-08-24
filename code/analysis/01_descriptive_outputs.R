@@ -1,33 +1,38 @@
 # ============================================================
 # Descriptive outputs
 # Author: El Quantificador
-# Purpose: Export descriptive tables and charts for the rebuilt
-#          2020 marriage cohort
-# Inputs:  Final cohort file and linkage audit table
+# Purpose: Export descriptive tables and charts for the 2015-2025
+#          REMD records and the rebuilt 2020 marriage cohort
+# Inputs:  Raw REMD files and final cohort file
 # Outputs: Descriptive charts and summary tables
 # ============================================================
 
 # 0. Setup ----
-# set.seed(42)
+age_plot_min <- 18
+age_plot_max <- 80
+age_plot_seed <- 2020
+age_trend_color <- "#c65437"
+age_trend_width <- 0.9
+set.seed(age_plot_seed)
 library(dplyr)
 library(ggplot2)
 library(ggpointdensity)
+library(haven)
+library(purrr)
 library(readr)
 library(scales)
+library(tibble)
 source(
   here::here("code", "analysis", "00_plot_style.R"),
   encoding = "UTF-8"
 )
 
 path_final <- here::here("data", "final")
+path_raw <- here::here("data", "raw")
 path_graphs <- here::here("outputs", "graphs")
 path_tables <- here::here("outputs", "tables")
 
 cohort <- readRDS(file.path(path_final, "cohort_2020_final.rds"))
-linkage_audit <- read_csv(
-  file.path(path_tables, "tab_linkage_audit.csv"),
-  show_col_types = FALSE
-)
 
 analysis_cohort <- cohort |>
   filter(
@@ -36,7 +41,67 @@ analysis_cohort <- cohort |>
     !is.na(age_2)
   )
 
+age_plot <- analysis_cohort |>
+  filter(
+    age_1 >= age_plot_min,
+    age_1 <= age_plot_max,
+    age_2 >= age_plot_min,
+    age_2 <= age_plot_max
+  )
+
 # 1. Clean and transform ----
+record_files <- bind_rows(
+  tibble(
+    year = 2015:2025,
+    record_type = "Matrimonios",
+    file = file.path(
+      path_raw,
+      paste0("remd_matrimonios_", year, ".sav")
+    )
+  ),
+  tibble(
+    year = 2015:2025,
+    record_type = "Divorcios",
+    file = file.path(
+      path_raw,
+      paste0("remd_divorcios_", year, ".sav")
+    )
+  )
+)
+
+missing_record_files <- record_files |>
+  filter(!file.exists(file))
+
+if (nrow(missing_record_files) > 0) {
+  stop(
+    "At least one 2015-2025 REMD file is missing. Run the download script first.",
+    call. = FALSE
+  )
+}
+
+annual_records <- record_files |>
+  mutate(
+    records = map_int(
+      file,
+      \(path) nrow(read_sav(path, col_select = 1))
+    ),
+    record_type = factor(
+      record_type,
+      levels = c("Matrimonios", "Divorcios")
+    )
+  ) |>
+  select(year, record_type, records)
+
+annual_labels <- annual_records |>
+  filter(year == max(year)) |>
+  mutate(
+    label = paste0(
+      record_type,
+      ": ",
+      label_number(big.mark = ".", decimal.mark = ",")(records)
+    )
+  )
+
 children_summary <- cohort |>
   filter(primary_link_eligible) |>
   count(children_group, event_registered_divorce, name = "n") |>
@@ -48,84 +113,126 @@ children_summary <- cohort |>
     )
   )
 
-linkage_audit <- linkage_audit |>
-  mutate(
-    source_year = factor(source_year),
-    linked_label = label_number(big.mark = ".", decimal.mark = ",")(
-      linked_within_five_years
-    )
-  )
-
 # 2. Build figures ----
-fig_age_density <- ggplot(analysis_cohort, aes(x = age_1, y = age_2)) +
-  geom_pointdensity(size = 0.65) +
-  scale_color_gradient(
-    low = quanti_cols[["blue_pale"]],
-    high = quanti_cols[["ink"]],
-    breaks = pretty_breaks(4),
-    labels = label_number(big.mark = ".", decimal.mark = ",")
-  ) +
-  scale_x_continuous(breaks = pretty_breaks(8)) +
-  scale_y_continuous(breaks = pretty_breaks(8)) +
-  labs(
-    title = "Edades de las parejas en la cohorte de 2020",
-    subtitle = "Cada punto es un matrimonio; el color muestra su concentración",
-    x = "Edad del contrayente 1",
-    y = "Edad del contrayente 2",
-    color = "Matrimonios cercanos",
-    caption = "Fuente: REMD 2020, INEC. Elaboración propia."
-  ) +
-  quanti_theme(base_size = 12) +
-  theme(legend.position = "right")
-
-fig_linked_divorces <- ggplot(
-  linkage_audit,
-  aes(x = source_year, y = linked_within_five_years)
+fig_annual_records <- ggplot(
+  annual_records,
+  aes(x = year, y = records, colour = record_type, group = record_type)
 ) +
-  geom_col(width = 0.68, fill = quanti_cols[["ink"]]) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 2.2) +
   geom_text(
-    aes(label = linked_label),
-    vjust = -0.45,
-    size = 3.6,
-    colour = quanti_cols[["ink"]]
+    data = annual_labels,
+    aes(label = label),
+    hjust = -0.08,
+    size = 3.8,
+    show.legend = FALSE
+  ) +
+  scale_colour_manual(
+    values = c(
+      "Matrimonios" = quanti_cols[["blue"]],
+      "Divorcios" = quanti_cols[["orange"]]
+    )
+  ) +
+  scale_x_continuous(
+    breaks = 2015:2025,
+    limits = c(2015, 2027),
+    expand = expansion(mult = c(0, 0))
   ) +
   scale_y_continuous(
     labels = label_number(big.mark = ".", decimal.mark = ","),
-    breaks = pretty_breaks(5),
-    expand = expansion(mult = c(0, 0.12))
+    breaks = pretty_breaks(6),
+    limits = c(0, NA),
+    expand = expansion(mult = c(0, 0.08))
+  ) +
+  coord_cartesian(clip = "off") +
+  labs(
+    x = "Año de registro",
+    y = "Registros"
+  ) +
+  quanti_theme(base_size = 12) +
+  theme(plot.margin = margin(8, 90, 8, 12))
+
+fig_age_density <- ggplot(age_plot, aes(x = age_1, y = age_2)) +
+  geom_pointdensity(
+    size = 0.5,
+    adjust = 0.7,
+    position = position_jitter(
+      width = 0.42,
+      height = 0.42,
+      seed = age_plot_seed
+    )
+  ) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    se = FALSE,
+    linewidth = age_trend_width,
+    colour = age_trend_color
+  ) +
+  scale_color_gradientn(
+    colours = c(
+      quanti_cols[["blue_pale"]],
+      quanti_cols[["blue_light"]],
+      quanti_cols[["blue"]],
+      quanti_cols[["ink"]]
+    ),
+    trans = "sqrt",
+    guide = "none"
+  ) +
+  scale_x_continuous(breaks = seq(20, age_plot_max, by = 10)) +
+  scale_y_continuous(breaks = seq(20, age_plot_max, by = 10)) +
+  coord_fixed(
+    xlim = c(age_plot_min, age_plot_max),
+    ylim = c(age_plot_min, age_plot_max),
+    ratio = 1,
+    expand = FALSE
   ) +
   labs(
-    title = "Divorcios enlazados por año de registro",
-    subtitle = paste(
-      "Cada matrimonio se observa durante cinco años",
-      "desde su inscripción en 2020"
-    ),
-    x = "Año de registro del divorcio",
-    y = "Divorcios enlazados",
-    caption = paste(
-      "Fuente: REMD 2020-2025, INEC. Elaboración propia.",
-      "Solo incluye enlaces únicos con fecha exacta de matrimonio."
-    )
+    x = "Edad del contrayente 1",
+    y = "Edad del contrayente 2"
   ) +
   quanti_theme(base_size = 12)
 
 # 3. Export ----
 ggsave(
+  filename = file.path(path_graphs, "fig_records_2015_2025.png"),
+  plot = fig_annual_records,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = file.path(path_graphs, "fig_records_2015_2025.svg"),
+  plot = fig_annual_records,
+  width = 10,
+  height = 6,
+  device = grDevices::svg,
+  bg = "white"
+)
+
+ggsave(
   filename = file.path(path_graphs, "fig_age_hex_2020_cohort.png"),
   plot = fig_age_density,
-  width = 8.8,
-  height = 6.6,
+  width = 8,
+  height = 7.2,
   dpi = 320,
   bg = "white"
 )
 
 ggsave(
-  filename = file.path(path_graphs, "fig_linked_divorces_by_year.png"),
-  plot = fig_linked_divorces,
-  width = 8.8,
-  height = 5.8,
-  dpi = 320,
+  filename = file.path(path_graphs, "fig_age_hex_2020_cohort.svg"),
+  plot = fig_age_density,
+  width = 8,
+  height = 7.2,
+  device = grDevices::svg,
   bg = "white"
+)
+
+write_csv(
+  annual_records,
+  file.path(path_tables, "tab_annual_records_2015_2025.csv")
 )
 
 write_csv(

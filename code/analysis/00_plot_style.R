@@ -12,49 +12,53 @@ library(ggplot2)
 library(scales)
 
 quanti_cols <- c(
-  ink = "#16354f",
-  blue = "#2f6f9f",
-  blue_mid = "#5d8fb6",
-  blue_light = "#9dbdd5",
-  blue_pale = "#e8f0f6",
-  grid = "#dbe5ec",
-  muted = "#637684"
+  ink = "#333333",
+  blue = "#2D6A9F",
+  blue_dark = "#1A3A5C",
+  blue_mid = "#5B8FB4",
+  blue_light = "#A7BED3",
+  blue_pale = "#D9E6F2",
+  orange = "#D4691E",
+  orange_dark = "#A8400A",
+  axis = "#999999",
+  muted = "#4D4D4D"
 )
 
-quanti_palette_binary <- c(quanti_cols[["ink"]], quanti_cols[["blue_light"]])
+quanti_palette_binary <- c(quanti_cols[["blue"]], quanti_cols[["orange"]])
 quanti_palette_multi <- c(
-  quanti_cols[["ink"]],
-  quanti_cols[["blue"]],
+  quanti_cols[["blue_dark"]],
+  "#2E6E98",
   quanti_cols[["blue_mid"]],
   quanti_cols[["blue_light"]],
-  "#bfd4e3"
+  quanti_cols[["blue_pale"]]
 )
 
 quanti_theme <- function(base_size = 12) {
-  theme_minimal(base_size = base_size, base_family = "sans") +
+  theme_classic(base_size = base_size, base_family = "sans") +
     theme(
+      axis.text = element_text(colour = "grey20", size = 12),
+      axis.title.x = element_text(
+        size = 12,
+        margin = margin(t = 8),
+        hjust = 0.5
+      ),
+      axis.title.y = element_text(
+        size = 12,
+        margin = margin(r = 8),
+        hjust = 0.5
+      ),
+      axis.line = element_line(colour = "grey60"),
+      legend.position = "none",
+      panel.grid = element_blank(),
+      plot.margin = margin(8, 16, 8, 12),
       plot.title.position = "plot",
       plot.caption.position = "plot",
-      plot.title = element_text(face = "bold", colour = quanti_cols[["ink"]], size = rel(1.2), margin = margin(b = 6)),
-      plot.subtitle = element_text(colour = quanti_cols[["muted"]], size = rel(0.96), margin = margin(b = 10)),
-      plot.caption = element_text(colour = quanti_cols[["muted"]], size = rel(0.82), hjust = 0, margin = margin(t = 10)),
-      axis.title = element_text(face = "bold", colour = quanti_cols[["ink"]]),
-      axis.text = element_text(colour = quanti_cols[["ink"]]),
-      panel.grid.minor = element_blank(),
-      panel.grid.major.x = element_blank(),
-      panel.grid.major.y = element_line(colour = quanti_cols[["grid"]], linewidth = 0.4),
-      axis.ticks = element_line(colour = quanti_cols[["grid"]], linewidth = 0.3),
-      legend.position = "bottom",
-      legend.title = element_blank(),
-      legend.text = element_text(colour = quanti_cols[["ink"]]),
-      legend.key.width = unit(1.3, "lines"),
-      strip.text = element_text(face = "bold", colour = quanti_cols[["ink"]]),
       plot.background = element_rect(fill = "white", colour = NA),
       panel.background = element_rect(fill = "white", colour = NA)
     )
 }
 
-quanti_risk_table_theme <- theme_minimal(
+quanti_risk_table_theme <- theme_classic(
   base_size = 10.5,
   base_family = "sans"
 ) +
@@ -63,12 +67,7 @@ quanti_risk_table_theme <- theme_minimal(
     axis.title = element_blank(),
     axis.text.x = element_text(colour = quanti_cols[["ink"]]),
     axis.text.y = element_text(colour = quanti_cols[["ink"]]),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_line(
-      colour = quanti_cols[["grid"]],
-      linewidth = 0.35
-    ),
+    panel.grid = element_blank(),
     strip.background = element_blank(),
     strip.text = element_blank(),
     plot.background = element_rect(fill = "white", colour = NA),

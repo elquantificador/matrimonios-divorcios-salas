@@ -25,6 +25,8 @@ path_final <- here::here("data", "final")
 path_graphs <- here::here("outputs", "graphs")
 path_tables <- here::here("outputs", "tables")
 FOLLOWUP_YEARS <- 5
+cumulative_divorce_limits <- c(0, 0.08)
+followup_plot_max <- 5.8
 
 cohort <- readRDS(file.path(path_final, "cohort_2020_final.rds"))
 
@@ -45,15 +47,6 @@ analysis_children <- analysis_cohort |>
     )
   )
 
-analysis_nationality <- analysis_cohort |>
-  filter(!is.na(same_nationality)) |>
-  mutate(
-    same_nationality = factor(
-      same_nationality,
-      levels = c("Misma nacionalidad", "Diferente nacionalidad")
-    )
-  )
-
 analysis_prior_status <- analysis_cohort |>
   filter(!is.na(either_previously_divorced)) |>
   mutate(
@@ -69,18 +62,12 @@ analysis_prior_status <- analysis_cohort |>
 # 1. Load Data ----
 km_overall <- survfit(Surv(followup_years, event_registered_divorce) ~ 1, data = analysis_cohort)
 km_children <- survfit(Surv(followup_years, event_registered_divorce) ~ children_group, data = analysis_children)
-km_nationality <- survfit(Surv(followup_years, event_registered_divorce) ~ same_nationality, data = analysis_nationality)
 km_prior_status <- survfit(
   Surv(followup_years, event_registered_divorce) ~ prior_status,
   data = analysis_prior_status
 )
 
 # 2. Clean / Transform ----
-logrank_nationality <- survdiff(
-  Surv(followup_years, event_registered_divorce) ~ same_nationality,
-  data = analysis_nationality
-)
-
 logrank_children <- survdiff(
   Surv(followup_years, event_registered_divorce) ~ children_group,
   data = analysis_children
@@ -93,22 +80,18 @@ logrank_prior_status <- survdiff(
 
 logrank_table <- tibble(
   comparison = c(
-    "same_nationality",
     "children_group",
     "either_previously_divorced"
   ),
   chisq = c(
-    unname(logrank_nationality$chisq),
     unname(logrank_children$chisq),
     unname(logrank_prior_status$chisq)
   ),
   df = c(
-    length(logrank_nationality$n) - 1,
     length(logrank_children$n) - 1,
     length(logrank_prior_status$n) - 1
   ),
   p_value = c(
-    1 - pchisq(logrank_nationality$chisq, df = length(logrank_nationality$n) - 1),
     1 - pchisq(logrank_children$chisq, df = length(logrank_children$n) - 1),
     1 - pchisq(
       logrank_prior_status$chisq,
@@ -117,37 +100,75 @@ logrank_table <- tibble(
   )
 )
 
-five_year_estimates <- function(fit, dimension) {
-  fit_summary <- summary(fit, times = FOLLOWUP_YEARS)
-  strata <- fit_summary$strata
+children_five_year_summary <- summary(km_children, times = FOLLOWUP_YEARS)
+prior_status_five_year_summary <- summary(km_prior_status, times = FOLLOWUP_YEARS)
 
-  tibble(
-    dimension = dimension,
-    group = if (is.null(strata)) {
-      "Total"
-    } else {
-      str_remove(as.character(strata), "^[^=]+=")
-    },
-    group_n = as.integer(fit$n),
-    estimate = fit_summary$surv,
-    conf_low = fit_summary$lower,
-    conf_high = fit_summary$upper
-  )
-}
+children_five_year_estimates <- tibble(
+  dimension = "Hijos reconocidos",
+  group = str_remove(
+    as.character(children_five_year_summary$strata),
+    "^[^=]+="
+  ),
+  group_n = as.integer(km_children$n),
+  estimate = 1 - children_five_year_summary$surv,
+  conf_low = 1 - children_five_year_summary$upper,
+  conf_high = 1 - children_five_year_summary$lower
+)
+
+prior_status_five_year_estimates <- tibble(
+  dimension = "Divorcio previo",
+  group = str_remove(
+    as.character(prior_status_five_year_summary$strata),
+    "^[^=]+="
+  ),
+  group_n = as.integer(km_prior_status$n),
+  estimate = 1 - prior_status_five_year_summary$surv,
+  conf_low = 1 - prior_status_five_year_summary$upper,
+  conf_high = 1 - prior_status_five_year_summary$lower
+)
 
 five_year_table <- bind_rows(
-  five_year_estimates(km_children, "Hijos reconocidos"),
-  five_year_estimates(km_nationality, "Nacionalidad"),
-  five_year_estimates(km_prior_status, "Divorcio previo")
+  children_five_year_estimates,
+  prior_status_five_year_estimates
 ) |>
   mutate(
-    dimension = factor(dimension, levels = c("Hijos reconocidos", "Nacionalidad", "Divorcio previo")),
+    dimension = factor(
+      dimension,
+      levels = c("Hijos reconocidos", "Divorcio previo")
+    ),
     label = scales::percent(
       estimate,
       accuracy = 0.1,
       decimal.mark = ","
     ),
-    group = factor(group, levels = rev(unique(group[order(dimension, estimate)])))
+    group = factor(
+      group,
+      levels = c(
+        "0 hijos",
+        "1 hijo",
+        "2 hijos",
+        "3 hijos",
+        "4 o más hijos",
+        "Al menos una persona divorciada",
+        "Ambas personas solteras"
+      )
+    )
+  )
+
+children_end_labels <- five_year_table |>
+  filter(dimension == "Hijos reconocidos") |>
+  mutate(annotation = paste0(group, ": ", label))
+
+prior_status_end_labels <- five_year_table |>
+  filter(dimension == "Divorcio previo") |>
+  mutate(
+    annotation = case_when(
+      group == "Ambas personas solteras" ~ paste0(
+        "Ambas solteras\n",
+        label
+      ),
+      TRUE ~ paste0("Con divorcio previo\n", label)
+    )
   )
 
 overall_summary <- summary(km_overall, times = 1:FOLLOWUP_YEARS)
@@ -155,27 +176,34 @@ overall_survival <- tibble(
   year = overall_summary$time,
   marriages_at_risk = overall_summary$n.risk,
   divorces_during_interval = overall_summary$n.event,
-  estimate = overall_summary$surv,
-  conf_low = overall_summary$lower,
-  conf_high = overall_summary$upper
+  survival_estimate = overall_summary$surv,
+  registered_divorce_estimate = 1 - overall_summary$surv,
+  registered_divorce_conf_low = 1 - overall_summary$upper,
+  registered_divorce_conf_high = 1 - overall_summary$lower
 )
+
+overall_five_year <- overall_survival |>
+  filter(year == FOLLOWUP_YEARS) |>
+  mutate(
+    label = scales::percent(
+      registered_divorce_estimate,
+      accuracy = 0.1,
+      decimal.mark = ","
+    )
+  )
 
 km_args <- list(
   censor = FALSE,
   break.time.by = 1,
-  xlim = c(0, FOLLOWUP_YEARS),
+  xlim = c(0, followup_plot_max),
+  fun = "event",
   surv.scale = "percent",
+  size = 0.8,
   ggtheme = quanti_theme(base_size = 12),
   tables.theme = quanti_risk_table_theme,
-  font.title = c(14, "bold", quanti_cols[["ink"]]),
-  font.subtitle = c(11, "plain", quanti_cols[["muted"]]),
-  font.x = c(11, "bold", quanti_cols[["ink"]]),
-  font.y = c(11, "bold", quanti_cols[["ink"]]),
-  font.tickslab = c(10, "plain", quanti_cols[["ink"]]),
-  risk.table.height = 0.25,
-  risk.table.y.text = TRUE,
-  risk.table.fontsize = 3.2,
-  risk.table.title = "Matrimonios en seguimiento"
+  font.x = c(12, "plain", "grey20"),
+  font.y = c(12, "plain", "grey20"),
+  font.tickslab = c(12, "plain", "grey20")
 )
 
 # 3. Analysis ----
@@ -190,34 +218,10 @@ plot_overall <- do.call(
       conf.int.alpha = 0.22,
       risk.table = FALSE,
       legend = "none",
-      ylim = c(0.94, 1),
+      ylim = cumulative_divorce_limits,
       xlab = "Años desde la inscripción",
-      ylab = "Proporción sin divorcio enlazado",
-      title = "Matrimonios sin un divorcio enlazado",
-      subtitle = "Cinco años desde la inscripción en 2020",
-      palette = quanti_cols[["ink"]],
-      legend.title = NULL
-    ),
-    km_args
-  )
-)
-
-plot_nationality <- do.call(
-  ggsurvplot,
-  c(
-    list(
-      fit = km_nationality,
-      data = analysis_nationality,
-      conf.int = FALSE,
-      risk.table = FALSE,
-      legend = "bottom",
-      ylim = c(0.90, 1),
-      legend.labs = c("Misma nacionalidad", "Diferente nacionalidad"),
-      xlab = "Años desde la inscripción",
-      ylab = "Proporción sin divorcio enlazado",
-      title = "Divorcio enlazado según nacionalidad",
-      subtitle = "Comparación descriptiva entre ambos grupos",
-      palette = quanti_palette_binary,
+      ylab = "Matrimonios con un divorcio registrado",
+      palette = quanti_cols[["blue"]],
       legend.title = NULL
     ),
     km_args
@@ -232,19 +236,10 @@ plot_children <- do.call(
       data = analysis_children,
       conf.int = FALSE,
       risk.table = FALSE,
-      legend = "bottom",
-      ylim = c(0.90, 1),
-      legend.labs = c(
-        "0 hijos",
-        "1 hijo",
-        "2 hijos",
-        "3 hijos",
-        "4 o más hijos"
-      ),
+      legend = "none",
+      ylim = cumulative_divorce_limits,
       xlab = "Años desde la inscripción",
-      ylab = "Proporción sin divorcio enlazado",
-      title = "Divorcio enlazado según hijos reconocidos",
-      subtitle = "Los grupos se definen al momento del registro del matrimonio",
+      ylab = "Matrimonios con un divorcio registrado",
       palette = quanti_palette_multi,
       legend.title = NULL
     ),
@@ -260,16 +255,10 @@ plot_prior_status <- do.call(
       data = analysis_prior_status,
       conf.int = FALSE,
       risk.table = FALSE,
-      legend = "bottom",
-      ylim = c(0.90, 1),
-      legend.labs = c(
-        "Ambas personas solteras",
-        "Al menos una persona divorciada"
-      ),
+      legend = "none",
+      ylim = cumulative_divorce_limits,
       xlab = "Años desde la inscripción",
-      ylab = "Proporción sin divorcio enlazado",
-      title = "Divorcio enlazado según estado civil anterior",
-      subtitle = "Compara parejas solteras con matrimonios que tienen un divorcio previo",
+      ylab = "Matrimonios con un divorcio registrado",
       palette = quanti_palette_binary,
       legend.title = NULL
     ),
@@ -279,56 +268,139 @@ plot_prior_status <- do.call(
 
 plot_five_year <- ggplot(five_year_table, aes(x = estimate, y = group)) +
   geom_segment(aes(x = conf_low, xend = conf_high, yend = group), colour = quanti_cols[["blue_light"]], linewidth = 1.15) +
-  geom_point(colour = quanti_cols[["ink"]], size = 2.8) +
+  geom_point(colour = quanti_cols[["blue"]], size = 2.8) +
   geom_text(aes(label = label), hjust = -0.15, size = 3.4, colour = quanti_cols[["ink"]]) +
   facet_grid(dimension ~ ., scales = "free_y", space = "free_y") +
   scale_x_continuous(
     labels = scales::percent_format(accuracy = 1, decimal.mark = ","),
-    limits = c(0.90, 1.00),
-    breaks = seq(0.90, 1.00, 0.02)
+    limits = cumulative_divorce_limits,
+    breaks = seq(0, 0.08, 0.02)
   ) +
   labs(
-    title = "Proporción sin divorcio enlazado a cinco años, por grupo",
-    subtitle = "Cinco años desde la inscripción de los matrimonios de 2020",
-    x = "Proporción sin divorcio enlazado",
-    y = NULL,
-    caption = "Fuente: REMD 2020-2025, INEC. Elaboración propia. Las líneas muestran intervalos de confianza de 95%."
+    x = "Matrimonios con un divorcio registrado",
+    y = NULL
   ) +
   coord_cartesian(clip = "off") +
   quanti_theme(base_size = 12) +
   theme(
     panel.spacing.y = unit(1.1, "lines"),
-    plot.margin = margin(10, 28, 10, 10)
+    plot.margin = margin(10, 28, 10, 10),
+    strip.background = element_blank(),
+    strip.text = element_text(
+      colour = "grey20",
+      face = "bold",
+      size = 12,
+      hjust = 0
+    )
   )
 
-plot_overall$plot <- plot_overall$plot + labs(caption = "Fuente: REMD 2020-2025, INEC. Elaboración propia.")
-plot_nationality$plot <- plot_nationality$plot + labs(caption = "Fuente: REMD 2020-2025, INEC. Elaboración propia.")
-plot_children$plot <- plot_children$plot + labs(caption = "Fuente: REMD 2020-2025, INEC. Elaboración propia.")
-plot_prior_status$plot <- plot_prior_status$plot + labs(caption = "Fuente: REMD 2020-2025, INEC. Elaboración propia.")
+plot_overall$plot <- plot_overall$plot +
+  geom_text(
+    data = overall_five_year,
+    aes(
+      x = 5.05,
+      y = registered_divorce_estimate,
+      label = label
+    ),
+    hjust = 0,
+    size = 3.8,
+    colour = quanti_cols[["blue"]],
+    inherit.aes = FALSE
+  ) +
+  theme(plot.margin = margin(8, 40, 8, 12))
+
+plot_children$plot <- plot_children$plot +
+  geom_text(
+    data = children_end_labels,
+    aes(x = 5.05, y = estimate, label = annotation),
+    colour = quanti_palette_multi,
+    hjust = 0,
+    size = 3.4,
+    inherit.aes = FALSE
+  ) +
+  theme(plot.margin = margin(8, 125, 8, 12))
+
+plot_prior_status$plot <- plot_prior_status$plot +
+  geom_text(
+    data = prior_status_end_labels,
+    aes(x = 5.05, y = estimate, label = annotation),
+    colour = quanti_palette_binary,
+    hjust = 0,
+    size = 3.4,
+    inherit.aes = FALSE
+  ) +
+  theme(plot.margin = margin(8, 90, 8, 12))
 
 # 4. Export ----
-png(file.path(path_graphs, "fig_km_overall.png"), width = 2600, height = 1550, res = 260, bg = "white")
-print(plot_overall$plot)
-dev.off()
+ggsave(
+  filename = file.path(path_graphs, "fig_km_overall.png"),
+  plot = plot_overall$plot,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
 
-png(file.path(path_graphs, "fig_km_nationality.png"), width = 2600, height = 1550, res = 260, bg = "white")
-print(plot_nationality$plot)
-dev.off()
+ggsave(
+  filename = file.path(path_graphs, "fig_km_overall.svg"),
+  plot = plot_overall$plot,
+  width = 10,
+  height = 6,
+  device = grDevices::svg,
+  bg = "white"
+)
 
-png(file.path(path_graphs, "fig_km_children.png"), width = 2600, height = 1550, res = 260, bg = "white")
-print(plot_children$plot)
-dev.off()
+ggsave(
+  filename = file.path(path_graphs, "fig_km_children.png"),
+  plot = plot_children$plot,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
 
-png(file.path(path_graphs, "fig_km_prior_status.png"), width = 2600, height = 1550, res = 260, bg = "white")
-print(plot_prior_status$plot)
-dev.off()
+ggsave(
+  filename = file.path(path_graphs, "fig_km_children.svg"),
+  plot = plot_children$plot,
+  width = 10,
+  height = 6,
+  device = grDevices::svg,
+  bg = "white"
+)
+
+ggsave(
+  filename = file.path(path_graphs, "fig_km_prior_status.png"),
+  plot = plot_prior_status$plot,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = file.path(path_graphs, "fig_km_prior_status.svg"),
+  plot = plot_prior_status$plot,
+  width = 10,
+  height = 6,
+  device = grDevices::svg,
+  bg = "white"
+)
 
 ggsave(
   filename = file.path(path_graphs, "fig_five_year_estimates.png"),
   plot = plot_five_year,
-  width = 8.8,
-  height = 6.6,
-  dpi = 320,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = file.path(path_graphs, "fig_five_year_estimates.svg"),
+  plot = plot_five_year,
+  width = 10,
+  height = 6,
+  device = grDevices::svg,
   bg = "white"
 )
 

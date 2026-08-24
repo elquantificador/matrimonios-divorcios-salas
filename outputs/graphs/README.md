@@ -6,7 +6,7 @@ This folder stores exported charts from the rebuilt analysis.
 
 ## Contents
 
-Expected outputs include the age distribution figure, linkage diagnostics, and Kaplan-Meier plots.
+Expected outputs include the annual 2015-2025 record series, the cumulative-divorce plots, and the five-year comparison of the 2015-2020 marriage cohorts. Article figures are exported as both PNG and SVG.
 
 ## Naming Convention
 

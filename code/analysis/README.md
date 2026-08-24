@@ -6,7 +6,7 @@ This folder produces descriptive summaries, survival results, and exported chart
 
 ## Contents
 
-Expected scripts cover descriptive summaries, survival estimation, and figure export.
+Expected scripts cover descriptive summaries, survival estimation, cohort comparison, and figure export.
 
 ## Naming Convention
 

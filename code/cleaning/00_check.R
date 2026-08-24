@@ -8,9 +8,10 @@
 
 # 0. Setup ----
 # set.seed(42)
+required_years <- 2015:2025
 required_files <- c(
-  "remd_matrimonios_2020.sav",
-  paste0("remd_divorcios_", 2020:2025, ".sav")
+  paste0("remd_matrimonios_", required_years, ".sav"),
+  paste0("remd_divorcios_", required_years, ".sav")
 )
 
 path_raw <- here::here("data", "raw")
@@ -46,5 +47,5 @@ if (!dir.exists(path_outputs)) {
 }
 
 # 2. Report ----
-message("Input check passed: the 2020 marriage file and 2020-2025 divorce files are available.")
+message("Input check passed: the 2015-2025 marriage and divorce files are available.")
 invisible(sessionInfo())
