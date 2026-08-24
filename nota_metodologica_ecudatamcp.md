@@ -1,90 +1,121 @@
----
-title: "Cómo EcuDataMCP ayudó a reconstruir los registros de matrimonios y divorcios"
-date: "2026-08-23"
-lang: es
-slug: "nota-metodologica-ecudatamcp-matrimonios-divorcios"
-authors:
-  - daniel-sanchez
-categories:
-  - Metodología
-tags:
-  - EcuDataMCP
-  - INEC
-  - REMD
-  - datos abiertos
-  - reproducibilidad
-description: "Nota metodológica suplementaria sobre el uso de EcuDataMCP para localizar, documentar y preparar los registros REMD que sostienen el análisis de matrimonios de la pandemia."
-thumbnail: "outputs/graphs/fig_records_2015_2025.png"
-images:
-  - "outputs/graphs/fig_records_2015_2025.png"
-edition: "Julio - Diciembre 2026"
-related_article: "articulo_final.md"
----
+# Los datos públicos de Ecuador están dispersos. EcuDataMCP busca conectarlos
 
-*Nota metodológica suplementaria de [¿Qué pasó con los matrimonios de la pandemia?](articulo_final.md).*
+*EcuDataMCP es un proyecto de código abierto que permite a asistentes de inteligencia artificial buscar, consultar y utilizar información oficial de Ecuador desde una interfaz común.*
 
-# EcuDataMCP ubicó los archivos; el análisis hizo el resto
+En Ecuador, hacer una pregunta aparentemente sencilla puede requerir recorrer varios portales públicos.
 
-El artículo sobre los matrimonios inscritos en 2020 no parte de una sola base. Para reconstruir la serie de matrimonios y divorcios de 2015 a 2025 y seguir la cohorte de la pandemia durante cinco años, reunimos 22 archivos del Registro Estadístico de Matrimonios y Divorcios (REMD) del INEC: un archivo de matrimonios y otro de divorcios por cada año.
+Para buscar una serie económica, probablemente haya que ir al Banco Central del Ecuador. Para encontrar una encuesta de hogares, al INEC. La información sobre compañías está en la Superintendencia de Compañías; la contratación pública, en SERCOP; los datos tributarios, en el SRI; y el catálogo de sismos, en el Instituto Geofísico de la Escuela Politécnica Nacional.
 
-Encontrarlos no fue un paso trivial. Las ediciones están repartidas entre catálogos y archivos con nombres, formatos y mecanismos de descarga distintos. EcuDataMCP redujo esa búsqueda inicial. El servidor permitió localizar las operaciones estadísticas del INEC, revisar sus metadatos y recuperar los enlaces directos cuando el catálogo los ofrecía. Después comenzó el trabajo que ninguna búsqueda automática resuelve: descargar, leer, armonizar y enlazar los registros.
+El problema no es solamente encontrar la institución correcta. Cada fuente publica la información de una manera distinta. Algunas ofrecen APIs, otras mantienen catálogos de metadatos, otras publican archivos de Excel o CSV, y algunas dependen de páginas web o sistemas diseñados para ser consultados manualmente.
 
-Esta nota separa esas dos partes del flujo. EcuDataMCP ayudó a encontrar y documentar las fuentes. El repositorio del artículo hizo el análisis.
+Incluso después de encontrar el archivo correcto, todavía hay que responder varias preguntas: ¿qué periodo cubre?, ¿qué representa cada variable?, ¿cuál es la versión más reciente?, ¿el archivo puede descargarse?, ¿los registros son acumulativos o corresponden únicamente a un periodo?
 
-# La pregunta llevó a 22 archivos públicos
+Esta fragmentación aumenta innecesariamente el costo de utilizar información pública. Un investigador, periodista o analista puede terminar dedicando más tiempo a localizar y entender los archivos que a analizar los datos.
 
-La pregunta central era concreta: ¿cuántos matrimonios inscritos en Ecuador durante 2020 registraron un divorcio antes de cumplir cinco años?
+Idealmente, el proceso debería comenzar con la pregunta, no con el portal.
 
-Responderla exigía dos cosas distintas. Primero, los registros de matrimonios para identificar las cohortes que iban a seguirse. Segundo, los registros de divorcios para buscar eventos posteriores. El Gráfico 1 del artículo también compara los volúmenes anuales, por lo que utiliza ambas series completas entre 2015 y 2025.
+## Una capa común para fuentes distintas
 
-El archivo no es un detalle administrativo. Un matrimonio inscrito en diciembre de 2020 solo puede observarse hasta diciembre de 2025. Por eso, 2025 completa la ventana de seguimiento de la cohorte de la pandemia. Las cohortes de 2015 a 2019 sirven como comparación porque también tienen cinco años completos de observación dentro de los archivos publicados.
+Junto con [Luis Figueroa](https://github.com/DweskZ), desarrollé [EcuDataMCP](https://github.com/DweskZ/EcuDataMCP), un servidor de código abierto que funciona como una capa común de acceso a distintas fuentes públicas ecuatorianas.
 
-# EcuDataMCP resolvió la búsqueda inicial
+MCP, o *Model Context Protocol*, es un protocolo que permite que un asistente de inteligencia artificial descubra y utilice herramientas externas con parámetros definidos. En EcuDataMCP, estas herramientas realizan operaciones concretas, como buscar una encuesta, consultar los metadatos de un dataset, recuperar una serie estadística, revisar los archivos disponibles o buscar un procedimiento de contratación pública.
 
-El punto de entrada fue el catálogo ANDA del INEC. EcuDataMCP expone tres herramientas que ordenan ese recorrido:
+EcuDataMCP no pretende reemplazar los portales oficiales ni convertirse en una copia centralizada de todos sus datos. Su función es conectar al asistente con las fuentes originales y ofrecer una interfaz relativamente consistente sobre sistemas que, en la práctica, funcionan de maneras muy diferentes.
 
-| Paso | Herramienta | Resultado |
-|---|---|---|
-| Localizar la operación estadística | `search_anda` | Encuestas, censos y registros que coinciden con la búsqueda, junto con su identificador y enlace oficial. |
-| Revisar la edición correcta | `get_anda_survey_info` | Cobertura, periodo, entidad responsable, metadatos y condiciones de acceso. |
-| Recuperar archivos disponibles | `download_anda_microdata` | Enlaces directos de los microdatos cuando ANDA los publica. |
+En la versión 0.6.1, revisada para este artículo, el servidor registra 38 herramientas. Estas pueden devolver resultados legibles para una persona o respuestas estructuradas en JSON, un formato que permite encadenar varias operaciones dentro de un mismo flujo de trabajo.
 
-Estas herramientas no sustituyen la fuente. Llevan al catálogo y a los archivos oficiales, que siguen siendo la referencia para verificar qué año se está usando, qué contiene cada archivo y bajo qué condiciones se publica.
+Por ejemplo, el asistente puede comenzar buscando información sobre empleo, identificar una encuesta relevante, revisar sus metadatos, verificar si existen microdatos descargables y devolver los enlaces correspondientes. También puede encontrar un indicador económico, obtener sus observaciones y preparar los datos para un análisis posterior.
 
-En este caso, el resultado fue un inventario reproducible: año, operación, identificador de catálogo, nombre esperado del archivo, enlace de descarga y forma de acceso. Ese inventario vive en [el script de descarga](code/cleaning/01_download_raw_data.R), no en una conversación ni en una lista manual de enlaces.
+El número de herramientas, sin embargo, no es el objetivo principal. Lo importante es que permiten acceder mediante una interfaz común a fuentes que antes debían consultarse por separado.
 
-# 2024 mostró el límite de la automatización
+## ¿Qué conecta EcuDataMCP?
 
-La mayoría de las ediciones del REMD se descarga directamente desde ANDA. La edición de 2024 fue distinta: los archivos de matrimonios y divorcios están servidos por BIINEC mediante una sesión interactiva. No existe un enlace directo estable que el script pueda usar sin esa sesión.
+Las fuentes disponibles pueden agruparse en cuatro grandes áreas.
 
-La excepción quedó escrita en el flujo de descarga. Cuando faltan esos archivos, el script se detiene y señala el catálogo correspondiente; no finge que la descarga fue automática. Una vez obtenidos desde BIINEC, los archivos se guardan en `data/raw/source_archives/` con los nombres que espera el proceso de extracción.
+**Economía y empresas.** EcuDataMCP permite buscar series estadísticas del Banco Central del Ecuador, localizar archivos publicados directamente por el SRI y consultar información de la Superintendencia de Compañías. Esta última integración incluye el directorio empresarial, información básica de las compañías, el registro de auditores externos y, cuando se construye la base local correspondiente, estados financieros e indicadores como ingresos, activos, patrimonio, liquidez, endeudamiento y rentabilidad.
 
-Esa diferencia importa porque un enlace visible en un catálogo no garantiza un archivo reutilizable por código. El MCP puede encontrar el catálogo y describir el recurso. El acceso efectivo depende todavía de cómo la institución publica cada edición.
+**Estadísticas oficiales y microdatos.** El servidor se conecta con el catálogo nacional de Datos Abiertos y con ANDA, el catálogo de encuestas y censos del INEC. Esto permite buscar operaciones estadísticas, revisar sus metadatos, identificar los archivos asociados y comprobar si existen microdatos disponibles para descarga.
 
-# Después de la descarga empezó el análisis
+**Actividad del Estado.** Las herramientas de gob.ec permiten consultar trámites, instituciones y regulaciones. La integración con SERCOP utiliza información publicada bajo el estándar OCDS para buscar procedimientos de contratación y revisar datos sobre compradores, proveedores, adjudicaciones y contratos.
 
-El MCP no descargó los archivos de 2024, no definió la cohorte y no decidió qué divorcio correspondía a qué matrimonio. Esas decisiones están en el código del artículo.
+**Territorio y riesgos.** El proyecto incluye referencias geográficas de provincias, cantones y parroquias, el catálogo sísmico del IG-EPN y fuentes de la Secretaría de Gestión de Riesgos relacionadas con eventos reportados y estaciones de alerta temprana para tsunamis.
 
-Primero, el proceso en R extrae los archivos SPSS y estandariza los campos que cambian de nombre o formato entre años. Después construye una clave para enlazar cada matrimonio con un posible divorcio: la fecha exacta del matrimonio, el sexo y las fechas de nacimiento de las dos personas, sin depender del orden en que aparecen en el registro.
+Estas integraciones no son idénticas. Algunas fuentes ofrecen APIs relativamente estructuradas; otras requieren procesar archivos o páginas web. EcuDataMCP coordina esos mecanismos detrás de herramientas que el asistente puede utilizar según la pregunta.
 
-Solo se aceptan combinaciones completas y únicas. La regla evita que una coincidencia ambigua se cuente como divorcio, aunque también puede perder un caso real cuando hay un dato faltante o un error de digitación. Sobre esa cohorte depurada se estiman las curvas y la comparación histórica.
+## De la pregunta al análisis
 
-El resultado final no es un conteo descargado del catálogo. Es un análisis reproducible de 34.990 matrimonios inscritos en 2020, de los cuales 1.714 registran un divorcio durante los cinco años siguientes. La proporción es 4,9%. El artículo principal explica qué significa esa cifra y cuáles son sus límites; esta nota explica cómo se llegó a los archivos que la hacen posible.
+EcuDataMCP resulta más útil cuando una consulta exige varios pasos. Una pregunta sobre empleo, por ejemplo, puede comenzar con `search_anda` para localizar encuestas del INEC. Después, `get_anda_survey_info` permite revisar el periodo, la cobertura, las variables y las condiciones de acceso. Si la encuesta publica microdatos, `download_anda_microdata` devuelve los enlaces de los archivos disponibles.
 
-# El acceso a los datos es el comienzo del trabajo
+El mismo principio se aplica a otras fuentes. Para una serie del Banco Central, primero se busca el indicador y luego se revisan su frecuencia, unidad y observaciones. Para contratación pública, se identifica el procedimiento antes de consultar compradores, proveedores, adjudicaciones o contratos. El orden importa: buscar, leer los metadatos, obtener o consultar los datos y recién entonces analizarlos.
 
-EcuDataMCP ahorra tiempo en la parte más repetitiva de una investigación: encontrar la institución correcta, ubicar una operación estadística y saber qué archivos existen. También permite dejar un rastro claro de la fuente en lugar de depender de una pestaña perdida o de una descarga hecha manualmente meses atrás.
+[Sismicidad Ecuador](https://danielstats.io/apps/sismos-ecuador/) muestra un resultado posible de ese flujo. La aplicación utiliza el catálogo público del IG-EPN para presentar la actividad sísmica reciente en un mapa interactivo, con ubicación, magnitud, profundidad y filtros temporales y geográficos. EcuDataMCP facilita la consulta de la fuente. La transformación de los registros, la validación y el diseño de la aplicación siguen siendo parte del trabajo analítico.
 
-Pero una fuente encontrada no es todavía una variable lista para analizar. Hay que comprobar el contenido real del archivo, distinguir registros anuales de series acumuladas, leer las definiciones y decidir cómo tratar los errores, los valores faltantes y las diferencias entre ediciones. En el REMD, además, hubo que construir una regla de enlace porque los archivos no publican un identificador común de pareja.
+## Nota metodológica: EcuDataMCP para escribir artículos de El Quantificador
 
-La lección del caso es concreta: una buena infraestructura de búsqueda acelera la investigación, pero no reemplaza el criterio metodológico. EcuDataMCP hizo más fácil llegar a los registros. El análisis siguió dependiendo de decisiones que deben quedar visibles y que otra persona pueda revisar.
+Un caso concreto apareció al actualizar el artículo [¿Qué pasó con los matrimonios de la pandemia?](https://github.com/elquantificador/matrimonios-divorcios-salas). La pregunta era precisa: ¿cuántos de los matrimonios inscritos en Ecuador durante 2020 registraron un divorcio antes de cumplir cinco años?
 
-# Cómo reproducir el flujo
+Responderla exigía reunir las bases del Registro Estadístico de Matrimonios y Divorcios (REMD) publicadas por el INEC entre 2015 y 2025. Usamos EcuDataMCP para localizar las ediciones correctas en los catálogos de ANDA y BIINEC, revisar sus metadatos e identificar los archivos de matrimonios y divorcios disponibles para cada año.
 
-1. Instala o ejecuta [EcuDataMCP](https://github.com/DweskZ/EcuDataMCP) para explorar el catálogo ANDA y documentar las fuentes oficiales.
-2. Revisa [el inventario de descargas](code/cleaning/01_download_raw_data.R). El script descarga y extrae los archivos con acceso directo.
-3. Obtén manualmente los dos archivos de 2024 desde BIINEC y guárdalos en `data/raw/source_archives/` con los nombres indicados en el script.
-4. Ejecuta [MASTER.R](MASTER.R). El proceso verifica los insumos, construye la cohorte, exporta tablas y figuras y deja la información de la sesión de R utilizada.
-5. Lee [el artículo principal](articulo_final.md) junto con [la documentación del enlace](documentation/dictionaries/remd_linkage_fields_2020_2025.md). El primero interpreta los resultados; la segunda detalla los campos administrativos usados para conectar los registros.
+La consulta también reveló una limitación práctica. La mayoría de los archivos tenía un enlace de descarga directa desde ANDA. Los archivos de 2024 estaban servidos por BIINEC mediante una sesión interactiva y tuvieron que descargarse por separado. El flujo reproducible documenta esa excepción en lugar de asumir que todas las ediciones funcionan de la misma manera.
 
-*Esta nota se elaboró con la versión 0.6.1 de EcuDataMCP y con el flujo de código publicado en este repositorio. Los archivos crudos del REMD no se incluyen en Git; el repositorio documenta su origen oficial y la forma de reconstruir los resultados.*
+Con los enlaces identificados, un script en R descargó los archivos públicos, extrajo las bases en formato SPSS y creó un inventario de fuentes. El resto del trabajo ocurrió fuera del MCP: armonizamos nombres de variables que cambiaban entre años, revisamos la estructura de los registros y definimos una regla para conectar cada matrimonio con un posible divorcio.
+
+Los archivos no incluyen un identificador común para seguir a una pareja. El enlace combina la fecha del matrimonio registrada en ambos archivos con el sexo y las fechas de nacimiento de sus dos integrantes, sin depender del orden en que aparecen. Solo aceptamos combinaciones completas y únicas en ambas fuentes. Esta decisión reduce coincidencias ambiguas, pero puede perder divorcios cuando existen errores o datos faltantes.
+
+El análisis final siguió 34.990 matrimonios inscritos en 2020 y encontró un divorcio registrado para 1.714 durante los cinco años siguientes. Eso equivale a 4,9% de la cohorte. La cifra describe divorcios que pudimos conectar con esta regla; no incluye separaciones sin trámite legal ni eventos que los campos publicados no permitieron enlazar.
+
+Este caso resume el papel de EcuDataMCP en una investigación. El servidor concentró la búsqueda de catálogos, metadatos y archivos. La definición del universo, la depuración, el enlace de registros, el análisis estadístico y la interpretación quedaron documentados en el repositorio del artículo. Acceder a los datos fue el comienzo del trabajo, no su final.
+
+## Los datos públicos son más desordenados de lo que parece
+
+Una de las principales lecciones del desarrollo de EcuDataMCP es que publicar un archivo en internet no significa que esté listo para ser analizado.
+
+Los metadatos pueden ser incompletos o incluso contradecir el archivo real. Durante las pruebas del proyecto encontramos, por ejemplo, un recurso del SRI declarado como CSV que en realidad se descargaba como un archivo `.tar.gz`. En otro caso, un archivo sobre precios de exportación de cacao estaba registrado como CSV, pero la dirección de descarga correspondía a un archivo de Excel.
+
+Confiar únicamente en el formato declarado por el catálogo habría enviado ambos archivos al lector equivocado. EcuDataMCP tuvo que incorporar una verificación adicional que da prioridad al tipo de archivo observado en la dirección de descarga.
+
+El formato no es el único problema. También existen dificultades dentro de los propios datos.
+
+En un archivo del IESS sobre pagos del Seguro de Desempleo, la tabla incluía una fila denominada `TOTAL:` junto con las observaciones desagregadas. Sumar todas las filas sin excluir ese total producía exactamente el doble del valor correcto.
+
+El mismo dataset contenía dos recursos con nombres muy parecidos para un mismo mes. Uno resumía los pagos acumulados por mes; el otro desagregaba la información por provincia y género. Una búsqueda automática podía confundirlos a pesar de que representaban estructuras distintas.
+
+Este problema aparece con frecuencia cuando una institución publica varios archivos periódicos. El archivo más reciente puede reemplazar a los anteriores porque contiene una serie acumulada, o puede añadir únicamente las observaciones de un nuevo periodo. Sumar todos los archivos en el primer caso duplica información. Usar solamente el último en el segundo caso elimina parte de la serie.
+
+Estas diferencias no siempre están explicadas en los metadatos. En algunos casos deben inferirse comparando estructuras, fechas, nombres de variables y resultados.
+
+EcuDataMCP incorpora validaciones, advertencias y manejo específico para varios de estos problemas. Sin embargo, ninguna herramienta puede sustituir completamente la revisión metodológica.
+
+El objetivo es reducir la fricción y hacer visibles los riesgos, no ocultarlos. Un resultado que vaya a sostener una investigación, una noticia o una decisión debe verificarse frente a la fuente original y documentarse de manera reproducible.
+
+## ¿Qué sigue?
+
+La siguiente etapa del proyecto no consiste simplemente en sumar instituciones para aumentar el número de fuentes.
+
+La prioridad es hacer que las conexiones existentes sean más fáciles de usar y más confiables. Esto incluye mejorar el manejo de formatos, producir mensajes de error más claros cuando una fuente pública falla y mantener validaciones de extremo a extremo con resultados conocidos.
+
+También queremos mejorar la búsqueda. Los catálogos gubernamentales suelen depender de coincidencias textuales y sus metadatos no siempre utilizan los términos que emplean los usuarios. Una persona puede buscar “ENEMDU”, mientras que el catálogo registra el nombre completo de la encuesta. Resolver estas diferencias requiere expansión de siglas, mejores índices y, cuando sea útil, métodos de búsqueda semántica.
+
+Otro paso importante será ofrecer un endpoint remoto estable. Actualmente, el servidor puede instalarse localmente con Python o Docker, pero ese requisito sigue siendo una barrera para usuarios que solamente quieren conectarlo con su asistente. Un servicio alojado reduciría considerablemente ese costo de entrada.
+
+Las nuevas fuentes deben incorporarse cuando exista una necesidad analítica clara, una aplicación concreta o demanda de usuarios. La cobertura por sí sola no es una buena medida de éxito.
+
+La ambición de largo plazo es sencilla: que una persona pueda comenzar por la pregunta y que el sistema le ayude a encontrar la institución, el dataset y el archivo correspondientes. No debería ser necesario conocer de antemano la estructura completa del Estado ecuatoriano para utilizar sus datos públicos.
+
+## Usar y contribuir
+
+El código de EcuDataMCP está disponible bajo una licencia abierta en GitHub:
+
+[github.com/DweskZ/EcuDataMCP](https://github.com/DweskZ/EcuDataMCP)
+
+El repositorio contiene instrucciones de instalación, documentación de las fuentes, ejemplos de uso, pruebas y el roadmap técnico.
+
+También puedes revisar dos usos concretos de sus fuentes:
+
+[Sismicidad Ecuador](https://danielstats.io/apps/sismos-ecuador/)
+
+[¿Qué pasó con los matrimonios de la pandemia?](https://github.com/elquantificador/matrimonios-divorcios-salas)
+
+Las contribuciones pueden tomar varias formas: reportar una fuente que dejó de funcionar, proponer una nueva institución, mejorar la documentación, añadir pruebas, corregir un parser o desarrollar una nueva integración.
+
+Ecuador ya produce una cantidad importante de información pública. El siguiente desafío es hacerla más fácil de encontrar, entender y utilizar.
