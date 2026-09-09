@@ -25,7 +25,10 @@ path_final <- here::here("data", "final")
 path_graphs <- here::here("outputs", "graphs")
 path_tables <- here::here("outputs", "tables")
 FOLLOWUP_YEARS <- 5
-cumulative_divorce_limits <- c(0, 0.08)
+overall_plot_limits <- c(0, 0.06)
+children_plot_limits <- c(0, 0.065)
+prior_status_plot_limits <- c(0, 0.08)
+five_year_plot_limits <- c(0, 0.08)
 followup_plot_max <- 5.8
 
 cohort <- readRDS(file.path(path_final, "cohort_2020_final.rds"))
@@ -157,7 +160,12 @@ five_year_table <- bind_rows(
 
 children_end_labels <- five_year_table |>
   filter(dimension == "Hijos reconocidos") |>
-  mutate(annotation = paste0(group, ": ", label))
+  mutate(
+    annotation = case_when(
+      group == "4 o más hijos" ~ paste0("4+ hijos: ", label),
+      TRUE ~ paste0(group, ": ", label)
+    )
+  )
 
 prior_status_end_labels <- five_year_table |>
   filter(dimension == "Divorcio previo") |>
@@ -167,7 +175,7 @@ prior_status_end_labels <- five_year_table |>
         "Ambas solteras\n",
         label
       ),
-      TRUE ~ paste0("Con divorcio previo\n", label)
+      TRUE ~ paste0("Divorcio previo\n", label)
     )
   )
 
@@ -218,7 +226,7 @@ plot_overall <- do.call(
       conf.int.alpha = 0.22,
       risk.table = FALSE,
       legend = "none",
-      ylim = cumulative_divorce_limits,
+      ylim = overall_plot_limits,
       xlab = "Años desde la inscripción",
       ylab = "Matrimonios con un divorcio registrado",
       palette = quanti_cols[["blue"]],
@@ -237,10 +245,10 @@ plot_children <- do.call(
       conf.int = FALSE,
       risk.table = FALSE,
       legend = "none",
-      ylim = cumulative_divorce_limits,
+      ylim = children_plot_limits,
       xlab = "Años desde la inscripción",
       ylab = "Matrimonios con un divorcio registrado",
-      palette = quanti_palette_multi,
+      palette = quanti_palette_children,
       legend.title = NULL
     ),
     km_args
@@ -256,7 +264,7 @@ plot_prior_status <- do.call(
       conf.int = FALSE,
       risk.table = FALSE,
       legend = "none",
-      ylim = cumulative_divorce_limits,
+      ylim = prior_status_plot_limits,
       xlab = "Años desde la inscripción",
       ylab = "Matrimonios con un divorcio registrado",
       palette = quanti_palette_binary,
@@ -273,7 +281,7 @@ plot_five_year <- ggplot(five_year_table, aes(x = estimate, y = group)) +
   facet_grid(dimension ~ ., scales = "free_y", space = "free_y") +
   scale_x_continuous(
     labels = scales::percent_format(accuracy = 1, decimal.mark = ","),
-    limits = cumulative_divorce_limits,
+    limits = five_year_plot_limits,
     breaks = seq(0, 0.08, 0.02)
   ) +
   labs(
@@ -313,12 +321,12 @@ plot_children$plot <- plot_children$plot +
   geom_text(
     data = children_end_labels,
     aes(x = 5.05, y = estimate, label = annotation),
-    colour = quanti_palette_multi,
+    colour = quanti_palette_children,
     hjust = 0,
     size = 3.4,
     inherit.aes = FALSE
   ) +
-  theme(plot.margin = margin(8, 125, 8, 12))
+  theme(plot.margin = margin(8, 165, 8, 12))
 
 plot_prior_status$plot <- plot_prior_status$plot +
   geom_text(
@@ -329,14 +337,14 @@ plot_prior_status$plot <- plot_prior_status$plot +
     size = 3.4,
     inherit.aes = FALSE
   ) +
-  theme(plot.margin = margin(8, 90, 8, 12))
+  theme(plot.margin = margin(8, 125, 8, 12))
 
 # 4. Export ----
 ggsave(
   filename = file.path(path_graphs, "fig_km_overall.png"),
   plot = plot_overall$plot,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   dpi = 300,
   bg = "white"
 )
@@ -344,8 +352,8 @@ ggsave(
 ggsave(
   filename = file.path(path_graphs, "fig_km_overall.svg"),
   plot = plot_overall$plot,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   device = grDevices::svg,
   bg = "white"
 )
@@ -353,8 +361,8 @@ ggsave(
 ggsave(
   filename = file.path(path_graphs, "fig_km_children.png"),
   plot = plot_children$plot,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   dpi = 300,
   bg = "white"
 )
@@ -362,8 +370,8 @@ ggsave(
 ggsave(
   filename = file.path(path_graphs, "fig_km_children.svg"),
   plot = plot_children$plot,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   device = grDevices::svg,
   bg = "white"
 )
@@ -371,8 +379,8 @@ ggsave(
 ggsave(
   filename = file.path(path_graphs, "fig_km_prior_status.png"),
   plot = plot_prior_status$plot,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   dpi = 300,
   bg = "white"
 )
@@ -380,8 +388,8 @@ ggsave(
 ggsave(
   filename = file.path(path_graphs, "fig_km_prior_status.svg"),
   plot = plot_prior_status$plot,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   device = grDevices::svg,
   bg = "white"
 )

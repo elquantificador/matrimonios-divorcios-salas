@@ -197,8 +197,8 @@ fig_age_density <- ggplot(age_plot, aes(x = age_1, y = age_2)) +
 ggsave(
   filename = file.path(path_graphs, "fig_records_2015_2025.png"),
   plot = fig_annual_records,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   dpi = 300,
   bg = "white"
 )
@@ -206,8 +206,8 @@ ggsave(
 ggsave(
   filename = file.path(path_graphs, "fig_records_2015_2025.svg"),
   plot = fig_annual_records,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   device = grDevices::svg,
   bg = "white"
 )

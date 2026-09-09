@@ -483,8 +483,8 @@ ggsave(
     "fig_cohort_five_year_divorce.png"
   ),
   plot = plot_cohort_comparison,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   dpi = 300,
   bg = "white"
 )
@@ -495,8 +495,8 @@ ggsave(
     "fig_cohort_five_year_divorce.svg"
   ),
   plot = plot_cohort_comparison,
-  width = 10,
-  height = 6,
+  width = quanti_figure_width,
+  height = quanti_figure_height,
   device = grDevices::svg,
   bg = "white"
 )

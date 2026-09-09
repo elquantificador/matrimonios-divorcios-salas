@@ -14,19 +14,23 @@ tags:
   - INEC
   - REMD
 description: "Christian Salas sigue durante cinco años 34.990 matrimonios inscritos en Ecuador en 2020 y analiza cuáles aparecen después en el registro de divorcios."
-thumbnail: "outputs/graphs/fig_five_year_estimates.png"
+thumbnail: "../../outputs/graphs/fig_five_year_estimates.png"
 images:
-  - "outputs/graphs/fig_five_year_estimates.png"
+  - "../../outputs/graphs/fig_five_year_estimates.png"
 edition: "Julio - Diciembre 2026"
-bibliography: references.bib
-csl: citation-es.csl
+bibliography: ../../references.bib
+csl: ../../citation-es.csl
 link-citations: true
 header-includes:
   - |
     <style>
+      .article-chart { width: 84%; margin: 1.5rem auto; }
       .article-chart img { width: 100%; height: auto; }
       .chart-title { font-size: 0.9rem; margin: 1.2rem 0 0.35rem; }
       .chart-caption { color: #555; font-size: 0.82rem; line-height: 1.4; margin: 0.35rem 0 1.2rem; }
+      @media (max-width: 700px) {
+        .article-chart { width: 100%; }
+      }
     </style>
 ---
 
@@ -47,10 +51,10 @@ Antes de seguir a las parejas que se casaron en 2020, conviene mirar el tamaño 
 <div class="chart-title"><em>Gráfico 1: Matrimonios y divorcios registrados en Ecuador, 2015-2025</em></div>
 
 <div class="article-chart">
-  <img src="outputs/graphs/fig_records_2015_2025.svg" alt="Matrimonios y divorcios registrados anualmente en Ecuador entre 2015 y 2025; ambas series caen con fuerza en 2020 y se recuperan en 2021">
+  <img src="../../outputs/graphs/fig_records_2015_2025.svg" alt="Matrimonios y divorcios registrados anualmente en Ecuador entre 2015 y 2025; ambas series caen con fuerza en 2020 y se recuperan en 2021">
 </div>
 
-<div class="chart-caption"><em>Fuente: REMD 2015-2025, INEC. Elaboración propia. Nota: cada línea cuenta los registros publicados para ese año. Los matrimonios y divorcios de un mismo año no corresponden necesariamente a las mismas parejas; el gráfico no presenta una tasa de divorcio.</em></div>
+<div class="chart-caption"><em>Fuente: REMD 2015-2025, INEC. Elaboración propia. Nota: cada barra sigue durante sus cinco primeros años a los matrimonios de una cohorte y aplica la misma regla de enlace.</em></div>
 
 Frente a 2019, los matrimonios registrados cayeron 31,5% y los divorcios 45,7%. En 2021 hubo un rebote inmediato: los matrimonios volvieron a 56.921, prácticamente el nivel previo a la pandemia. La caída de 2020 fue excepcional, pero dejó una cohorte especialmente interesante: miles de parejas se casaron justo cuando el país atravesaba su mayor ruptura de la vida cotidiana.
 
@@ -63,7 +67,7 @@ La acumulación es gradual. Al terminar el primer año, 0,4% ya registra un divo
 <div class="chart-title"><em>Gráfico 2: Porcentaje acumulado de matrimonios con un divorcio registrado</em></div>
 
 <div class="article-chart">
-  <img src="outputs/graphs/fig_km_overall.svg" alt="Porcentaje acumulado de matrimonios con un divorcio registrado durante los cinco años posteriores a la inscripción">
+  <img src="../../outputs/graphs/fig_km_overall.svg" alt="Porcentaje acumulado de matrimonios con un divorcio registrado durante los cinco años posteriores a la inscripción">
 </div>
 
 <div class="chart-caption"><em>Fuente: REMD 2020-2025, INEC. Elaboración propia. Nota: la curva muestra el porcentaje acumulado de matrimonios con un divorcio registrado durante los cinco años posteriores a su inscripción. La cohorte contiene 34.990 matrimonios.</em></div>
@@ -77,7 +81,7 @@ El 4,9% de 2020 es la proporción más alta entre las seis cohortes que podemos 
 <div class="chart-title"><em>Gráfico 3: Matrimonios con un divorcio registrado en cinco años, según el año de inscripción</em></div>
 
 <div class="article-chart">
-  <img src="outputs/graphs/fig_cohort_five_year_divorce.svg" alt="Porcentaje de matrimonios con un divorcio registrado dentro de cinco años para las cohortes inscritas entre 2015 y 2020; la cohorte de 2020 presenta el valor más alto">
+  <img src="../../outputs/graphs/fig_cohort_five_year_divorce.svg" alt="Porcentaje de matrimonios con un divorcio registrado dentro de cinco años para las cohortes inscritas entre 2015 y 2020; la cohorte de 2020 presenta el valor más alto">
 </div>
 
 <div class="chart-caption"><em>Fuente: REMD 2015-2025, INEC. Elaboración propia. Nota: cada barra sigue durante cinco años a los matrimonios de una cohorte y aplica la misma regla de enlace. Los denominadores contienen entre 56.704 y 60.809 matrimonios elegibles para las cohortes 2015-2019 y 34.990 para 2020.</em></div>
@@ -91,7 +95,7 @@ La brecha más grande aparece al comparar el número de hijos reconocidos por el
 <div class="chart-title"><em>Gráfico 4: Divorcios registrados según los hijos reconocidos al momento del matrimonio</em></div>
 
 <div class="article-chart">
-  <img src="outputs/graphs/fig_km_children.svg" alt="Porcentaje acumulado de matrimonios con un divorcio registrado según el número de hijos reconocidos al inscribir el matrimonio">
+  <img src="../../outputs/graphs/fig_km_children.svg" alt="Porcentaje acumulado de matrimonios con un divorcio registrado según el número de hijos reconocidos al inscribir el matrimonio">
 </div>
 
 <div class="chart-caption"><em>Fuente: REMD 2020-2025, INEC. Elaboración propia. Nota: las curvas muestran el porcentaje acumulado con un divorcio registrado. Se excluyen los matrimonios sin una categoría válida de hijos reconocidos.</em></div>
@@ -109,7 +113,7 @@ El estado civil anterior también separa las curvas. Cuando ambas personas eran 
 <div class="chart-title"><em>Gráfico 5: Divorcios registrados según el estado civil anterior</em></div>
 
 <div class="article-chart">
-  <img src="outputs/graphs/fig_km_prior_status.svg" alt="Porcentaje acumulado de matrimonios con un divorcio registrado según el estado civil anterior de la pareja">
+  <img src="../../outputs/graphs/fig_km_prior_status.svg" alt="Porcentaje acumulado de matrimonios con un divorcio registrado según el estado civil anterior de la pareja">
 </div>
 
 <div class="chart-caption"><em>Fuente: REMD 2020-2025, INEC. Elaboración propia. Nota: el primer grupo contiene 27.545 matrimonios en los que ambas personas eran solteras. El segundo contiene 6.266 matrimonios en los que al menos una persona ya se había divorciado. Los 1.179 matrimonios restantes quedan fuera de esta comparación.</em></div>
@@ -130,29 +134,13 @@ También dejan dos imágenes claras. Por número de hijos, las curvas forman una
 
 Cinco años no cuentan toda la historia de un matrimonio, pero sí permiten responder la pregunta que abrió este artículo. Entre los matrimonios inscritos en el año de la pandemia, alrededor de cinco de cada cien registraron un divorcio durante el periodo que pudimos observar.
 
-# Cómo hicimos el seguimiento
+# Notas metodológicas
 
-1. El Gráfico 1 cuenta las filas de las bases anuales de matrimonios y divorcios entre 2015 y 2025. Es una comparación de volúmenes de registro: no enlaza matrimonios con divorcios ni calcula cuántos matrimonios de cada año terminaron en divorcio.
+En el resto del artículo llamamos “divorcio registrado” a un registro de divorcio que pudimos conectar con uno de los matrimonios de una cohorte mediante el procedimiento descrito abajo.
 
-2. En el resto del artículo llamamos “divorcio registrado” a un registro de divorcio que pudimos conectar con uno de los matrimonios de una cohorte mediante el procedimiento descrito abajo.
+El enlace utiliza la fecha exacta del matrimonio, el sexo y las fechas de nacimiento de los dos integrantes de la pareja. Solo aceptamos combinaciones completas y únicas en las bases de matrimonios y divorcios.
 
-3. Para el Gráfico 3 repetimos el enlace por separado para las cohortes de 2015 a 2020. Cada matrimonio se observa hasta su quinto aniversario y solo se compara con los divorcios que podían ocurrir dentro de esa ventana. La cohorte de 2020 registra 4,9%, frente a un promedio ponderado de 4,5% entre 2015 y 2019.
-
-4. Antes de estimar las curvas, depuramos la cohorte de 2020. De los 38.938 matrimonios inscritos ese año, 1.337 no tienen todos los datos necesarios para el enlace y 2.606 comparten la misma combinación con otro matrimonio. También excluimos cinco matrimonios adicionales cuya combinación se repite entre los registros de divorcio. La cohorte analítica queda en 34.990 matrimonios.
-
-5. La cohorte principal contiene matrimonios inscritos durante 2020. La fecha inicial es la inscripción del matrimonio y la fecha del evento es la inscripción del divorcio. Ambas fechas representan el mismo tipo de acto administrativo.
-
-6. El enlace utiliza la fecha exacta del matrimonio, el sexo y las fechas de nacimiento de los dos integrantes de la pareja. Solo aceptamos combinaciones completas y únicas en las bases de matrimonios y divorcios.
-
-7. Cada matrimonio tiene una ventana individual de cinco años. Por esta razón, el seguimiento de un matrimonio inscrito en diciembre de 2020 termina en diciembre de 2025.
-
-8. Los divorcios se distribuyen por año de inscripción de la siguiente forma: 22 en 2020, 230 en 2021, 372 en 2022, 367 en 2023, 465 en 2024 y 258 en 2025. El valor de 2025 es menor porque la ventana termina en el aniversario de cada matrimonio, no al cierre del año calendario.
-
-9. Las curvas muestran `1 − S(t)`: el porcentaje acumulado de matrimonios con un divorcio registrado. Lo estimamos con el método de Kaplan-Meier y comparamos los grupos con pruebas de log-rank [@clark2003; @bewick2004]. Las diferencias son claras para el número de hijos y el estado civil anterior (p < 0,001).
-
-10. La combinación utilizada para enlazar los archivos no es un identificador administrativo común. Un error o un dato faltante puede impedir que un divorcio encuentre su matrimonio correspondiente. El análisis tampoco registra separaciones sin trámite legal ni divorcios ocurridos después del quinto aniversario.
-
-11. La comparación entre cohortes es descriptiva. Muestra que 2020 supera a los cinco años anteriores, pero no atribuye la diferencia a la pandemia. La composición de quienes se casaron y la calidad de los campos utilizados para el enlace también cambian entre años. En particular, la cohorte de 2020 pierde más registros durante la depuración que las cohortes anteriores.
+Las curvas muestran `1 − S(t)`: el porcentaje acumulado de matrimonios con un divorcio registrado. Lo estimamos con el método de Kaplan-Meier y comparamos los grupos con pruebas de log-rank [@clark2003; @bewick2004]. Las diferencias son claras para el número de hijos y el estado civil anterior (p < 0,001).
 
 # Referencias
 

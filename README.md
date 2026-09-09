@@ -36,9 +36,11 @@ The raw files come from the official INEC ANDA and BIINEC catalogs located throu
 
 ## Repository Map
 
-- `articulo_final.md`: final article with the corrected results and Salas's original narrative structure.
-- `articulo_final.html`: standalone rendered version of the final article.
-- `articulo_original_salas.md`: readable Markdown version of Salas's original article.
+- `report/article/articulo_final.md`: final article with the corrected results and Salas's original narrative structure.
+- `report/article/articulo_final.docx`: Word equivalent of the final article.
+- `report/article/archive/`: preserved historical article sources and the retired HTML rendering; these are not used by the pipeline.
+- `report/nota/nota_metodologica_ecudatamcp.md`: methodological note describing the public-data discovery and analysis workflow.
+- `report/nota/nota_metodologica_ecudatamcp.docx`: Word equivalent of the methodological note.
 - `MASTER.R`: single entry point for the full rebuild.
 - `code/`: data preparation and analysis scripts.
 - `data/`: raw, intermediate, and final datasets.

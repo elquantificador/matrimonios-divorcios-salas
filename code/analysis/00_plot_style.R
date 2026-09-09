@@ -25,13 +25,19 @@ quanti_cols <- c(
 )
 
 quanti_palette_binary <- c(quanti_cols[["blue"]], quanti_cols[["orange"]])
-quanti_palette_multi <- c(
+
+# Ordered child-count groups use a blue tonal scale, matching the ENIGHUR
+# charts while keeping every endpoint label readable on a white background.
+quanti_palette_children <- c(
   quanti_cols[["blue_dark"]],
-  "#2E6E98",
-  quanti_cols[["blue_mid"]],
-  quanti_cols[["blue_light"]],
-  quanti_cols[["blue_pale"]]
+  quanti_cols[["blue"]],
+  "#3F7EA0",
+  "#557F96",
+  "#6D8EA2"
 )
+
+quanti_figure_width <- 8
+quanti_figure_height <- 6
 
 quanti_theme <- function(base_size = 12) {
   theme_classic(base_size = base_size, base_family = "sans") +
