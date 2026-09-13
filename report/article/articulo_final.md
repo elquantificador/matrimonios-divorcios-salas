@@ -40,7 +40,7 @@ header-includes:
 
 Casarse en 2020 no fue casarse en cualquier año. La pandemia alteró ceremonias, hogares y planes de vida. También produjo muchas historias sobre parejas que se unieron durante el encierro y otras que no lo resistieron. Ahora que han pasado cinco años, los registros permiten seguir el rastro de esas bodas.
 
-El ejercicio puede resumirse de forma sencilla: tomamos los matrimonios inscritos en 2020 y buscamos cuáles vuelven a aparecer en los registros de divorcio hasta 2025. Para hacerlo usamos el Registro Estadístico de Matrimonios y Divorcios (REMD) del Instituto Nacional de Estadística y Censos (INEC) [@inec2020; @inec2021; @inec2022; @inec2023; @inec2024; @inec2025].
+En este ejercicio, tomamos los matrimonios inscritos en 2020 y buscamos cuáles vuelven a aparecer en los registros de divorcio hasta 2025. Para hacerlo usamos el Registro Estadístico de Matrimonios y Divorcios (REMD) del Instituto Nacional de Estadística y Censos (INEC) [@inec2020; @inec2021; @inec2022; @inec2023; @inec2024; @inec2025].
 
 ¿Qué encontramos? Cerca de cinco de cada cien matrimonios registran un divorcio antes de cumplir su quinto aniversario. La proporción cambia bastante según el número de hijos reconocidos y el estado civil anterior de la pareja.
 
@@ -54,13 +54,13 @@ Antes de seguir a las parejas que se casaron en 2020, conviene mirar el tamaño 
   <img src="../../outputs/graphs/fig_records_2015_2025.svg" alt="Matrimonios y divorcios registrados anualmente en Ecuador entre 2015 y 2025; ambas series caen con fuerza en 2020 y se recuperan en 2021">
 </div>
 
-<div class="chart-caption"><em>Fuente: REMD 2015-2025, INEC. Elaboración propia. Nota: cada barra sigue durante sus cinco primeros años a los matrimonios de una cohorte y aplica la misma regla de enlace.</em></div>
+<div class="chart-caption"><em>Fuente: REMD 2015-2025, INEC. Elaboración propia. Nota: cada línea cuenta los registros publicados para ese año. Los matrimonios y divorcios de un mismo año no corresponden necesariamente a las mismas parejas.</em></div>
 
 Frente a 2019, los matrimonios registrados cayeron 31,5% y los divorcios 45,7%. En 2021 hubo un rebote inmediato: los matrimonios volvieron a 56.921, prácticamente el nivel previo a la pandemia. La caída de 2020 fue excepcional, pero dejó una cohorte especialmente interesante: miles de parejas se casaron justo cuando el país atravesaba su mayor ruptura de la vida cotidiana.
 
 # Cinco años después, 4,9% registra un divorcio
 
-El resultado principal cabe en una línea: de los 34.990 matrimonios analizados, 1.714 registran un divorcio durante los cinco años siguientes. Eso equivale a 4,9% de la cohorte. Al final del seguimiento, 95,1% de los matrimonios no registra un divorcio.
+De los 34.990 matrimonios analizados, 1.714 registran un divorcio durante los cinco años siguientes. Eso equivale a 4,9% de la cohorte. Al final del seguimiento, 95,1% de los matrimonios no registra un divorcio.
 
 La acumulación es gradual. Al terminar el primer año, 0,4% ya registra un divorcio. La proporción sube a 1,3% en el segundo año, 2,4% en el tercero, 3,6% en el cuarto y 4,9% en el quinto.
 
@@ -102,7 +102,7 @@ La brecha más grande aparece al comparar el número de hijos reconocidos por el
 
 La imagen se parece a una escalera: cada hijo adicional coincide con una proporción menor. La distancia entre los extremos es grande. Los matrimonios con 0 hijos registran divorcios en una proporción más de seis veces mayor que aquellos con 4 o más hijos.
 
-Hay dos fuerzas detrás de esa escalera. La primera es lo que una pareja construye alrededor de sus hijos: cuidados, tiempo, gastos y decisiones compartidas. Separarse obliga a reorganizar todo eso, de modo que los hijos pueden aumentar el costo práctico y emocional de terminar el matrimonio [@becker1977]. La segunda funciona en sentido contrario: las parejas más estables también pueden ser las que llegan al matrimonio con más hijos en común. La literatura internacional que estudia conjuntamente la maternidad y el divorcio encuentra precisamente esa selección; además, suele hallar que la diferencia principal está entre no tener hijos y tener el primero, no en una protección automática por cada hijo adicional [@xu2022].
+Hay dos factores detrás de esta escalera. El primero es lo que una pareja construye alrededor de sus hijos: cuidados, tiempo, gastos y decisiones compartidas. Separarse obliga a reorganizar todo eso, de modo que los hijos pueden aumentar el costo práctico y emocional de terminar el matrimonio [@becker1977]. El segundo funciona en sentido contrario: las parejas más estables también pueden ser las que llegan al matrimonio con más hijos en común. La literatura internacional que estudia conjuntamente la maternidad y el divorcio encuentra precisamente esa selección; además, suele hallar que la diferencia principal está entre no tener hijos y tener el primero, no en una protección automática por cada hijo adicional [@xu2022].
 
 Este registro no permite separar ambas fuerzas. Lo que sí muestra con claridad es que, dentro de la cohorte de 2020, tener más hijos reconocidos por el matrimonio coincide con menos divorcios registrados durante los cinco años siguientes.
 
@@ -122,7 +122,7 @@ La diferencia es de 2,6 puntos porcentuales. Dicho de otra manera, el grupo con 
 
 Un divorcio anterior resume una historia familiar más compleja. Una segunda unión puede incluir hijos, obligaciones y relaciones con hogares formados antes del nuevo matrimonio. Los estudios sobre segundas nupcias en Estados Unidos encuentran que esa trayectoria importa: por ejemplo, la presencia de hijos de una relación anterior puede elevar el riesgo de una nueva ruptura, y las familias reconstituidas deben negociar más vínculos y responsabilidades [@teachman2008; @sweeney2010].
 
-Eso no convierte el divorcio previo en una marca personal. El REMD solo permite identificar el estado civil anterior; no muestra si existen hijastros, acuerdos económicos o convivencia previa. La lectura directa es que esa variable identifica matrimonios con historias familiares distintas y, en esta cohorte, con una proporción mayor de divorcios posteriores.
+El REMD solo permite identificar el estado civil anterior; no muestra si existen hijastros, acuerdos económicos o convivencia previa.
 
 # ¿Qué nos dicen estos cinco años?
 
