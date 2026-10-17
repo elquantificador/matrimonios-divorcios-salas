@@ -1,60 +1,77 @@
-# Matrimonios y divorcios en Ecuador
+# Repositorio de replicación de El Quantificador
 
-## Overview
+Este repositorio reúne los datos, el código y el artículo de una publicación
+de [El Quantificador](https://elquantificador.org/), el blog de análisis
+cuantitativo del Laboratorio de Investigación para el Desarrollo del Ecuador
+(LIDE). Todos los repositorios de artículos de El Quantificador tienen este
+mismo README y esta misma estructura de carpetas.
 
-This repository follows the marriages registered in Ecuador in 2020 through the REMD divorce records published from 2020 to 2025. The goal is to rebuild the linkage, the charts, and the survival analysis from code rather than from one long article file.
+Los datos propios de cada artículo (título, autoría, fuentes, estado y
+salidas) están en [`documentation/ficha.md`](documentation/ficha.md).
 
-## How to Replicate
+## Cómo replicar
 
-1. Clone the repository.
-2. Open the project from the repository root.
-3. Run `Rscript --vanilla MASTER.R`.
+1. Clona el repositorio y abre el archivo `.Rproj` de la raíz con RStudio, o
+   abre una terminal en la raíz del repositorio.
+2. Instala los paquetes de R que figuran en `documentation/ficha.md`.
+3. Corre desde la raíz:
 
-The pipeline verifies the required REMD inputs, prepares an analysis-ready cohort, and exports tables, figures, linkage diagnostics, and the R session information used for the rebuild.
+   ```text
+   Rscript MASTER.R
+   ```
 
-## Current Scope
+`MASTER.R` descarga los insumos a `data/raw/`, los limpia, calcula los
+resultados y escribe tablas y figuras en `outputs/`. También copia las
+figuras numeradas a `article/images/`.
 
-- Cohort: marriages registered in 2020.
-- Follow-up window: five years from each marriage registration date.
-- Event: a divorce registration linked to the marriage within that window.
-- Core outputs:
-  - linkage audit tables;
-  - a registration-to-registration linkage audit;
-  - descriptive charts for the 2020 cohort;
-  - Kaplan-Meier curves with enlarged y-axes for visual comparison; the overall curve includes a confidence band;
-  - five-year group estimates and log-rank comparisons.
+Los repositorios anteriores a 2026 que todavía no tienen `MASTER.R` explican
+cómo replicar en `documentation/ficha.md`.
 
-## Software & Versions
+Para ver el artículo, abre `article/index.Rmd` en RStudio y usa Knit. La
+versión publicada se genera desde el repositorio del sitio con `blogdown`.
 
-- R 4.5.x
-- Packages must be installed before running the analysis. The master script stops with a clear list if any are missing.
-- `outputs/tables/session_info.txt` records the R and package versions used for the latest rebuild.
+## Requisitos
 
-## Data Access
+- R y los paquetes listados en `documentation/ficha.md`.
+- Los scripts no instalan paquetes. Si falta alguno, R se detiene en
+  `library()` y te dice cuál es.
+- Para revisar el estilo del código: `lintr` y `styler`
+  (`Rscript code/setup/style_project.R`).
 
-The raw files come from the official INEC ANDA and BIINEC catalogs located through EcuDataMCP. This repository does not commit raw `.sav` files by default. The cleaning pipeline downloads and extracts the public archives into `data/raw/`; the 2024 divorce archive is kept locally because BIINEC serves it through an interactive download session.
+## Estructura
 
-## Repository Map
+```text
+MASTER.R               Punto de entrada: ejecuta el pipeline en orden
+article/               Artículo listo para copiar al sitio (index.Rmd)
+code/cleaning/         Descarga y limpieza de cada fuente
+code/analysis/         Cálculos, tablas y figuras
+code/functions/        Funciones compartidas por más de un script
+code/setup/            Herramientas fuera del pipeline (estilo y lint)
+data/raw/              Descargas originales, sin modificar (no se versionan)
+data/intermediate/     Bases limpias por fuente (no se versionan)
+data/final/            Bases listas para el análisis (no se versionan)
+documentation/         Ficha del artículo, fuentes, diccionarios y notas
+outputs/graphs/        Figuras generadas por el código
+outputs/tables/        Tablas generadas por el código
+```
 
-- `report/article/articulo_final.md`: final article with the corrected results and Salas's original narrative structure.
-- `report/article/articulo_final.docx`: Word equivalent of the final article.
-- `report/article/archive/`: preserved historical article sources and the retired HTML rendering; these are not used by the pipeline.
-- `report/nota/nota_metodologica_ecudatamcp.md`: methodological note describing the public-data discovery and analysis workflow.
-- `report/nota/nota_metodologica_ecudatamcp.docx`: Word equivalent of the methodological note.
-- `MASTER.R`: single entry point for the full rebuild.
-- `code/`: data preparation and analysis scripts.
-- `data/`: raw, intermediate, and final datasets.
-- `outputs/`: exported figures and tables.
-- `documentation/`: notes on variables, assumptions, and source structure.
+## Datos
 
-## Linkage design and limitation
+Las fuentes de cada artículo están en `documentation/fuentes.csv`, con su
+enlace oficial. Los datos crudos no se versionan: el script de descarga los
+vuelve a obtener. Los datos de terceros conservan los términos de su fuente
+(ver `DATA-NOTICE.md`).
 
-The primary linkage uses the exact marriage date and an order-independent pair made from each partner's sex and date of birth. It accepts only one-to-one matches and excludes combinations repeated in either source. Follow-up starts on the marriage registration date and ends on the divorce registration date, so both ends of the clock use comparable administrative fields. Every eligible marriage is observed for exactly five years.
+## Publicación en el sitio
 
-The exact marriage date must agree between the marriage and divorce files. This added condition makes the linkage stricter than matching on dates of birth alone.
+Copia el contenido de `article/` a `content/post/[categoria]/[slug]/` en el
+repositorio del sitio. Revisa que `authors` coincida con un archivo de
+`content/los-quantificadores/` y que `repository_url` apunte a este
+repositorio.
 
-The linkage combination is not a common administrative identifier. Data-entry errors can hide a real link, and unrelated couples can share the same values by chance. The analysis therefore measures registered divorces that this procedure links within five years. It does not measure separations, unregistered events, or complete relationship duration.
-
+Si un gráfico del artículo se publica también en redes o en Visualizaciones,
+se rehace en `graficos-el-quantificador` a partir de una tabla de
+`data/final/` o `outputs/tables/`, con su propia fila en el catálogo.
 
 ## Licencias y cómo citar
 
@@ -67,4 +84,5 @@ The linkage combination is not a common administrative identifier. Data-entry er
 Las cifras y resultados pueden citarse libremente. Menciona a los autores y a
 El Quantificador (LIDE) y enlaza la publicación original. Los usos comerciales
 de gráficos, tablas o texto requieren autorización previa:
-elquantificador@laboratoriolide.org. Ver también `CITATION.cff`.
+elquantificador@laboratoriolide.org. Ver también `CITATION.cff` y
+`CONTRIBUTING.md`.
