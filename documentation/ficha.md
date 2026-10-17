@@ -6,7 +6,7 @@ repositorios.
 
 ## Identificación
 
-- **Título:** Matrimonios y divorcios en Ecuador
+- **Título:** ¿Qué pasó con los matrimonios de la pandemia?
 - **Autoría:** Christian Salas Márquez
 - **Fecha de publicación:** 2026-09-16
 - **Artículo publicado:** https://elquantificador.org/post/valores/matrimonios-pandemia-ecuador-cinco-anos-despues/
