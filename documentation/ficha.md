@@ -7,49 +7,99 @@ repositorios.
 ## Identificación
 
 - **Título:** Matrimonios y divorcios en Ecuador
-- **Autoría:** [COMPLETAR: nombres, igual que en el sitio]
-- **Fecha de publicación:** [COMPLETAR: AAAA-MM-DD]
-- **Artículo publicado:** [COMPLETAR: enlace a elquantificador.org]
-- **Categoría:** [COMPLETAR: Economía, Política, Salud, Educación o Valores y
-  comportamiento]
-- **Edición:** [COMPLETAR: por ejemplo, Julio-Diciembre 2026]
+- **Autoría:** Christian Salas Márquez
+- **Fecha de publicación:** 2026-09-16
+- **Artículo publicado:** https://elquantificador.org/post/valores/matrimonios-pandemia-ecuador-cinco-anos-despues/
+- **Categoría:** Valores y comportamiento
+- **Edición:** Julio-Diciembre 2026
 
 ## Estado
 
-[COMPLETAR: en preparación, en revisión editorial o publicado. Anota qué falta
-para cerrar el artículo.]
+Publicado el 2026-09-16; el sitio registra una actualización el 2026-10-01. El
+título publicado es "¿Qué pasó con los matrimonios de la pandemia?"; el campo
+Título conserva el nombre del repositorio.
 
 ## Pregunta y alcance
 
-[COMPLETAR: dos o tres oraciones con la pregunta, el periodo, la cobertura
-geográfica y la unidad de análisis.]
+El artículo pregunta cuántos de los matrimonios inscritos en Ecuador en 2020
+registraron un divorcio antes de cumplir cinco años. Sigue a 34.990 matrimonios
+de 2020 enlazados con los registros de divorcio 2020 a 2025 del Registro
+Estadístico de Matrimonios y Divorcios (REMD) del INEC; 1.714 aparecen con un
+divorcio en ese plazo (4,9 %). La cobertura es nacional, la unidad de análisis
+es el matrimonio inscrito y el seguimiento se compara con las cohortes de
+matrimonios de 2015 a 2019.
 
 ## Requisitos
 
-- R [COMPLETAR: versión, por ejemplo 4.5.x].
-- Paquetes de R: [COMPLETAR: lista en orden alfabético].
+- R 4.5.x, según el README anterior; la versión exacta queda en
+  `outputs/tables/session_info.txt` al ejecutar `MASTER.R`.
+- Paquetes de R: dplyr, forcats, ggplot2, ggpointdensity, haven, here,
+  lubridate, purrr, readr, scales, stringr, survival, survminer, tibble.
+  `MASTER.R` se detiene con la lista de los que falten.
 
 ## Fuentes de datos
 
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR: descarga automática o manual] | `code/cleaning/00_download_fuente.R` |
+| Registro Estadístico de Matrimonios y Divorcios (REMD), archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, catálogo ANDA | 2015 a 2023 y 2025 (un par de archivos por año) | Descarga automática desde `anda.inec.gob.ec` | `code/cleaning/01_download_raw_data.R` |
+| REMD 2024, archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, BIINEC (catálogo 1134) | 2024 | Manual: BIINEC entrega el archivo en una sesión interactiva | `code/cleaning/01_download_raw_data.R` (verifica el archivo) |
 
-Si alguna fuente no permite descarga automática, explica aquí cómo obtenerla y
-dónde colocarla en `data/raw/`.
+Para el REMD 2024, descarga los archivos desde
+https://anda.inec.gob.ec/anda5/index.php/catalog/1134 y guárdalos en
+`data/raw/source_archives/` como `edv_2024.zip` (divorcios) y
+`remd_2024_spss.zip` (matrimonios), los nombres que el script espera. Los
+identificadores de catálogo y las rutas de descarga de cada año quedan en
+`data/intermediate/raw_file_inventory.csv` y en `documentation/fuentes.csv`.
 
 ## Salidas
 
-- `outputs/tables/[COMPLETAR].csv`: [COMPLETAR: qué contiene].
-- `outputs/graphs/[COMPLETAR].png`: [COMPLETAR: qué muestra].
-- `article/images/graficoN.png`: copias numeradas según el orden del texto.
+- `data/final/cohort_2020_final.rds` y `.csv`: cohorte de matrimonios de 2020
+  con el enlace a divorcios (no se versionan).
+- `outputs/tables/tab_linkage_audit.csv`, `tab_linkage_strategy_summary.csv`,
+  `tab_linkage_collisions.csv`: auditoría del enlace entre matrimonios y
+  divorcios.
+- `outputs/tables/tab_cohort_flow.csv` y `tab_analysis_summary.csv`: flujo de la
+  cohorte y resumen (34.990 matrimonios, 1.714 divorcios enlazados).
+- `outputs/tables/tab_annual_records_2015_2025.csv` y
+  `tab_children_event_summary.csv`: registros anuales y eventos según hijos.
+- `outputs/tables/tab_overall_survival.csv`, `tab_five_year_estimates.csv` y
+  `tab_logrank_tests.csv`: curva de supervivencia, estimaciones a cinco años y
+  pruebas log-rank.
+- `outputs/tables/tab_cohort_five_year_divorce.csv` y
+  `tab_prepandemic_cohort_summary.csv`: divorcio a cinco años por cohorte
+  2015 a 2020.
+- `outputs/tables/session_info.txt`: versiones de R y paquetes de la última
+  ejecución.
+- `outputs/graphs/fig_records_2015_2025`, `fig_age_hex_2020_cohort`,
+  `fig_km_overall`, `fig_km_children`, `fig_km_prior_status`,
+  `fig_five_year_estimates` y `fig_cohort_five_year_divorce` (`.png` y `.svg`):
+  registros anuales, edades de las parejas, curvas de Kaplan-Meier y
+  comparación de cohortes.
+- `report/article/articulo_final.md` y `.docx`: texto del artículo; la nota
+  metodológica está en `report/nota/`.
 
 ## Cómo replicar en este repositorio
 
-Este repositorio conserva sus instrucciones originales en la sección
-"README anterior". Si todavía no tiene `MASTER.R`, sigue esas instrucciones.
-Cuando se migre a la estructura estándar, reemplaza esta sección por los pasos
-de `MASTER.R`.
+Este repositorio ya tiene `MASTER.R`, que es el único punto de entrada.
+
+1. Clona el repositorio y ábrelo desde su raíz (el archivo `.here` fija la
+   raíz del proyecto).
+2. Instala los paquetes de la sección Requisitos; `MASTER.R` se detiene con un
+   mensaje si falta alguno.
+3. Si vas a reproducir el REMD 2024, coloca antes en
+   `data/raw/source_archives/` los archivos `edv_2024.zip` y
+   `remd_2024_spss.zip` (descarga manual desde BIINEC).
+4. Ejecuta `Rscript --vanilla MASTER.R`. En orden, descarga y extrae los
+   archivos SPSS a `data/raw/` (`01_download_raw_data.R`), valida los insumos
+   (`00_check.R`), construye la cohorte de 2020 y el enlace
+   (`02_build_cohort.R`), genera los resultados descriptivos
+   (`01_descriptive_outputs.R`), los de supervivencia
+   (`02_survival_outputs.R`) y la comparación de cohortes
+   (`03_compare_cohorts.R`), y guarda `outputs/tables/session_info.txt`.
+5. Revisa las tablas en `outputs/tables/` y las figuras en `outputs/graphs/`.
+
+Los archivos de `data/raw/`, `data/intermediate/` y `data/final/` no se
+versionan; se regeneran con el paso 4.
 
 ## README anterior
 

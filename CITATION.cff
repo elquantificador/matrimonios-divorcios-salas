@@ -1,10 +1,9 @@
 cff-version: 1.2.0
 message: "Si usas este material, cítalo con estos datos."
-title: "Matrimonios divorcios salas"
+title: "¿Qué pasó con los matrimonios de la pandemia?"
 type: dataset
 authors:
-  - name: "El Quantificador (LIDE)"
-    website: "https://elquantificador.org/"
+  - family-names: "Salas Márquez"
+    given-names: "Christian"
 repository-code: "https://github.com/elquantificador/matrimonios-divorcios-salas"
 license: MIT
-# Agrega aquí a las personas autoras del artículo cuando corresponda.
