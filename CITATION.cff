@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Si usas este material, cítalo con estos datos."
+title: "Matrimonios divorcios salas"
+type: dataset
+authors:
+  - name: "El Quantificador (LIDE)"
+    website: "https://elquantificador.org/"
+repository-code: "https://github.com/elquantificador/matrimonios-divorcios-salas"
+license: MIT
+# Agrega aquí a las personas autoras del artículo cuando corresponda.
