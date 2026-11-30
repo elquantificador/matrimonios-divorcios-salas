@@ -23,7 +23,7 @@ library(readr)
 library(scales)
 library(tibble)
 source(
-  here::here("code", "analysis", "00_plot_style.R"),
+  here::here("code", "functions", "plot_style.R"),
   encoding = "UTF-8"
 )
 

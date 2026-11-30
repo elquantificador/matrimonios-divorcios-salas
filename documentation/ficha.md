@@ -9,15 +9,15 @@ repositorios.
 - **Título:** ¿Qué pasó con los matrimonios de la pandemia?
 - **Autoría:** Christian Salas Márquez
 - **Fecha de publicación:** 2026-09-16
-- **Artículo publicado:** https://elquantificador.org/post/valores/matrimonios-pandemia-ecuador-cinco-anos-despues/
+- **Artículo publicado:** <https://elquantificador.org/post/valores/matrimonios-pandemia-ecuador-cinco-anos-despues/>
 - **Categoría:** Valores y comportamiento
 - **Edición:** Julio-Diciembre 2026
 
 ## Estado
 
-Publicado el 2026-09-16; el sitio registra una actualización el 2026-10-01. El
-título publicado es "¿Qué pasó con los matrimonios de la pandemia?"; el campo
-Título conserva el nombre del repositorio.
+Publicado el 2026-09-16; el sitio registra una actualización el 2026-10-01.
+`article/index.md` guarda el texto tal como salió en el sitio y
+`pdf/articulos/2026-09-16-matrimonios.pdf` es su PDF.
 
 ## Pregunta y alcance
 
@@ -27,29 +27,57 @@ de 2020 enlazados con los registros de divorcio 2020 a 2025 del Registro
 Estadístico de Matrimonios y Divorcios (REMD) del INEC; 1.714 aparecen con un
 divorcio en ese plazo (4,9 %). La cobertura es nacional, la unidad de análisis
 es el matrimonio inscrito y el seguimiento se compara con las cohortes de
-matrimonios de 2015 a 2019.
+matrimonios de 2015 a 2019. El enlace usa la fecha exacta del matrimonio y el
+par de sexo y fecha de nacimiento de los cónyuges; no es un identificador
+administrativo común (ver la sección del README anterior).
 
 ## Requisitos
 
-- R 4.5.x, según el README anterior; la versión exacta queda en
-  `outputs/tables/session_info.txt` al ejecutar `MASTER.R`.
+- R 4.5.x; la versión exacta queda en `outputs/tables/session_info.txt` al
+  ejecutar `MASTER.R`.
 - Paquetes de R: dplyr, forcats, ggplot2, ggpointdensity, haven, here,
   lubridate, purrr, readr, scales, stringr, survival, survminer, tibble.
-  `MASTER.R` se detiene con la lista de los que falten.
+- `.here` marca la raíz del proyecto para `here::here()`.
+- Pasos manuales: los archivos SPSS del REMD (ver Fuentes de datos).
 
 ## Fuentes de datos
 
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| Registro Estadístico de Matrimonios y Divorcios (REMD), archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, catálogo ANDA | 2015 a 2023 y 2025 (un par de archivos por año) | Descarga automática desde `anda.inec.gob.ec` | `code/cleaning/01_download_raw_data.R` |
-| REMD 2024, archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, BIINEC (catálogo 1134) | 2024 | Manual: BIINEC entrega el archivo en una sesión interactiva | `code/cleaning/01_download_raw_data.R` (verifica el archivo) |
+| Registro Estadístico de Matrimonios y Divorcios (REMD), archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, catálogo ANDA | 2015 a 2023 y 2025 (un par de archivos por año) | Descarga automática desde `anda.inec.gob.ec` (ver la nota sobre el bloqueo) | `code/cleaning/00_download_remd.R` |
+| REMD 2024, archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, BIINEC (catálogo 1134) | 2024 | Manual: BIINEC entrega el archivo en una sesión interactiva | `code/cleaning/00_download_remd.R` (usa el archivo guardado) |
 
 Para el REMD 2024, descarga los archivos desde
-https://anda.inec.gob.ec/anda5/index.php/catalog/1134 y guárdalos en
+<https://anda.inec.gob.ec/anda5/index.php/catalog/1134> y guárdalos en
 `data/raw/source_archives/` como `edv_2024.zip` (divorcios) y
 `remd_2024_spss.zip` (matrimonios), los nombres que el script espera. Los
 identificadores de catálogo y las rutas de descarga de cada año quedan en
-`data/intermediate/raw_file_inventory.csv` y en `documentation/fuentes.csv`.
+`documentation/fuentes.csv` y, tras la corrida, en
+`data/intermediate/raw_file_inventory.csv`.
+
+**Bloqueo de ANDA (2026-11-29).** Desde la red donde se probó la
+reestructuración, `anda.inec.gob.ec` respondió `403 Forbidden` a todas las
+páginas, incluidas las rutas `catalog/<id>/download/<id>` que usa el script.
+Si te pasa lo mismo, descarga a mano desde un navegador cada archivo de
+`documentation/fuentes.csv` y guárdalo en `data/raw/source_archives/` con el
+nombre de la columna `archive_file` de `code/cleaning/00_download_remd.R`
+(por ejemplo `ema_2016.zip`, `edv_2016.zip`, `ema_2015.sav`); el script usa
+los archivos ya guardados y no vuelve a descargarlos. Los datos crudos no se
+versionan, así que sin ellos `MASTER.R` se detiene en el primer paso.
+
+## Cómo replicar
+
+`Rscript MASTER.R` corre, cada uno en su propio entorno:
+
+1. `code/cleaning/00_download_remd.R`: descarga y extrae los archivos SPSS a
+   `data/raw/`.
+2. `code/cleaning/01_check_raw_files.R`: comprueba que estén los 22 archivos.
+3. `code/cleaning/02_build_cohort.R`: construye la cohorte de 2020 y el enlace.
+4. `code/analysis/01_descriptive_outputs.R`: resultados descriptivos.
+5. `code/analysis/02_survival_outputs.R`: resultados de supervivencia.
+6. `code/analysis/03_compare_cohorts.R`: comparación de cohortes.
+
+Al final guarda `outputs/tables/session_info.txt`.
 
 ## Salidas
 
@@ -68,38 +96,25 @@ identificadores de catálogo y las rutas de descarga de cada año quedan en
 - `outputs/tables/tab_cohort_five_year_divorce.csv` y
   `tab_prepandemic_cohort_summary.csv`: divorcio a cinco años por cohorte
   2015 a 2020.
-- `outputs/tables/session_info.txt`: versiones de R y paquetes de la última
-  ejecución.
 - `outputs/graphs/fig_records_2015_2025`, `fig_age_hex_2020_cohort`,
   `fig_km_overall`, `fig_km_children`, `fig_km_prior_status`,
   `fig_five_year_estimates` y `fig_cohort_five_year_divorce` (`.png` y `.svg`):
   registros anuales, edades de las parejas, curvas de Kaplan-Meier y
   comparación de cohortes.
-- `report/article/articulo_final.md` y `.docx`: texto del artículo; la nota
-  metodológica está en `report/nota/`.
+- `article/images/`: copias de cinco figuras del artículo con el mismo nombre
+  que en `outputs/graphs/` (el pipeline no las copia).
+- Solo una parte de las salidas se versiona; `.gitignore` conserva la lista
+  del autor.
 
-## Cómo replicar en este repositorio
+## Material archivado
 
-Este repositorio ya tiene `MASTER.R`, que es el único punto de entrada.
-
-1. Clona el repositorio y ábrelo desde su raíz (el archivo `.here` fija la
-   raíz del proyecto).
-2. Instala los paquetes de la sección Requisitos; `MASTER.R` se detiene con un
-   mensaje si falta alguno.
-3. Si vas a reproducir el REMD 2024, coloca antes en
-   `data/raw/source_archives/` los archivos `edv_2024.zip` y
-   `remd_2024_spss.zip` (descarga manual desde BIINEC).
-4. Ejecuta `Rscript --vanilla MASTER.R`. En orden, descarga y extrae los
-   archivos SPSS a `data/raw/` (`01_download_raw_data.R`), valida los insumos
-   (`00_check.R`), construye la cohorte de 2020 y el enlace
-   (`02_build_cohort.R`), genera los resultados descriptivos
-   (`01_descriptive_outputs.R`), los de supervivencia
-   (`02_survival_outputs.R`) y la comparación de cohortes
-   (`03_compare_cohorts.R`), y guarda `outputs/tables/session_info.txt`.
-5. Revisa las tablas en `outputs/tables/` y las figuras en `outputs/graphs/`.
-
-Los archivos de `data/raw/`, `data/intermediate/` y `data/final/` no se
-versionan; se regeneran con el paso 4.
+- `documentation/archive/report/article/articulo_final.md` y `.docx`: texto
+  final del artículo preparado antes de la publicación; `archive/` guarda los
+  borradores originales y el HTML retirado.
+- `documentation/archive/report/nota/`: nota metodológica sobre el uso de
+  EcuDataMCP.
+- `documentation/archive/references.bib` y `citation-es.csl`: bibliografía y
+  estilo que usa `articulo_final.md` (rutas relativas `../../`).
 
 ## README anterior
 

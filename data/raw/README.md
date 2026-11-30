@@ -14,4 +14,4 @@ Keep the downloaded file names stable so the scripts can find them without manua
 
 ## Dependencies
 
-Files are created by `code/cleaning/01_download_raw_data.R`. Their official INEC catalog identifiers and download routes are written to `data/intermediate/raw_file_inventory.csv`. Do not edit raw files by hand.
+Files are created by `code/cleaning/00_download_remd.R`. Their official INEC catalog identifiers and download routes are written to `data/intermediate/raw_file_inventory.csv`. Do not edit raw files by hand.

@@ -1,18 +1,22 @@
-# Code
+# Código
 
-## Purpose
+## Propósito
 
-This folder contains the full scripted workflow used to rebuild the project.
+Todo el código que produce los resultados del artículo, en el orden en que
+lo corre `MASTER.R`.
 
-## Contents
+## Contenido
 
-- `cleaning/`: scripts that download, standardize, and link source files.
-- `analysis/`: scripts that create tables, statistical results, and figures.
+- `cleaning/`: descarga y limpieza de cada fuente.
+- `analysis/`: cálculos, tablas y figuras.
+- `functions/`: funciones compartidas por más de un script.
+- `setup/`: herramientas fuera del pipeline.
 
-## Naming Convention
+## Convención de nombres
 
-Scripts use numeric prefixes to show execution order.
+`NN_verbo_descripcion.R`, con el número de orden de ejecución. Cada script
+empieza con la cabecera de cinco campos y secciones numeradas.
 
-## Dependencies
+## Dependencias
 
-Run scripts through `MASTER.R` so path handling and execution order stay consistent.
+Los scripts no instalan paquetes: usan `library()` al inicio.

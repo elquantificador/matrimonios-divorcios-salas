@@ -1,17 +1,19 @@
-# Analysis code
+# Analysis
 
-## Purpose
+## Propósito
 
-This folder produces descriptive summaries, survival results, and exported charts from the final cohort.
+Cálculos, tablas y figuras del artículo.
 
-## Contents
+## Contenido
 
-Expected scripts cover descriptive summaries, survival estimation, cohort comparison, and figure export.
+- `01_descriptive_outputs.R`: registros anuales 2015-2025 y edades de la cohorte.
+- `02_survival_outputs.R`: curvas de Kaplan-Meier, estimaciones a cinco años y pruebas log-rank.
+- `03_compare_cohorts.R`: divorcio a cinco años de las cohortes 2015 a 2020.
 
-## Naming Convention
+## Convención de nombres
 
-Use `NN_verb_description.R`, for example `02_survival_analysis.R`.
+`NN_verbo_descripcion.R`, en el orden de `MASTER.R`.
 
-## Dependencies
+## Dependencias
 
-These scripts require the final cohort file created by the cleaning pipeline.
+Lee `data/final/cohort_2020_final.rds`, `data/raw/` y `code/functions/plot_style.R`.

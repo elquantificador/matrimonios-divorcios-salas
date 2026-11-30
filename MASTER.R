@@ -1,100 +1,50 @@
 # ============================================================
-# MASTER SCRIPT
-# Author: OpenAI Codex
-# Purpose: Rebuild the REMD marriage-divorce analysis workflow
-# Inputs:  Raw REMD files downloaded into data/raw
-# Outputs: Final cohort files, audit tables, and exported graphs
+# Reproducir el artículo sobre los matrimonios de la pandemia
+# Author: Christian Salas Márquez y El Quantificador
+# Purpose: Ejecutar en orden los scripts de descarga, limpieza y análisis
+#   del REMD desde la raíz del repositorio. Ver el artículo es un paso
+#   aparte, documentado en README.md.
+# Inputs:  Los scripts de code/cleaning y code/analysis
+# Outputs: data/raw, data/intermediate, data/final, outputs/graphs y
+#   outputs/tables
 # ============================================================
 
 # 0. Setup ----
-# set.seed(42)
-utf8_locale <- Sys.setlocale("LC_CTYPE", ".UTF-8")
 
-if (is.na(utf8_locale) || !nzchar(utf8_locale)) {
-  stop("R could not activate a UTF-8 locale.", call. = FALSE)
-}
+library(purrr)
 
-required_packages <- c(
-  "here",
-  "dplyr",
-  "readr",
-  "purrr",
-  "stringr",
-  "forcats",
-  "haven",
-  "lubridate",
-  "ggplot2",
-  "ggpointdensity",
-  "survival",
-  "survminer",
-  "tibble"
+# Los archivos SPSS del INEC traen etiquetas con tildes.
+
+Sys.setlocale("LC_CTYPE", ".UTF-8")
+
+pipeline_scripts <- c(
+  "code/cleaning/00_download_remd.R",
+  "code/cleaning/01_check_raw_files.R",
+  "code/cleaning/02_build_cohort.R",
+  "code/analysis/01_descriptive_outputs.R",
+  "code/analysis/02_survival_outputs.R",
+  "code/analysis/03_compare_cohorts.R"
 )
 
-missing_packages <- required_packages[!vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)]
+# 1. Run the pipeline ----
 
-if (length(missing_packages) > 0) {
-  stop(
-    sprintf(
-      "Missing R packages: %s. Install them before running MASTER.R.",
-      paste(missing_packages, collapse = ", ")
-    ),
-    call. = FALSE
-  )
-}
+# Cada script corre en su propio entorno para que los objetos no pasen de
+# un paso a otro; un stop() en cualquier script detiene la corrida.
 
-purrr::walk(required_packages, library, character.only = TRUE)
-
-path_raw <- here::here("data", "raw")
-path_intermediate <- here::here("data", "intermediate")
-path_final <- here::here("data", "final")
-path_graphs <- here::here("outputs", "graphs")
-path_tables <- here::here("outputs", "tables")
-path_docs <- here::here("documentation")
-
-dir.create(path_raw, recursive = TRUE, showWarnings = FALSE)
-dir.create(path_intermediate, recursive = TRUE, showWarnings = FALSE)
-dir.create(path_final, recursive = TRUE, showWarnings = FALSE)
-dir.create(path_graphs, recursive = TRUE, showWarnings = FALSE)
-dir.create(path_tables, recursive = TRUE, showWarnings = FALSE)
-dir.create(path_docs, recursive = TRUE, showWarnings = FALSE)
-
-# 1. Acquire inputs ----
-source(
-  here::here("code", "cleaning", "01_download_raw_data.R"),
-  encoding = "UTF-8"
+walk(
+  pipeline_scripts,
+  \(pipeline_script) {
+    source(pipeline_script, local = new.env(), encoding = "UTF-8")
+  }
 )
 
-# 2. Check inputs ----
-source(
-  here::here("code", "cleaning", "00_check.R"),
-  encoding = "UTF-8"
-)
+# 2. Write run record ----
 
-# 3. Clean / Transform ----
-source(
-  here::here("code", "cleaning", "02_build_cohort.R"),
-  encoding = "UTF-8"
-)
+dir.create("outputs/tables", recursive = TRUE, showWarnings = FALSE)
 
-# 4. Analysis ----
-source(
-  here::here("code", "analysis", "01_descriptive_outputs.R"),
-  encoding = "UTF-8"
-)
-source(
-  here::here("code", "analysis", "02_survival_outputs.R"),
-  encoding = "UTF-8"
-)
-source(
-  here::here("code", "analysis", "03_compare_cohorts.R"),
-  encoding = "UTF-8"
-)
-
-# 5. Export ----
 writeLines(
   capture.output(sessionInfo()),
-  here::here("outputs", "tables", "session_info.txt")
+  "outputs/tables/session_info.txt"
 )
 
-message("Rebuild completed. Review outputs/tables and outputs/graphs.")
-invisible(sessionInfo())
+message("Pipeline completo. Revisa outputs/.")
