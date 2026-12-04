@@ -1,0 +1,132 @@
+{
+  "id": "matrimonios-2026-grafico1",
+  "kind": "line",
+  "config": {
+    "x": "anio",
+    "y": "registros",
+    "series": "tipo",
+    "x_format": "year",
+    "x_ticks": [2015, 2017, 2019, 2021, 2023, 2025],
+    "x_ticks_compact": [2015, 2020, 2025],
+    "x_label": "Año de registro",
+    "y_label": "Registros",
+    "show_points": true,
+    "palette": {
+      "Matrimonios": "#2D6A9F",
+      "Divorcios": "#D4691E"
+    }
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "anio": 2015,
+      "tipo": "Matrimonios",
+      "registros": 60636
+    },
+    {
+      "anio": 2016,
+      "tipo": "Matrimonios",
+      "registros": 57738
+    },
+    {
+      "anio": 2017,
+      "tipo": "Matrimonios",
+      "registros": 60353
+    },
+    {
+      "anio": 2018,
+      "tipo": "Matrimonios",
+      "registros": 60849
+    },
+    {
+      "anio": 2019,
+      "tipo": "Matrimonios",
+      "registros": 56865
+    },
+    {
+      "anio": 2020,
+      "tipo": "Matrimonios",
+      "registros": 38938
+    },
+    {
+      "anio": 2021,
+      "tipo": "Matrimonios",
+      "registros": 56921
+    },
+    {
+      "anio": 2022,
+      "tipo": "Matrimonios",
+      "registros": 55345
+    },
+    {
+      "anio": 2023,
+      "tipo": "Matrimonios",
+      "registros": 56546
+    },
+    {
+      "anio": 2024,
+      "tipo": "Matrimonios",
+      "registros": 53813
+    },
+    {
+      "anio": 2025,
+      "tipo": "Matrimonios",
+      "registros": 52044
+    },
+    {
+      "anio": 2015,
+      "tipo": "Divorcios",
+      "registros": 25692
+    },
+    {
+      "anio": 2016,
+      "tipo": "Divorcios",
+      "registros": 25648
+    },
+    {
+      "anio": 2017,
+      "tipo": "Divorcios",
+      "registros": 28771
+    },
+    {
+      "anio": 2018,
+      "tipo": "Divorcios",
+      "registros": 25670
+    },
+    {
+      "anio": 2019,
+      "tipo": "Divorcios",
+      "registros": 26815
+    },
+    {
+      "anio": 2020,
+      "tipo": "Divorcios",
+      "registros": 14568
+    },
+    {
+      "anio": 2021,
+      "tipo": "Divorcios",
+      "registros": 22488
+    },
+    {
+      "anio": 2022,
+      "tipo": "Divorcios",
+      "registros": 24595
+    },
+    {
+      "anio": 2023,
+      "tipo": "Divorcios",
+      "registros": 23556
+    },
+    {
+      "anio": 2024,
+      "tipo": "Divorcios",
+      "registros": 25555
+    },
+    {
+      "anio": 2025,
+      "tipo": "Divorcios",
+      "registros": 24991
+    }
+  ]
+}

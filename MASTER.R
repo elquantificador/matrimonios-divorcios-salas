@@ -23,7 +23,8 @@ pipeline_scripts <- c(
   "code/cleaning/02_build_cohort.R",
   "code/analysis/01_descriptive_outputs.R",
   "code/analysis/02_survival_outputs.R",
-  "code/analysis/03_compare_cohorts.R"
+  "code/analysis/03_compare_cohorts.R",
+  "code/analysis/04_export_observable_json.R"
 )
 
 # 1. Run the pipeline ----

@@ -1,0 +1,83 @@
+{
+  "id": "matrimonios-2026-grafico3",
+  "kind": "bar",
+  "config": {
+    "x": "cohorte",
+    "y": "porcentaje",
+    "label": "etiqueta",
+    "y_format": "percent_points",
+    "x_label": "Año de inscripción del matrimonio",
+    "y_label": "Con divorcio registrado en cinco años",
+    "palette": {
+      "2015": "#2D6A9F",
+      "2016": "#2D6A9F",
+      "2017": "#2D6A9F",
+      "2018": "#2D6A9F",
+      "2019": "#2D6A9F",
+      "2020": "#D4691E"
+    },
+    "tip_fields": [
+      {
+        "field": "cohorte",
+        "label": "Cohorte"
+      },
+      {
+        "field": "etiqueta",
+        "label": "Con divorcio registrado"
+      },
+      {
+        "field": "divorcios",
+        "label": "Divorcios registrados"
+      },
+      {
+        "field": "matrimonios",
+        "label": "Matrimonios elegibles"
+      }
+    ]
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "cohorte": "2015",
+      "porcentaje": 4.58,
+      "etiqueta": "4,6%",
+      "matrimonios": 60627,
+      "divorcios": 2776
+    },
+    {
+      "cohorte": "2016",
+      "porcentaje": 4.64,
+      "etiqueta": "4,6%",
+      "matrimonios": 57726,
+      "divorcios": 2681
+    },
+    {
+      "cohorte": "2017",
+      "porcentaje": 4.31,
+      "etiqueta": "4,3%",
+      "matrimonios": 60339,
+      "divorcios": 2599
+    },
+    {
+      "cohorte": "2018",
+      "porcentaje": 4.63,
+      "etiqueta": "4,6%",
+      "matrimonios": 60809,
+      "divorcios": 2817
+    },
+    {
+      "cohorte": "2019",
+      "porcentaje": 4.52,
+      "etiqueta": "4,5%",
+      "matrimonios": 56704,
+      "divorcios": 2563
+    },
+    {
+      "cohorte": "2020",
+      "porcentaje": 4.9,
+      "etiqueta": "4,9%",
+      "matrimonios": 34990,
+      "divorcios": 1714
+    }
+  ]
+}
