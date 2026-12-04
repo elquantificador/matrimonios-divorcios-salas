@@ -3,11 +3,12 @@
 # Author: Daniel Sánchez Pazmiño
 # Purpose: Escribir un JSON por gráfico del artículo para la versión
 #   interactiva (Observable Plot) en elquantificador.org. Los registros
-#   anuales y las cohortes salen de las tablas de outputs/tables. Las
-#   curvas de Kaplan-Meier (gráficos 2, 4 y 5) siguen como imagen.
+#   anuales, las cohortes y las curvas de Kaplan-Meier (gráficos 2, 4 y
+#   5) salen de las tablas de outputs/tables.
 # Inputs:  outputs/tables/tab_annual_records_2015_2025.csv,
-#   outputs/tables/tab_cohort_five_year_divorce.csv
-# Outputs: outputs/observable/grafico1.json, outputs/observable/grafico3.json
+#   outputs/tables/tab_cohort_five_year_divorce.csv,
+#   outputs/tables/tab_km_curves.csv
+# Outputs: outputs/observable/grafico1.json a grafico5.json
 # ============================================================
 
 # 0. Setup ----
@@ -41,6 +42,11 @@ annual_records <- read_csv(
 
 cohort_rates <- read_csv(
   file.path(tables_dir, "tab_cohort_five_year_divorce.csv"),
+  show_col_types = FALSE
+)
+
+km_curves <- read_csv(
+  file.path(tables_dir, "tab_km_curves.csv"),
   show_col_types = FALSE
 )
 
@@ -113,11 +119,120 @@ grafico3_json <- list(
   data = cohort_data
 )
 
-# 4. Write outputs ----
+# 4. Gráficos 2, 4 y 5: curvas de Kaplan-Meier ----
+
+# Un punto por mes de seguimiento, en puntos porcentuales. Los grupos
+# llevan los nombres cortos de las etiquetas de los gráficos de R, y el
+# tooltip dice el tiempo en años y meses.
+
+km_points <- km_curves |>
+  mutate(
+    meses = round(time * 12),
+    momento = case_when(
+      meses == 0 ~ "Inscripción",
+      meses %% 12 == 0 ~ paste(meses %/% 12, if_else(meses == 12, "año", "años")),
+      meses < 12 ~ paste(meses, if_else(meses == 1, "mes", "meses")),
+      TRUE ~ paste0(
+        meses %/% 12, if_else(meses %/% 12 == 1, " año y ", " años y "),
+        meses %% 12, if_else(meses %% 12 == 1, " mes", " meses")
+      )
+    ),
+    grupo = case_when(
+      group == "4 o más hijos" ~ "4+ hijos",
+      group == "Ambas personas solteras" ~ "Ambas solteras",
+      group == "Al menos una persona divorciada" ~ "Divorcio previo",
+      TRUE ~ group
+    ),
+    anios = round(time, 4),
+    porcentaje = round(100 * estimate, 3),
+    bajo = round(100 * conf_low, 3),
+    alto = round(100 * conf_high, 3)
+  )
+
+# Configuración común a las tres curvas: eje de cero a cinco años y
+# porcentajes con coma decimal. Los puntos mensuales se unen con rectas,
+# que a esta escala se ven como los escalones diarios del gráfico de R.
+
+km_config <- list(
+  x = "anios",
+  y = "porcentaje",
+  series = "grupo",
+  x_tip = "momento",
+  x_ticks = 0:5,
+  x_tick_rotate = 0,
+  x_label = "Años desde la inscripción",
+  y_label = "Matrimonios con un divorcio registrado",
+  y_format = "percent_points",
+  value_format = "percent_points"
+)
+
+grafico2_json <- list(
+  id = paste0(chart_prefix, "-grafico2"),
+  kind = "line",
+  config = c(
+    km_config,
+    list(
+      y_domain = c(0, 6),
+      y_ticks = 0:6,
+      band_low = "bajo",
+      band_high = "alto",
+      palette = list(`Todos los matrimonios` = quanti_cols[["blue"]])
+    )
+  ),
+  source_script = script_path,
+  data = km_points |>
+    filter(chart == "overall") |>
+    select(anios, momento, grupo, porcentaje, bajo, alto)
+)
+
+grafico4_json <- list(
+  id = paste0(chart_prefix, "-grafico4"),
+  kind = "line",
+  config = c(
+    km_config,
+    list(
+      y_domain = c(0, 6.5),
+      y_ticks = 0:6,
+      palette = set_names(
+        as.list(quanti_palette_children),
+        c("0 hijos", "1 hijo", "2 hijos", "3 hijos", "4+ hijos")
+      )
+    )
+  ),
+  source_script = script_path,
+  data = km_points |>
+    filter(chart == "children") |>
+    select(anios, momento, grupo, porcentaje)
+)
+
+grafico5_json <- list(
+  id = paste0(chart_prefix, "-grafico5"),
+  kind = "line",
+  config = c(
+    km_config,
+    list(
+      y_domain = c(0, 8),
+      y_ticks = seq(0, 8, by = 2),
+      palette = list(
+        `Ambas solteras` = quanti_palette_binary[[1]],
+        `Divorcio previo` = quanti_palette_binary[[2]]
+      )
+    )
+  ),
+  source_script = script_path,
+  data = km_points |>
+    filter(chart == "prior_status") |>
+    select(anios, momento, grupo, porcentaje)
+)
+
+# 5. Write outputs ----
 
 charts <- list(
   grafico1 = grafico1_json,
-  grafico3 = grafico3_json
+  grafico2 = grafico2_json,
+  grafico3 = grafico3_json,
+  grafico4 = grafico4_json,
+  grafico5 = grafico5_json
 )
 
 iwalk(

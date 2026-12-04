@@ -1,0 +1,1858 @@
+{
+  "id": "matrimonios-2026-grafico4",
+  "kind": "line",
+  "config": {
+    "x": "anios",
+    "y": "porcentaje",
+    "series": "grupo",
+    "x_tip": "momento",
+    "x_ticks": [0, 1, 2, 3, 4, 5],
+    "x_tick_rotate": 0,
+    "x_label": "Años desde la inscripción",
+    "y_label": "Matrimonios con un divorcio registrado",
+    "y_format": "percent_points",
+    "value_format": "percent_points",
+    "y_domain": [0, 6.5],
+    "y_ticks": [0, 1, 2, 3, 4, 5, 6],
+    "palette": {
+      "0 hijos": "#1A3A5C",
+      "1 hijo": "#2D6A9F",
+      "2 hijos": "#3F7EA0",
+      "3 hijos": "#557F96",
+      "4+ hijos": "#6D8EA2"
+    }
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "anios": 0,
+      "momento": "Inscripción",
+      "grupo": "0 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.0833,
+      "momento": "1 mes",
+      "grupo": "0 hijos",
+      "porcentaje": 0.004
+    },
+    {
+      "anios": 0.1667,
+      "momento": "2 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.018
+    },
+    {
+      "anios": 0.25,
+      "momento": "3 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.036
+    },
+    {
+      "anios": 0.3333,
+      "momento": "4 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.058
+    },
+    {
+      "anios": 0.4167,
+      "momento": "5 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.081
+    },
+    {
+      "anios": 0.5,
+      "momento": "6 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.103
+    },
+    {
+      "anios": 0.5833,
+      "momento": "7 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.144
+    },
+    {
+      "anios": 0.6667,
+      "momento": "8 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.234
+    },
+    {
+      "anios": 0.75,
+      "momento": "9 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.283
+    },
+    {
+      "anios": 0.8333,
+      "momento": "10 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.36
+    },
+    {
+      "anios": 0.9167,
+      "momento": "11 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.432
+    },
+    {
+      "anios": 1,
+      "momento": "1 año",
+      "grupo": "0 hijos",
+      "porcentaje": 0.517
+    },
+    {
+      "anios": 1.0833,
+      "momento": "1 año y 1 mes",
+      "grupo": "0 hijos",
+      "porcentaje": 0.598
+    },
+    {
+      "anios": 1.1667,
+      "momento": "1 año y 2 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.652
+    },
+    {
+      "anios": 1.25,
+      "momento": "1 año y 3 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.751
+    },
+    {
+      "anios": 1.3333,
+      "momento": "1 año y 4 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.805
+    },
+    {
+      "anios": 1.4167,
+      "momento": "1 año y 5 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 0.881
+    },
+    {
+      "anios": 1.5,
+      "momento": "1 año y 6 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 1.007
+    },
+    {
+      "anios": 1.5833,
+      "momento": "1 año y 7 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 1.169
+    },
+    {
+      "anios": 1.6667,
+      "momento": "1 año y 8 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 1.263
+    },
+    {
+      "anios": 1.75,
+      "momento": "1 año y 9 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 1.362
+    },
+    {
+      "anios": 1.8333,
+      "momento": "1 año y 10 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 1.479
+    },
+    {
+      "anios": 1.9167,
+      "momento": "1 año y 11 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 1.596
+    },
+    {
+      "anios": 2,
+      "momento": "2 años",
+      "grupo": "0 hijos",
+      "porcentaje": 1.704
+    },
+    {
+      "anios": 2.0833,
+      "momento": "2 años y 1 mes",
+      "grupo": "0 hijos",
+      "porcentaje": 1.807
+    },
+    {
+      "anios": 2.1667,
+      "momento": "2 años y 2 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 1.91
+    },
+    {
+      "anios": 2.25,
+      "momento": "2 años y 3 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.018
+    },
+    {
+      "anios": 2.3333,
+      "momento": "2 años y 4 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.14
+    },
+    {
+      "anios": 2.4167,
+      "momento": "2 años y 5 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.261
+    },
+    {
+      "anios": 2.5,
+      "momento": "2 años y 6 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.373
+    },
+    {
+      "anios": 2.5833,
+      "momento": "2 años y 7 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.481
+    },
+    {
+      "anios": 2.6667,
+      "momento": "2 años y 8 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.639
+    },
+    {
+      "anios": 2.75,
+      "momento": "2 años y 9 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.733
+    },
+    {
+      "anios": 2.8333,
+      "momento": "2 años y 10 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.836
+    },
+    {
+      "anios": 2.9167,
+      "momento": "2 años y 11 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 2.985
+    },
+    {
+      "anios": 3,
+      "momento": "3 años",
+      "grupo": "0 hijos",
+      "porcentaje": 3.088
+    },
+    {
+      "anios": 3.0833,
+      "momento": "3 años y 1 mes",
+      "grupo": "0 hijos",
+      "porcentaje": 3.205
+    },
+    {
+      "anios": 3.1667,
+      "momento": "3 años y 2 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 3.295
+    },
+    {
+      "anios": 3.25,
+      "momento": "3 años y 3 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 3.403
+    },
+    {
+      "anios": 3.3333,
+      "momento": "3 años y 4 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 3.493
+    },
+    {
+      "anios": 3.4167,
+      "momento": "3 años y 5 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 3.646
+    },
+    {
+      "anios": 3.5,
+      "momento": "3 años y 6 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 3.731
+    },
+    {
+      "anios": 3.5833,
+      "momento": "3 años y 7 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 3.843
+    },
+    {
+      "anios": 3.6667,
+      "momento": "3 años y 8 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 3.929
+    },
+    {
+      "anios": 3.75,
+      "momento": "3 años y 9 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 4.041
+    },
+    {
+      "anios": 3.8333,
+      "momento": "3 años y 10 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 4.203
+    },
+    {
+      "anios": 3.9167,
+      "momento": "3 años y 11 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 4.311
+    },
+    {
+      "anios": 4,
+      "momento": "4 años",
+      "grupo": "0 hijos",
+      "porcentaje": 4.446
+    },
+    {
+      "anios": 4.0833,
+      "momento": "4 años y 1 mes",
+      "grupo": "0 hijos",
+      "porcentaje": 4.563
+    },
+    {
+      "anios": 4.1667,
+      "momento": "4 años y 2 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 4.702
+    },
+    {
+      "anios": 4.25,
+      "momento": "4 años y 3 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 4.855
+    },
+    {
+      "anios": 4.3333,
+      "momento": "4 años y 4 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 4.985
+    },
+    {
+      "anios": 4.4167,
+      "momento": "4 años y 5 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 5.089
+    },
+    {
+      "anios": 4.5,
+      "momento": "4 años y 6 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 5.219
+    },
+    {
+      "anios": 4.5833,
+      "momento": "4 años y 7 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 5.372
+    },
+    {
+      "anios": 4.6667,
+      "momento": "4 años y 8 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 5.471
+    },
+    {
+      "anios": 4.75,
+      "momento": "4 años y 9 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 5.619
+    },
+    {
+      "anios": 4.8333,
+      "momento": "4 años y 10 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 5.749
+    },
+    {
+      "anios": 4.9167,
+      "momento": "4 años y 11 meses",
+      "grupo": "0 hijos",
+      "porcentaje": 5.839
+    },
+    {
+      "anios": 5,
+      "momento": "5 años",
+      "grupo": "0 hijos",
+      "porcentaje": 5.961
+    },
+    {
+      "anios": 0,
+      "momento": "Inscripción",
+      "grupo": "1 hijo",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.0833,
+      "momento": "1 mes",
+      "grupo": "1 hijo",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.1667,
+      "momento": "2 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.25,
+      "momento": "3 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.3333,
+      "momento": "4 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.4167,
+      "momento": "5 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.017
+    },
+    {
+      "anios": 0.5,
+      "momento": "6 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.034
+    },
+    {
+      "anios": 0.5833,
+      "momento": "7 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.034
+    },
+    {
+      "anios": 0.6667,
+      "momento": "8 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.051
+    },
+    {
+      "anios": 0.75,
+      "momento": "9 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.051
+    },
+    {
+      "anios": 0.8333,
+      "momento": "10 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.068
+    },
+    {
+      "anios": 0.9167,
+      "momento": "11 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.102
+    },
+    {
+      "anios": 1,
+      "momento": "1 año",
+      "grupo": "1 hijo",
+      "porcentaje": 0.153
+    },
+    {
+      "anios": 1.0833,
+      "momento": "1 año y 1 mes",
+      "grupo": "1 hijo",
+      "porcentaje": 0.17
+    },
+    {
+      "anios": 1.1667,
+      "momento": "1 año y 2 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.187
+    },
+    {
+      "anios": 1.25,
+      "momento": "1 año y 3 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.204
+    },
+    {
+      "anios": 1.3333,
+      "momento": "1 año y 4 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.221
+    },
+    {
+      "anios": 1.4167,
+      "momento": "1 año y 5 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.255
+    },
+    {
+      "anios": 1.5,
+      "momento": "1 año y 6 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.272
+    },
+    {
+      "anios": 1.5833,
+      "momento": "1 año y 7 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.289
+    },
+    {
+      "anios": 1.6667,
+      "momento": "1 año y 8 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.323
+    },
+    {
+      "anios": 1.75,
+      "momento": "1 año y 9 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.357
+    },
+    {
+      "anios": 1.8333,
+      "momento": "1 año y 10 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.391
+    },
+    {
+      "anios": 1.9167,
+      "momento": "1 año y 11 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.442
+    },
+    {
+      "anios": 2,
+      "momento": "2 años",
+      "grupo": "1 hijo",
+      "porcentaje": 0.527
+    },
+    {
+      "anios": 2.0833,
+      "momento": "2 años y 1 mes",
+      "grupo": "1 hijo",
+      "porcentaje": 0.629
+    },
+    {
+      "anios": 2.1667,
+      "momento": "2 años y 2 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.714
+    },
+    {
+      "anios": 2.25,
+      "momento": "2 años y 3 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.765
+    },
+    {
+      "anios": 2.3333,
+      "momento": "2 años y 4 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.833
+    },
+    {
+      "anios": 2.4167,
+      "momento": "2 años y 5 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.919
+    },
+    {
+      "anios": 2.5,
+      "momento": "2 años y 6 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 0.953
+    },
+    {
+      "anios": 2.5833,
+      "momento": "2 años y 7 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.021
+    },
+    {
+      "anios": 2.6667,
+      "momento": "2 años y 8 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.089
+    },
+    {
+      "anios": 2.75,
+      "momento": "2 años y 9 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.191
+    },
+    {
+      "anios": 2.8333,
+      "momento": "2 años y 10 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.242
+    },
+    {
+      "anios": 2.9167,
+      "momento": "2 años y 11 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.327
+    },
+    {
+      "anios": 3,
+      "momento": "3 años",
+      "grupo": "1 hijo",
+      "porcentaje": 1.395
+    },
+    {
+      "anios": 3.0833,
+      "momento": "3 años y 1 mes",
+      "grupo": "1 hijo",
+      "porcentaje": 1.48
+    },
+    {
+      "anios": 3.1667,
+      "momento": "3 años y 2 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.582
+    },
+    {
+      "anios": 3.25,
+      "momento": "3 años y 3 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.684
+    },
+    {
+      "anios": 3.3333,
+      "momento": "3 años y 4 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.752
+    },
+    {
+      "anios": 3.4167,
+      "momento": "3 años y 5 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.871
+    },
+    {
+      "anios": 3.5,
+      "momento": "3 años y 6 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 1.956
+    },
+    {
+      "anios": 3.5833,
+      "momento": "3 años y 7 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.041
+    },
+    {
+      "anios": 3.6667,
+      "momento": "3 años y 8 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.16
+    },
+    {
+      "anios": 3.75,
+      "momento": "3 años y 9 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.245
+    },
+    {
+      "anios": 3.8333,
+      "momento": "3 años y 10 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.279
+    },
+    {
+      "anios": 3.9167,
+      "momento": "3 años y 11 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.398
+    },
+    {
+      "anios": 4,
+      "momento": "4 años",
+      "grupo": "1 hijo",
+      "porcentaje": 2.534
+    },
+    {
+      "anios": 4.0833,
+      "momento": "4 años y 1 mes",
+      "grupo": "1 hijo",
+      "porcentaje": 2.568
+    },
+    {
+      "anios": 4.1667,
+      "momento": "4 años y 2 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.602
+    },
+    {
+      "anios": 4.25,
+      "momento": "4 años y 3 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.654
+    },
+    {
+      "anios": 4.3333,
+      "momento": "4 años y 4 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.722
+    },
+    {
+      "anios": 4.4167,
+      "momento": "4 años y 5 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 2.824
+    },
+    {
+      "anios": 4.5,
+      "momento": "4 años y 6 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 3.028
+    },
+    {
+      "anios": 4.5833,
+      "momento": "4 años y 7 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 3.096
+    },
+    {
+      "anios": 4.6667,
+      "momento": "4 años y 8 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 3.181
+    },
+    {
+      "anios": 4.75,
+      "momento": "4 años y 9 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 3.283
+    },
+    {
+      "anios": 4.8333,
+      "momento": "4 años y 10 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 3.453
+    },
+    {
+      "anios": 4.9167,
+      "momento": "4 años y 11 meses",
+      "grupo": "1 hijo",
+      "porcentaje": 3.572
+    },
+    {
+      "anios": 5,
+      "momento": "5 años",
+      "grupo": "1 hijo",
+      "porcentaje": 3.793
+    },
+    {
+      "anios": 0,
+      "momento": "Inscripción",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.0833,
+      "momento": "1 mes",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.1667,
+      "momento": "2 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.25,
+      "momento": "3 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.3333,
+      "momento": "4 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.4167,
+      "momento": "5 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.5,
+      "momento": "6 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.5833,
+      "momento": "7 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.6667,
+      "momento": "8 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.75,
+      "momento": "9 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.03
+    },
+    {
+      "anios": 0.8333,
+      "momento": "10 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.03
+    },
+    {
+      "anios": 0.9167,
+      "momento": "11 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.03
+    },
+    {
+      "anios": 1,
+      "momento": "1 año",
+      "grupo": "2 hijos",
+      "porcentaje": 0.03
+    },
+    {
+      "anios": 1.0833,
+      "momento": "1 año y 1 mes",
+      "grupo": "2 hijos",
+      "porcentaje": 0.06
+    },
+    {
+      "anios": 1.1667,
+      "momento": "1 año y 2 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.149
+    },
+    {
+      "anios": 1.25,
+      "momento": "1 año y 3 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.149
+    },
+    {
+      "anios": 1.3333,
+      "momento": "1 año y 4 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.149
+    },
+    {
+      "anios": 1.4167,
+      "momento": "1 año y 5 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.239
+    },
+    {
+      "anios": 1.5,
+      "momento": "1 año y 6 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.239
+    },
+    {
+      "anios": 1.5833,
+      "momento": "1 año y 7 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.239
+    },
+    {
+      "anios": 1.6667,
+      "momento": "1 año y 8 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.269
+    },
+    {
+      "anios": 1.75,
+      "momento": "1 año y 9 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.269
+    },
+    {
+      "anios": 1.8333,
+      "momento": "1 año y 10 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.299
+    },
+    {
+      "anios": 1.9167,
+      "momento": "1 año y 11 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.299
+    },
+    {
+      "anios": 2,
+      "momento": "2 años",
+      "grupo": "2 hijos",
+      "porcentaje": 0.328
+    },
+    {
+      "anios": 2.0833,
+      "momento": "2 años y 1 mes",
+      "grupo": "2 hijos",
+      "porcentaje": 0.358
+    },
+    {
+      "anios": 2.1667,
+      "momento": "2 años y 2 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.388
+    },
+    {
+      "anios": 2.25,
+      "momento": "2 años y 3 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.537
+    },
+    {
+      "anios": 2.3333,
+      "momento": "2 años y 4 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.627
+    },
+    {
+      "anios": 2.4167,
+      "momento": "2 años y 5 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.657
+    },
+    {
+      "anios": 2.5,
+      "momento": "2 años y 6 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.687
+    },
+    {
+      "anios": 2.5833,
+      "momento": "2 años y 7 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.717
+    },
+    {
+      "anios": 2.6667,
+      "momento": "2 años y 8 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.776
+    },
+    {
+      "anios": 2.75,
+      "momento": "2 años y 9 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.836
+    },
+    {
+      "anios": 2.8333,
+      "momento": "2 años y 10 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.866
+    },
+    {
+      "anios": 2.9167,
+      "momento": "2 años y 11 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 0.956
+    },
+    {
+      "anios": 3,
+      "momento": "3 años",
+      "grupo": "2 hijos",
+      "porcentaje": 0.985
+    },
+    {
+      "anios": 3.0833,
+      "momento": "3 años y 1 mes",
+      "grupo": "2 hijos",
+      "porcentaje": 1.045
+    },
+    {
+      "anios": 3.1667,
+      "momento": "3 años y 2 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.045
+    },
+    {
+      "anios": 3.25,
+      "momento": "3 años y 3 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.105
+    },
+    {
+      "anios": 3.3333,
+      "momento": "3 años y 4 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.165
+    },
+    {
+      "anios": 3.4167,
+      "momento": "3 años y 5 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.165
+    },
+    {
+      "anios": 3.5,
+      "momento": "3 años y 6 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.194
+    },
+    {
+      "anios": 3.5833,
+      "momento": "3 años y 7 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.314
+    },
+    {
+      "anios": 3.6667,
+      "momento": "3 años y 8 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.344
+    },
+    {
+      "anios": 3.75,
+      "momento": "3 años y 9 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.433
+    },
+    {
+      "anios": 3.8333,
+      "momento": "3 años y 10 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.493
+    },
+    {
+      "anios": 3.9167,
+      "momento": "3 años y 11 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.553
+    },
+    {
+      "anios": 4,
+      "momento": "4 años",
+      "grupo": "2 hijos",
+      "porcentaje": 1.642
+    },
+    {
+      "anios": 4.0833,
+      "momento": "4 años y 1 mes",
+      "grupo": "2 hijos",
+      "porcentaje": 1.702
+    },
+    {
+      "anios": 4.1667,
+      "momento": "4 años y 2 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.732
+    },
+    {
+      "anios": 4.25,
+      "momento": "4 años y 3 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.821
+    },
+    {
+      "anios": 4.3333,
+      "momento": "4 años y 4 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.911
+    },
+    {
+      "anios": 4.4167,
+      "momento": "4 años y 5 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 1.941
+    },
+    {
+      "anios": 4.5,
+      "momento": "4 años y 6 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 2.06
+    },
+    {
+      "anios": 4.5833,
+      "momento": "4 años y 7 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 2.09
+    },
+    {
+      "anios": 4.6667,
+      "momento": "4 años y 8 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 2.12
+    },
+    {
+      "anios": 4.75,
+      "momento": "4 años y 9 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 2.239
+    },
+    {
+      "anios": 4.8333,
+      "momento": "4 años y 10 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 2.299
+    },
+    {
+      "anios": 4.9167,
+      "momento": "4 años y 11 meses",
+      "grupo": "2 hijos",
+      "porcentaje": 2.389
+    },
+    {
+      "anios": 5,
+      "momento": "5 años",
+      "grupo": "2 hijos",
+      "porcentaje": 2.508
+    },
+    {
+      "anios": 0,
+      "momento": "Inscripción",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.0833,
+      "momento": "1 mes",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.1667,
+      "momento": "2 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.25,
+      "momento": "3 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.3333,
+      "momento": "4 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.4167,
+      "momento": "5 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.5,
+      "momento": "6 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.5833,
+      "momento": "7 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.6667,
+      "momento": "8 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.75,
+      "momento": "9 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.8333,
+      "momento": "10 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.9167,
+      "momento": "11 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1,
+      "momento": "1 año",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.0833,
+      "momento": "1 año y 1 mes",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.1667,
+      "momento": "1 año y 2 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.25,
+      "momento": "1 año y 3 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.3333,
+      "momento": "1 año y 4 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 1.4167,
+      "momento": "1 año y 5 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 1.5,
+      "momento": "1 año y 6 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 1.5833,
+      "momento": "1 año y 7 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 1.6667,
+      "momento": "1 año y 8 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 1.75,
+      "momento": "1 año y 9 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 1.8333,
+      "momento": "1 año y 10 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 1.9167,
+      "momento": "1 año y 11 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 2,
+      "momento": "2 años",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 2.0833,
+      "momento": "2 años y 1 mes",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 2.1667,
+      "momento": "2 años y 2 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 2.25,
+      "momento": "2 años y 3 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.073
+    },
+    {
+      "anios": 2.3333,
+      "momento": "2 años y 4 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.22
+    },
+    {
+      "anios": 2.4167,
+      "momento": "2 años y 5 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.22
+    },
+    {
+      "anios": 2.5,
+      "momento": "2 años y 6 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.22
+    },
+    {
+      "anios": 2.5833,
+      "momento": "2 años y 7 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.293
+    },
+    {
+      "anios": 2.6667,
+      "momento": "2 años y 8 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.366
+    },
+    {
+      "anios": 2.75,
+      "momento": "2 años y 9 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.44
+    },
+    {
+      "anios": 2.8333,
+      "momento": "2 años y 10 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.44
+    },
+    {
+      "anios": 2.9167,
+      "momento": "2 años y 11 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.44
+    },
+    {
+      "anios": 3,
+      "momento": "3 años",
+      "grupo": "3 hijos",
+      "porcentaje": 0.44
+    },
+    {
+      "anios": 3.0833,
+      "momento": "3 años y 1 mes",
+      "grupo": "3 hijos",
+      "porcentaje": 0.44
+    },
+    {
+      "anios": 3.1667,
+      "momento": "3 años y 2 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.44
+    },
+    {
+      "anios": 3.25,
+      "momento": "3 años y 3 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.44
+    },
+    {
+      "anios": 3.3333,
+      "momento": "3 años y 4 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.513
+    },
+    {
+      "anios": 3.4167,
+      "momento": "3 años y 5 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.513
+    },
+    {
+      "anios": 3.5,
+      "momento": "3 años y 6 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.586
+    },
+    {
+      "anios": 3.5833,
+      "momento": "3 años y 7 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.586
+    },
+    {
+      "anios": 3.6667,
+      "momento": "3 años y 8 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.659
+    },
+    {
+      "anios": 3.75,
+      "momento": "3 años y 9 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.659
+    },
+    {
+      "anios": 3.8333,
+      "momento": "3 años y 10 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.659
+    },
+    {
+      "anios": 3.9167,
+      "momento": "3 años y 11 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.659
+    },
+    {
+      "anios": 4,
+      "momento": "4 años",
+      "grupo": "3 hijos",
+      "porcentaje": 0.659
+    },
+    {
+      "anios": 4.0833,
+      "momento": "4 años y 1 mes",
+      "grupo": "3 hijos",
+      "porcentaje": 0.733
+    },
+    {
+      "anios": 4.1667,
+      "momento": "4 años y 2 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 0.879
+    },
+    {
+      "anios": 4.25,
+      "momento": "4 años y 3 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.026
+    },
+    {
+      "anios": 4.3333,
+      "momento": "4 años y 4 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.099
+    },
+    {
+      "anios": 4.4167,
+      "momento": "4 años y 5 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.099
+    },
+    {
+      "anios": 4.5,
+      "momento": "4 años y 6 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.099
+    },
+    {
+      "anios": 4.5833,
+      "momento": "4 años y 7 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.172
+    },
+    {
+      "anios": 4.6667,
+      "momento": "4 años y 8 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.245
+    },
+    {
+      "anios": 4.75,
+      "momento": "4 años y 9 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.319
+    },
+    {
+      "anios": 4.8333,
+      "momento": "4 años y 10 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.319
+    },
+    {
+      "anios": 4.9167,
+      "momento": "4 años y 11 meses",
+      "grupo": "3 hijos",
+      "porcentaje": 1.538
+    },
+    {
+      "anios": 5,
+      "momento": "5 años",
+      "grupo": "3 hijos",
+      "porcentaje": 1.612
+    },
+    {
+      "anios": 0,
+      "momento": "Inscripción",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.0833,
+      "momento": "1 mes",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.1667,
+      "momento": "2 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.25,
+      "momento": "3 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.3333,
+      "momento": "4 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.4167,
+      "momento": "5 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.5,
+      "momento": "6 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.5833,
+      "momento": "7 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.6667,
+      "momento": "8 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.75,
+      "momento": "9 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.8333,
+      "momento": "10 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.9167,
+      "momento": "11 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1,
+      "momento": "1 año",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.0833,
+      "momento": "1 año y 1 mes",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.1667,
+      "momento": "1 año y 2 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.25,
+      "momento": "1 año y 3 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.3333,
+      "momento": "1 año y 4 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0
+    },
+    {
+      "anios": 1.4167,
+      "momento": "1 año y 5 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.136
+    },
+    {
+      "anios": 1.5,
+      "momento": "1 año y 6 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.136
+    },
+    {
+      "anios": 1.5833,
+      "momento": "1 año y 7 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 1.6667,
+      "momento": "1 año y 8 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 1.75,
+      "momento": "1 año y 9 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 1.8333,
+      "momento": "1 año y 10 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 1.9167,
+      "momento": "1 año y 11 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2,
+      "momento": "2 años",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.0833,
+      "momento": "2 años y 1 mes",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.1667,
+      "momento": "2 años y 2 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.25,
+      "momento": "2 años y 3 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.3333,
+      "momento": "2 años y 4 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.4167,
+      "momento": "2 años y 5 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.5,
+      "momento": "2 años y 6 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.5833,
+      "momento": "2 años y 7 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.6667,
+      "momento": "2 años y 8 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.75,
+      "momento": "2 años y 9 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.271
+    },
+    {
+      "anios": 2.8333,
+      "momento": "2 años y 10 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 2.9167,
+      "momento": "2 años y 11 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 3,
+      "momento": "3 años",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 3.0833,
+      "momento": "3 años y 1 mes",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 3.1667,
+      "momento": "3 años y 2 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 3.25,
+      "momento": "3 años y 3 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 3.3333,
+      "momento": "3 años y 4 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 3.4167,
+      "momento": "3 años y 5 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 3.5,
+      "momento": "3 años y 6 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.407
+    },
+    {
+      "anios": 3.5833,
+      "momento": "3 años y 7 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.542
+    },
+    {
+      "anios": 3.6667,
+      "momento": "3 años y 8 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.542
+    },
+    {
+      "anios": 3.75,
+      "momento": "3 años y 9 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.542
+    },
+    {
+      "anios": 3.8333,
+      "momento": "3 años y 10 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.542
+    },
+    {
+      "anios": 3.9167,
+      "momento": "3 años y 11 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.542
+    },
+    {
+      "anios": 4,
+      "momento": "4 años",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.678
+    },
+    {
+      "anios": 4.0833,
+      "momento": "4 años y 1 mes",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.678
+    },
+    {
+      "anios": 4.1667,
+      "momento": "4 años y 2 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.678
+    },
+    {
+      "anios": 4.25,
+      "momento": "4 años y 3 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.813
+    },
+    {
+      "anios": 4.3333,
+      "momento": "4 años y 4 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.813
+    },
+    {
+      "anios": 4.4167,
+      "momento": "4 años y 5 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.813
+    },
+    {
+      "anios": 4.5,
+      "momento": "4 años y 6 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.813
+    },
+    {
+      "anios": 4.5833,
+      "momento": "4 años y 7 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.949
+    },
+    {
+      "anios": 4.6667,
+      "momento": "4 años y 8 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.949
+    },
+    {
+      "anios": 4.75,
+      "momento": "4 años y 9 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.949
+    },
+    {
+      "anios": 4.8333,
+      "momento": "4 años y 10 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.949
+    },
+    {
+      "anios": 4.9167,
+      "momento": "4 años y 11 meses",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.949
+    },
+    {
+      "anios": 5,
+      "momento": "5 años",
+      "grupo": "4+ hijos",
+      "porcentaje": 0.949
+    }
+  ]
+}

@@ -38,6 +38,7 @@ outputs/tables/*
 !outputs/tables/tab_linkage_strategy_summary.csv
 !outputs/tables/tab_overall_survival.csv
 !outputs/tables/tab_annual_records_2015_2025.csv
+!outputs/tables/tab_km_curves.csv
 !outputs/tables/tab_cohort_five_year_divorce.csv
 !outputs/tables/tab_prepandemic_cohort_summary.csv
 

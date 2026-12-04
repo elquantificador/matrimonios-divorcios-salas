@@ -1,0 +1,757 @@
+{
+  "id": "matrimonios-2026-grafico5",
+  "kind": "line",
+  "config": {
+    "x": "anios",
+    "y": "porcentaje",
+    "series": "grupo",
+    "x_tip": "momento",
+    "x_ticks": [0, 1, 2, 3, 4, 5],
+    "x_tick_rotate": 0,
+    "x_label": "Años desde la inscripción",
+    "y_label": "Matrimonios con un divorcio registrado",
+    "y_format": "percent_points",
+    "value_format": "percent_points",
+    "y_domain": [0, 8],
+    "y_ticks": [0, 2, 4, 6, 8],
+    "palette": {
+      "Ambas solteras": "#2D6A9F",
+      "Divorcio previo": "#D4691E"
+    }
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "anios": 0,
+      "momento": "Inscripción",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.0833,
+      "momento": "1 mes",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.004
+    },
+    {
+      "anios": 0.1667,
+      "momento": "2 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.004
+    },
+    {
+      "anios": 0.25,
+      "momento": "3 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.011
+    },
+    {
+      "anios": 0.3333,
+      "momento": "4 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.022
+    },
+    {
+      "anios": 0.4167,
+      "momento": "5 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.033
+    },
+    {
+      "anios": 0.5,
+      "momento": "6 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.051
+    },
+    {
+      "anios": 0.5833,
+      "momento": "7 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.065
+    },
+    {
+      "anios": 0.6667,
+      "momento": "8 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.105
+    },
+    {
+      "anios": 0.75,
+      "momento": "9 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.131
+    },
+    {
+      "anios": 0.8333,
+      "momento": "10 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.174
+    },
+    {
+      "anios": 0.9167,
+      "momento": "11 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.214
+    },
+    {
+      "anios": 1,
+      "momento": "1 año",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.265
+    },
+    {
+      "anios": 1.0833,
+      "momento": "1 año y 1 mes",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.316
+    },
+    {
+      "anios": 1.1667,
+      "momento": "1 año y 2 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.356
+    },
+    {
+      "anios": 1.25,
+      "momento": "1 año y 3 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.425
+    },
+    {
+      "anios": 1.3333,
+      "momento": "1 año y 4 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.454
+    },
+    {
+      "anios": 1.4167,
+      "momento": "1 año y 5 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.519
+    },
+    {
+      "anios": 1.5,
+      "momento": "1 año y 6 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.581
+    },
+    {
+      "anios": 1.5833,
+      "momento": "1 año y 7 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.69
+    },
+    {
+      "anios": 1.6667,
+      "momento": "1 año y 8 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.751
+    },
+    {
+      "anios": 1.75,
+      "momento": "1 año y 9 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.806
+    },
+    {
+      "anios": 1.8333,
+      "momento": "1 año y 10 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.879
+    },
+    {
+      "anios": 1.9167,
+      "momento": "1 año y 11 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 0.955
+    },
+    {
+      "anios": 2,
+      "momento": "2 años",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.046
+    },
+    {
+      "anios": 2.0833,
+      "momento": "2 años y 1 mes",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.133
+    },
+    {
+      "anios": 2.1667,
+      "momento": "2 años y 2 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.205
+    },
+    {
+      "anios": 2.25,
+      "momento": "2 años y 3 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.303
+    },
+    {
+      "anios": 2.3333,
+      "momento": "2 años y 4 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.39
+    },
+    {
+      "anios": 2.4167,
+      "momento": "2 años y 5 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.492
+    },
+    {
+      "anios": 2.5,
+      "momento": "2 años y 6 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.568
+    },
+    {
+      "anios": 2.5833,
+      "momento": "2 años y 7 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.626
+    },
+    {
+      "anios": 2.6667,
+      "momento": "2 años y 8 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.739
+    },
+    {
+      "anios": 2.75,
+      "momento": "2 años y 9 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.793
+    },
+    {
+      "anios": 2.8333,
+      "momento": "2 años y 10 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.866
+    },
+    {
+      "anios": 2.9167,
+      "momento": "2 años y 11 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 1.982
+    },
+    {
+      "anios": 3,
+      "momento": "3 años",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.066
+    },
+    {
+      "anios": 3.0833,
+      "momento": "3 años y 1 mes",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.146
+    },
+    {
+      "anios": 3.1667,
+      "momento": "3 años y 2 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.225
+    },
+    {
+      "anios": 3.25,
+      "momento": "3 años y 3 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.313
+    },
+    {
+      "anios": 3.3333,
+      "momento": "3 años y 4 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.396
+    },
+    {
+      "anios": 3.4167,
+      "momento": "3 años y 5 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.498
+    },
+    {
+      "anios": 3.5,
+      "momento": "3 años y 6 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.578
+    },
+    {
+      "anios": 3.5833,
+      "momento": "3 años y 7 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.676
+    },
+    {
+      "anios": 3.6667,
+      "momento": "3 años y 8 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.774
+    },
+    {
+      "anios": 3.75,
+      "momento": "3 años y 9 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.879
+    },
+    {
+      "anios": 3.8333,
+      "momento": "3 años y 10 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 2.984
+    },
+    {
+      "anios": 3.9167,
+      "momento": "3 años y 11 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.068
+    },
+    {
+      "anios": 4,
+      "momento": "4 años",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.184
+    },
+    {
+      "anios": 4.0833,
+      "momento": "4 años y 1 mes",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.249
+    },
+    {
+      "anios": 4.1667,
+      "momento": "4 años y 2 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.34
+    },
+    {
+      "anios": 4.25,
+      "momento": "4 años y 3 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.456
+    },
+    {
+      "anios": 4.3333,
+      "momento": "4 años y 4 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.565
+    },
+    {
+      "anios": 4.4167,
+      "momento": "4 años y 5 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.656
+    },
+    {
+      "anios": 4.5,
+      "momento": "4 años y 6 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.772
+    },
+    {
+      "anios": 4.5833,
+      "momento": "4 años y 7 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.885
+    },
+    {
+      "anios": 4.6667,
+      "momento": "4 años y 8 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 3.972
+    },
+    {
+      "anios": 4.75,
+      "momento": "4 años y 9 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 4.102
+    },
+    {
+      "anios": 4.8333,
+      "momento": "4 años y 10 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 4.222
+    },
+    {
+      "anios": 4.9167,
+      "momento": "4 años y 11 meses",
+      "grupo": "Ambas solteras",
+      "porcentaje": 4.32
+    },
+    {
+      "anios": 5,
+      "momento": "5 años",
+      "grupo": "Ambas solteras",
+      "porcentaje": 4.455
+    },
+    {
+      "anios": 0,
+      "momento": "Inscripción",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.0833,
+      "momento": "1 mes",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0
+    },
+    {
+      "anios": 0.1667,
+      "momento": "2 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.048
+    },
+    {
+      "anios": 0.25,
+      "momento": "3 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.08
+    },
+    {
+      "anios": 0.3333,
+      "momento": "4 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.112
+    },
+    {
+      "anios": 0.4167,
+      "momento": "5 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.16
+    },
+    {
+      "anios": 0.5,
+      "momento": "6 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.176
+    },
+    {
+      "anios": 0.5833,
+      "momento": "7 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.239
+    },
+    {
+      "anios": 0.6667,
+      "momento": "8 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.415
+    },
+    {
+      "anios": 0.75,
+      "momento": "9 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.479
+    },
+    {
+      "anios": 0.8333,
+      "momento": "10 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.575
+    },
+    {
+      "anios": 0.9167,
+      "momento": "11 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.702
+    },
+    {
+      "anios": 1,
+      "momento": "1 año",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.814
+    },
+    {
+      "anios": 1.0833,
+      "momento": "1 año y 1 mes",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.878
+    },
+    {
+      "anios": 1.1667,
+      "momento": "1 año y 2 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 0.958
+    },
+    {
+      "anios": 1.25,
+      "momento": "1 año y 3 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 1.021
+    },
+    {
+      "anios": 1.3333,
+      "momento": "1 año y 4 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 1.133
+    },
+    {
+      "anios": 1.4167,
+      "momento": "1 año y 5 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 1.245
+    },
+    {
+      "anios": 1.5,
+      "momento": "1 año y 6 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 1.452
+    },
+    {
+      "anios": 1.5833,
+      "momento": "1 año y 7 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 1.58
+    },
+    {
+      "anios": 1.6667,
+      "momento": "1 año y 8 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 1.708
+    },
+    {
+      "anios": 1.75,
+      "momento": "1 año y 9 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 1.867
+    },
+    {
+      "anios": 1.8333,
+      "momento": "1 año y 10 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.027
+    },
+    {
+      "anios": 1.9167,
+      "momento": "1 año y 11 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.154
+    },
+    {
+      "anios": 2,
+      "momento": "2 años",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.266
+    },
+    {
+      "anios": 2.0833,
+      "momento": "2 años y 1 mes",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.362
+    },
+    {
+      "anios": 2.1667,
+      "momento": "2 años y 2 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.49
+    },
+    {
+      "anios": 2.25,
+      "momento": "2 años y 3 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.585
+    },
+    {
+      "anios": 2.3333,
+      "momento": "2 años y 4 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.777
+    },
+    {
+      "anios": 2.4167,
+      "momento": "2 años y 5 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.857
+    },
+    {
+      "anios": 2.5,
+      "momento": "2 años y 6 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 2.984
+    },
+    {
+      "anios": 2.5833,
+      "momento": "2 años y 7 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 3.192
+    },
+    {
+      "anios": 2.6667,
+      "momento": "2 años y 8 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 3.367
+    },
+    {
+      "anios": 2.75,
+      "momento": "2 años y 9 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 3.591
+    },
+    {
+      "anios": 2.8333,
+      "momento": "2 años y 10 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 3.703
+    },
+    {
+      "anios": 2.9167,
+      "momento": "2 años y 11 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 3.846
+    },
+    {
+      "anios": 3,
+      "momento": "3 años",
+      "grupo": "Divorcio previo",
+      "porcentaje": 3.942
+    },
+    {
+      "anios": 3.0833,
+      "momento": "3 años y 1 mes",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.117
+    },
+    {
+      "anios": 3.1667,
+      "momento": "3 años y 2 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.165
+    },
+    {
+      "anios": 3.25,
+      "momento": "3 años y 3 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.293
+    },
+    {
+      "anios": 3.3333,
+      "momento": "3 años y 4 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.341
+    },
+    {
+      "anios": 3.4167,
+      "momento": "3 años y 5 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.548
+    },
+    {
+      "anios": 3.5,
+      "momento": "3 años y 6 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.612
+    },
+    {
+      "anios": 3.5833,
+      "momento": "3 años y 7 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.756
+    },
+    {
+      "anios": 3.6667,
+      "momento": "3 años y 8 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.772
+    },
+    {
+      "anios": 3.75,
+      "momento": "3 años y 9 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 4.852
+    },
+    {
+      "anios": 3.8333,
+      "momento": "3 años y 10 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 5.027
+    },
+    {
+      "anios": 3.9167,
+      "momento": "3 años y 11 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 5.203
+    },
+    {
+      "anios": 4,
+      "momento": "4 años",
+      "grupo": "Divorcio previo",
+      "porcentaje": 5.362
+    },
+    {
+      "anios": 4.0833,
+      "momento": "4 años y 1 mes",
+      "grupo": "Divorcio previo",
+      "porcentaje": 5.586
+    },
+    {
+      "anios": 4.1667,
+      "momento": "4 años y 2 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 5.729
+    },
+    {
+      "anios": 4.25,
+      "momento": "4 años y 3 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 5.905
+    },
+    {
+      "anios": 4.3333,
+      "momento": "4 años y 4 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 6.017
+    },
+    {
+      "anios": 4.4167,
+      "momento": "4 años y 5 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 6.112
+    },
+    {
+      "anios": 4.5,
+      "momento": "4 años y 6 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 6.336
+    },
+    {
+      "anios": 4.5833,
+      "momento": "4 años y 7 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 6.527
+    },
+    {
+      "anios": 4.6667,
+      "momento": "4 años y 8 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 6.607
+    },
+    {
+      "anios": 4.75,
+      "momento": "4 años y 9 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 6.735
+    },
+    {
+      "anios": 4.8333,
+      "momento": "4 años y 10 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 6.878
+    },
+    {
+      "anios": 4.9167,
+      "momento": "4 años y 11 meses",
+      "grupo": "Divorcio previo",
+      "porcentaje": 7.006
+    },
+    {
+      "anios": 5,
+      "momento": "5 años",
+      "grupo": "Divorcio previo",
+      "porcentaje": 7.134
+    }
+  ]
+}
