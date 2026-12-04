@@ -8,6 +8,8 @@ Todo lo que produce el código.
 
 - `graphs/` y `tables/`: figuras y tablas del análisis.
 - `pdf/`: PDF del artículo publicado (ver `pdf/README.md`).
+- `observable/`: datos de los gráficos interactivos del sitio, un JSON por
+  gráfico.
 
 ## Convención de nombres
 
