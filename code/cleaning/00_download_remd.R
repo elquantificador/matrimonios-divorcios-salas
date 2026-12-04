@@ -1,9 +1,9 @@
 # ============================================================
 # Download and prepare the official REMD source files
 # Author: El Quantificador
-# Purpose: Acquire the 2015-2025 marriage and divorce records
-#          located through EcuDataMCP
-# Inputs:  Official INEC ANDA and BIINEC archives
+# Purpose: Acquire the 2015-2025 marriage and divorce records from the
+#          INEC statistics pages (ecuadorencifras.gob.ec)
+# Inputs:  Official INEC SPSS archives, one or two per year
 # Outputs: Canonically named raw .sav files and a source inventory
 # ============================================================
 
@@ -23,54 +23,45 @@ dir.create(path_archives, recursive = TRUE, showWarnings = FALSE)
 dir.create(path_intermediate, recursive = TRUE, showWarnings = FALSE)
 options(timeout = max(600, getOption("timeout")))
 
-sources <- tribble(
-  ~target_file, ~operation, ~year, ~catalog_id, ~archive_file, ~download_url, ~member_pattern, ~inner_archive_pattern, ~direct_file, ~access_method,
-  "remd_matrimonios_2015.sav", "Matrimonios", 2015L, 572L, "ema_2015.sav", "https://anda.inec.gob.ec/anda5/index.php/catalog/572/download/8721", NA_character_, NA_character_, TRUE, "ANDA direct download",
-  "remd_divorcios_2015.sav", "Divorcios", 2015L, 572L, "edv_2015.sav", "https://anda.inec.gob.ec/anda5/index.php/catalog/572/download/8722", NA_character_, NA_character_, TRUE, "ANDA direct download",
-  "remd_matrimonios_2016.sav", "Matrimonios", 2016L, 596L, "ema_2016.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/596/download/9774", "EMA.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_divorcios_2016.sav", "Divorcios", 2016L, 596L, "edv_2016.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/596/download/9775", "EDV.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_matrimonios_2017.sav", "Matrimonios", 2017L, 651L, "ema_2017.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/651/download/11423", "EMA.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_divorcios_2017.sav", "Divorcios", 2017L, 651L, "edv_2017.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/651/download/11424", "EDV.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_matrimonios_2018.sav", "Matrimonios", 2018L, 739L, "ema_2018.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/739/download/13958", "EMA.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_divorcios_2018.sav", "Divorcios", 2018L, 739L, "edv_2018.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/739/download/13959", "EDV.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_matrimonios_2019.sav", "Matrimonios", 2019L, 815L, "ema_2019.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/815/download/16519", "EMA.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_divorcios_2019.sav", "Divorcios", 2019L, 815L, "edv_2019.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/815/download/16520", "EDV.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_matrimonios_2020.sav", "Matrimonios", 2020L, 892L, "ema_2020.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/892/download/18700", "EMA_2020[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_divorcios_2020.sav", "Divorcios", 2020L, 892L, "edv_2020.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/892/download/18701", "EDV_2020[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_matrimonios_2021.sav", "Matrimonios", 2021L, 923L, "ema_2021.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/923/download/19302", "EMA.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_divorcios_2021.sav", "Divorcios", 2021L, 923L, "edv_2021.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/923/download/19303", "EDV_2021[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_matrimonios_2022.sav", "Matrimonios", 2022L, 972L, "ema_2022.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/972/download/20580", "EMA.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_divorcios_2022.sav", "Divorcios", 2022L, 972L, "edv_2022.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/972/download/20581", "EDV_2022[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_matrimonios_2023.sav", "Matrimonios", 2023L, 1038L, "ema_2023.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/1038/download/22367", "EMA.*[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_divorcios_2023.sav", "Divorcios", 2023L, 1038L, "edv_2023.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/1038/download/22368", "EDV_2023[.]sav$", NA_character_, FALSE, "ANDA direct download",
-  "remd_matrimonios_2024.sav", "Matrimonios", 2024L, 1134L, "remd_2024_spss.zip", NA_character_, "EMA_2024[.]sav$", NA_character_, FALSE, "BIINEC session download",
-  "remd_divorcios_2024.sav", "Divorcios", 2024L, 1134L, "edv_2024.zip", NA_character_, "EDV_2024[.]sav$", NA_character_, FALSE, "BIINEC session download",
-  "remd_matrimonios_2025.sav", "Matrimonios", 2025L, 1315L, "remd_2025.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/1315/download/27811", "EMA_2025[.]sav$", "Base_de_Datos_EDV_EMA_SPSS[.]zip$", FALSE, "ANDA direct download",
-  "remd_divorcios_2025.sav", "Divorcios", 2025L, 1315L, "remd_2025.zip", "https://anda.inec.gob.ec/anda5/index.php/catalog/1315/download/27811", "EDV_2025[.]sav$", "Base_de_Datos_EDV_EMA_SPSS[.]zip$", FALSE, "ANDA direct download"
-) |>
-  mutate(
-    catalog_url = paste0(
-      "https://anda.inec.gob.ec/anda5/index.php/catalog/",
-      catalog_id
-    )
-  )
+# INEC publishes each year on its own page with a different archive
+# layout. The ANDA catalogue serves the same files but answered 403 in
+# 2026, so the script reads the public pages instead. Some archives hold
+# the .sav inside a second zip; inner_archive_pattern names that zip.
 
-download_archive <- function(archive_file, download_url, catalog_url) {
+inec_data <- "https://www.ecuadorencifras.gob.ec/documentos/datos/Poblacion_y_Demografia"
+inec_web <- "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Poblacion_y_Demografia/Matrimonios_Divorcios"
+
+sources <- tribble(
+  ~target_file, ~operation, ~year, ~archive_file, ~download_url, ~member_pattern, ~inner_archive_pattern,
+  "remd_matrimonios_2015.sav", "Matrimonios", 2015L, "bdd_matrimonios_2015_spss.zip", paste0(inec_data, "/matrimonios/spss/bdd_matrimonios_2015_spss.zip"), "[.]sav$", NA_character_,
+  "remd_divorcios_2015.sav", "Divorcios", 2015L, "bdd_divorcios_2015_spss.zip", paste0(inec_data, "/divorcios/spss/bdd_divorcios_2015_spss.zip"), "[.]sav$", NA_character_,
+  "remd_matrimonios_2016.sav", "Matrimonios", 2016L, "bdd_matrimonios_2016_spss.zip", paste0(inec_data, "/matrimonios/spss/bdd_matrimonios_2016_spss.zip"), "[.]sav$", NA_character_,
+  "remd_divorcios_2016.sav", "Divorcios", 2016L, "bdd_divorcios_2016_spss.zip", paste0(inec_data, "/divorcios/spss/bdd_divorcios_2016_spss.zip"), "[.]sav$", NA_character_,
+  "remd_matrimonios_2017.sav", "Matrimonios", 2017L, "bdd_matrimonios_2017_spss.zip", paste0(inec_data, "/matrimonios/spss/bdd_matrimonios_2017_spss.zip"), "[.]sav$", "[.]zip$",
+  "remd_divorcios_2017.sav", "Divorcios", 2017L, "bdd_divorcios_2017_spss.zip", paste0(inec_data, "/divorcios/spss/bdd_divorcios_2017_spss.zip"), "[.]sav$", "[.]zip$",
+  "remd_matrimonios_2018.sav", "Matrimonios", 2018L, "bdd_matrimonios_divorcios_2018_spss.zip", paste0(inec_data, "/matrimonios/spss/bdd_matrimonios_divorcios_2018_spss.zip"), "EMA 2018[.]sav$", NA_character_,
+  "remd_divorcios_2018.sav", "Divorcios", 2018L, "bdd_matrimonios_divorcios_2018_spss.zip", paste0(inec_data, "/matrimonios/spss/bdd_matrimonios_divorcios_2018_spss.zip"), "EDV 2018[.]sav$", NA_character_,
+  "remd_matrimonios_2019.sav", "Matrimonios", 2019L, "bdd_Mat-Div-2019_spss.zip", paste0(inec_web, "/2019/bdd_Mat-Div-2019_spss.zip"), "[.]sav$", "EMA_2019[.]zip$",
+  "remd_divorcios_2019.sav", "Divorcios", 2019L, "bdd_Mat-Div-2019_spss.zip", paste0(inec_web, "/2019/bdd_Mat-Div-2019_spss.zip"), "[.]sav$", "EDV_2019[.]zip$",
+  "remd_matrimonios_2020.sav", "Matrimonios", 2020L, "Base_de_datos_EMD_2020.zip", paste0(inec_web, "/2020/Base_de_datos_EMD_2020.zip"), "[.]sav$", "EMA_2020[.]zip$",
+  "remd_divorcios_2020.sav", "Divorcios", 2020L, "Base_de_datos_EMD_2020.zip", paste0(inec_web, "/2020/Base_de_datos_EMD_2020.zip"), "[.]sav$", "EDV_2020[.]zip$",
+  "remd_matrimonios_2021.sav", "Matrimonios", 2021L, "Base_de_datos_EDV_EMA_2021.zip", paste0(inec_web, "/2021/Base_de_datos_EDV_EMA_2021.zip"), "[.]sav$", "EMA_2021[.]zip$",
+  "remd_divorcios_2021.sav", "Divorcios", 2021L, "Base_de_datos_EDV_EMA_2021.zip", paste0(inec_web, "/2021/Base_de_datos_EDV_EMA_2021.zip"), "[.]sav$", "EDV_2021[.]zip$",
+  "remd_matrimonios_2022.sav", "Matrimonios", 2022L, "Bases_de_datos_EDV_EMA_2022.zip", paste0(inec_web, "/2022/Bases_de_datos_EDV_EMA_2022.zip"), "[.]sav$", "EMA_2022[.]zip$",
+  "remd_divorcios_2022.sav", "Divorcios", 2022L, "Bases_de_datos_EDV_EMA_2022.zip", paste0(inec_web, "/2022/Bases_de_datos_EDV_EMA_2022.zip"), "[.]sav$", "EDV_2022[.]zip$",
+  "remd_matrimonios_2023.sav", "Matrimonios", 2023L, "remd_2023_spss.zip", paste0(inec_web, "/2023/Base_de_Datos_EDV_EMA_SPSS.zip"), "EMA_2023[.]sav$", NA_character_,
+  "remd_divorcios_2023.sav", "Divorcios", 2023L, "remd_2023_spss.zip", paste0(inec_web, "/2023/Base_de_Datos_EDV_EMA_SPSS.zip"), "EDV_2023[.]sav$", NA_character_,
+  "remd_matrimonios_2024.sav", "Matrimonios", 2024L, "remd_2024_spss.zip", paste0(inec_web, "/2024/Base_de_Datos_EDV_EMA_SPSS.zip"), "EMA_2024[.]sav$", NA_character_,
+  "remd_divorcios_2024.sav", "Divorcios", 2024L, "remd_2024_spss.zip", paste0(inec_web, "/2024/Base_de_Datos_EDV_EMA_SPSS.zip"), "EDV_2024[.]sav$", NA_character_,
+  "remd_matrimonios_2025.sav", "Matrimonios", 2025L, "remd_2025_spss.zip", paste0(inec_web, "/2025/Base_de_Datos_EDV_EMA_SPSS.zip"), "EMA_2025[.]sav$", NA_character_,
+  "remd_divorcios_2025.sav", "Divorcios", 2025L, "remd_2025_spss.zip", paste0(inec_web, "/2025/Base_de_Datos_EDV_EMA_SPSS.zip"), "EDV_2025[.]sav$", NA_character_
+)
+
+download_archive <- function(archive_file, download_url) {
   archive_path <- file.path(path_archives, archive_file)
 
   if (file.exists(archive_path) && file.info(archive_path)$size > 0) {
     return(archive_path)
-  }
-
-  if (is.na(download_url)) {
-    stop(
-      paste0(
-        "The 2024 divorce archive must be downloaded from INEC BIINEC ",
-        "and saved as data/raw/source_archives/edv_2024.zip. Catalog: ",
-        catalog_url
-      ),
-      call. = FALSE
-    )
   }
 
   partial_path <- paste0(archive_path, ".part")
@@ -97,17 +88,8 @@ extract_sav <- function(
   archive_path,
   member_pattern,
   destination,
-  inner_archive_pattern = NA_character_,
-  direct_file = FALSE
+  inner_archive_pattern = NA_character_
 ) {
-  if (direct_file) {
-    if (!file.copy(archive_path, destination, overwrite = TRUE)) {
-      stop(sprintf("Could not copy %s", basename(destination)), call. = FALSE)
-    }
-
-    return(destination)
-  }
-
   temp_dir <- tempfile("remd_extract_")
   dir.create(temp_dir)
   on.exit(unlink(temp_dir, recursive = TRUE, force = TRUE), add = TRUE)
@@ -152,26 +134,21 @@ prepare_source <- function(
   target_file,
   operation,
   year,
-  catalog_id,
   archive_file,
   download_url,
   member_pattern,
-  inner_archive_pattern,
-  direct_file,
-  access_method,
-  catalog_url
+  inner_archive_pattern
 ) {
   target_path <- file.path(path_raw, target_file)
   archive_path <- file.path(path_archives, archive_file)
 
   if (!file.exists(target_path) || file.info(target_path)$size <= 0) {
-    archive_path <- download_archive(archive_file, download_url, catalog_url)
+    archive_path <- download_archive(archive_file, download_url)
     extract_sav(
       archive_path,
       member_pattern,
       target_path,
-      inner_archive_pattern,
-      direct_file
+      inner_archive_pattern
     )
   }
 
@@ -179,10 +156,7 @@ prepare_source <- function(
     target_file = target_file,
     operation = operation,
     year = year,
-    catalog_id = catalog_id,
-    catalog_url = catalog_url,
     download_url = download_url,
-    access_method = access_method,
     archive_file = archive_file,
     archive_exists = file.exists(archive_path),
     target_exists = file.exists(target_path),

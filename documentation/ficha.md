@@ -38,32 +38,25 @@ administrativo común (ver la sección del README anterior).
 - Paquetes de R: dplyr, forcats, ggplot2, ggpointdensity, haven, here,
   lubridate, purrr, readr, scales, stringr, survival, survminer, tibble.
 - `.here` marca la raíz del proyecto para `here::here()`.
-- Pasos manuales: los archivos SPSS del REMD (ver Fuentes de datos).
+- Pasos manuales: ninguno. El script descarga los archivos SPSS del REMD.
 
 ## Fuentes de datos
 
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| Registro Estadístico de Matrimonios y Divorcios (REMD), archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, catálogo ANDA | 2015 a 2023 y 2025 (un par de archivos por año) | Descarga automática desde `anda.inec.gob.ec` (ver la nota sobre el bloqueo) | `code/cleaning/00_download_remd.R` |
-| REMD 2024, archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, BIINEC (catálogo 1134) | 2024 | Manual: BIINEC entrega el archivo en una sesión interactiva | `code/cleaning/00_download_remd.R` (usa el archivo guardado) |
+| Registro Estadístico de Matrimonios y Divorcios (REMD), archivos de matrimonios (EMA) y divorcios (EDV) en formato SPSS | INEC, páginas de cada año en `ecuadorencifras.gob.ec` | 2015 a 2025 (un par de archivos por año) | Descarga automática | `code/cleaning/00_download_remd.R` |
 
-Para el REMD 2024, descarga los archivos desde
-<https://anda.inec.gob.ec/anda5/index.php/catalog/1134> y guárdalos en
-`data/raw/source_archives/` como `edv_2024.zip` (divorcios) y
-`remd_2024_spss.zip` (matrimonios), los nombres que el script espera. Los
-identificadores de catálogo y las rutas de descarga de cada año quedan en
-`documentation/fuentes.csv` y, tras la corrida, en
-`data/intermediate/raw_file_inventory.csv`.
+INEC publica las bases de cada año en su propia página, con un formato de
+archivo distinto: algunos años traen el `.sav` dentro de un segundo zip. El
+script descarga cada archivo a `data/raw/source_archives/`, extrae los
+`.sav` a `data/raw/` con nombres fijos y no vuelve a descargar lo que ya
+está guardado. Las rutas de cada año quedan en `documentation/fuentes.csv`
+y, tras la corrida, en `data/intermediate/raw_file_inventory.csv`.
 
-**Bloqueo de ANDA (2026-11-29).** Desde la red donde se probó la
-reestructuración, `anda.inec.gob.ec` respondió `403 Forbidden` a todas las
-páginas, incluidas las rutas `catalog/<id>/download/<id>` que usa el script.
-Si te pasa lo mismo, descarga a mano desde un navegador cada archivo de
-`documentation/fuentes.csv` y guárdalo en `data/raw/source_archives/` con el
-nombre de la columna `archive_file` de `code/cleaning/00_download_remd.R`
-(por ejemplo `ema_2016.zip`, `edv_2016.zip`, `ema_2015.sav`); el script usa
-los archivos ya guardados y no vuelve a descargarlos. Los datos crudos no se
-versionan, así que sin ellos `MASTER.R` se detiene en el primer paso.
+**Cambio de fuente (2026-12-04).** El análisis se hizo con los mismos
+archivos descargados del catálogo ANDA, que desde noviembre de 2026
+responde `403 Forbidden`. Las bases de `ecuadorencifras.gob.ec` reproducen
+exactamente todas las tablas de `outputs/tables`.
 
 ## Cómo replicar
 
@@ -76,6 +69,8 @@ versionan, así que sin ellos `MASTER.R` se detiene en el primer paso.
 4. `code/analysis/01_descriptive_outputs.R`: resultados descriptivos.
 5. `code/analysis/02_survival_outputs.R`: resultados de supervivencia.
 6. `code/analysis/03_compare_cohorts.R`: comparación de cohortes.
+7. `code/analysis/04_export_observable_json.R`: datos de los cinco
+   gráficos interactivos del sitio.
 
 Al final guarda `outputs/tables/session_info.txt`.
 
@@ -155,7 +150,7 @@ The pipeline verifies the required REMD inputs, prepares an analysis-ready cohor
 
 #### Data Access
 
-The raw files come from the official INEC ANDA and BIINEC catalogs located through EcuDataMCP. This repository does not commit raw `.sav` files by default. The cleaning pipeline downloads and extracts the public archives into `data/raw/`; the 2024 divorce archive is kept locally because BIINEC serves it through an interactive download session.
+The raw files were first located in the INEC ANDA and BIINEC catalogs through EcuDataMCP. Since December 2026 the pipeline downloads the same SPSS files from the INEC statistics pages on `ecuadorencifras.gob.ec`, because ANDA answers 403; they reproduce every table in `outputs/tables`. This repository does not commit raw `.sav` files. The cleaning pipeline downloads and extracts the public archives into `data/raw/`.
 
 #### Repository Map
 

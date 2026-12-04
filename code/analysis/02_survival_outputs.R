@@ -4,7 +4,8 @@
 # Purpose: Export Kaplan-Meier outputs and descriptive group
 #          comparisons for the rebuilt 2020 marriage cohort
 # Inputs:  Final cohort file
-# Outputs: Survival charts and statistical result tables
+# Outputs: Survival charts, statistical result tables and the monthly
+#          Kaplan-Meier curves (tab_km_curves.csv)
 # ============================================================
 
 # 0. Setup ----
@@ -188,6 +189,42 @@ overall_survival <- tibble(
   registered_divorce_estimate = 1 - overall_summary$surv,
   registered_divorce_conf_low = 1 - overall_summary$upper,
   registered_divorce_conf_high = 1 - overall_summary$lower
+)
+
+# The interactive charts on the site redraw the three Kaplan-Meier curves
+# from these values: the cumulative share with a registered divorce, read
+# at the end of each month of follow-up.
+
+km_grid <- seq(0, FOLLOWUP_YEARS, by = 1 / 12)
+overall_curve <- summary(km_overall, times = km_grid, extend = TRUE)
+children_curve <- summary(km_children, times = km_grid, extend = TRUE)
+prior_status_curve <- summary(km_prior_status, times = km_grid, extend = TRUE)
+
+km_curves <- bind_rows(
+  tibble(
+    chart = "overall",
+    group = "Todos los matrimonios",
+    time = overall_curve$time,
+    estimate = 1 - overall_curve$surv,
+    conf_low = 1 - overall_curve$upper,
+    conf_high = 1 - overall_curve$lower
+  ),
+  tibble(
+    chart = "children",
+    group = str_remove(as.character(children_curve$strata), "^[^=]+="),
+    time = children_curve$time,
+    estimate = 1 - children_curve$surv,
+    conf_low = 1 - children_curve$upper,
+    conf_high = 1 - children_curve$lower
+  ),
+  tibble(
+    chart = "prior_status",
+    group = str_remove(as.character(prior_status_curve$strata), "^[^=]+="),
+    time = prior_status_curve$time,
+    estimate = 1 - prior_status_curve$surv,
+    conf_low = 1 - prior_status_curve$upper,
+    conf_high = 1 - prior_status_curve$lower
+  )
 )
 
 overall_five_year <- overall_survival |>
@@ -415,5 +452,6 @@ ggsave(
 write_csv(logrank_table, file.path(path_tables, "tab_logrank_tests.csv"))
 write_csv(five_year_table, file.path(path_tables, "tab_five_year_estimates.csv"))
 write_csv(overall_survival, file.path(path_tables, "tab_overall_survival.csv"))
+write_csv(km_curves, file.path(path_tables, "tab_km_curves.csv"))
 invisible(sessionInfo())
 

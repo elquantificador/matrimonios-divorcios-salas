@@ -1,0 +1,514 @@
+{
+  "id": "matrimonios-2026-grafico2",
+  "kind": "line",
+  "config": {
+    "x": "anios",
+    "y": "porcentaje",
+    "series": "grupo",
+    "x_tip": "momento",
+    "x_ticks": [0, 1, 2, 3, 4, 5],
+    "x_tick_rotate": 0,
+    "x_label": "Años desde la inscripción",
+    "y_label": "Matrimonios con un divorcio registrado",
+    "y_format": "percent_points",
+    "value_format": "percent_points",
+    "y_domain": [0, 6],
+    "y_ticks": [0, 1, 2, 3, 4, 5, 6],
+    "band_low": "bajo",
+    "band_high": "alto",
+    "palette": {
+      "Todos los matrimonios": "#2D6A9F"
+    }
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "anios": 0,
+      "momento": "Inscripción",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0,
+      "bajo": 0,
+      "alto": 0
+    },
+    {
+      "anios": 0.0833,
+      "momento": "1 mes",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.003,
+      "bajo": 0,
+      "alto": 0.008
+    },
+    {
+      "anios": 0.1667,
+      "momento": "2 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.011,
+      "bajo": 0,
+      "alto": 0.023
+    },
+    {
+      "anios": 0.25,
+      "momento": "3 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.023,
+      "bajo": 0.007,
+      "alto": 0.039
+    },
+    {
+      "anios": 0.3333,
+      "momento": "4 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.037,
+      "bajo": 0.017,
+      "alto": 0.057
+    },
+    {
+      "anios": 0.4167,
+      "momento": "5 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.054,
+      "bajo": 0.03,
+      "alto": 0.079
+    },
+    {
+      "anios": 0.5,
+      "momento": "6 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.071,
+      "bajo": 0.043,
+      "alto": 0.099
+    },
+    {
+      "anios": 0.5833,
+      "momento": "7 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.097,
+      "bajo": 0.065,
+      "alto": 0.13
+    },
+    {
+      "anios": 0.6667,
+      "momento": "8 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.16,
+      "bajo": 0.118,
+      "alto": 0.202
+    },
+    {
+      "anios": 0.75,
+      "momento": "9 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.194,
+      "bajo": 0.148,
+      "alto": 0.24
+    },
+    {
+      "anios": 0.8333,
+      "momento": "10 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.246,
+      "bajo": 0.194,
+      "alto": 0.298
+    },
+    {
+      "anios": 0.9167,
+      "momento": "11 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.303,
+      "bajo": 0.245,
+      "alto": 0.361
+    },
+    {
+      "anios": 1,
+      "momento": "1 año",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.366,
+      "bajo": 0.303,
+      "alto": 0.429
+    },
+    {
+      "anios": 1.0833,
+      "momento": "1 año y 1 mes",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.423,
+      "bajo": 0.355,
+      "alto": 0.491
+    },
+    {
+      "anios": 1.1667,
+      "momento": "1 año y 2 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.469,
+      "bajo": 0.397,
+      "alto": 0.54
+    },
+    {
+      "anios": 1.25,
+      "momento": "1 año y 3 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.534,
+      "bajo": 0.458,
+      "alto": 0.611
+    },
+    {
+      "anios": 1.3333,
+      "momento": "1 año y 4 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.58,
+      "bajo": 0.501,
+      "alto": 0.66
+    },
+    {
+      "anios": 1.4167,
+      "momento": "1 año y 5 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.652,
+      "bajo": 0.567,
+      "alto": 0.736
+    },
+    {
+      "anios": 1.5,
+      "momento": "1 año y 6 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.737,
+      "bajo": 0.648,
+      "alto": 0.827
+    },
+    {
+      "anios": 1.5833,
+      "momento": "1 año y 7 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.846,
+      "bajo": 0.75,
+      "alto": 0.942
+    },
+    {
+      "anios": 1.6667,
+      "momento": "1 año y 8 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.917,
+      "bajo": 0.817,
+      "alto": 1.017
+    },
+    {
+      "anios": 1.75,
+      "momento": "1 año y 9 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 0.992,
+      "bajo": 0.888,
+      "alto": 1.095
+    },
+    {
+      "anios": 1.8333,
+      "momento": "1 año y 10 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.08,
+      "bajo": 0.972,
+      "alto": 1.189
+    },
+    {
+      "anios": 1.9167,
+      "momento": "1 año y 11 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.163,
+      "bajo": 1.051,
+      "alto": 1.275
+    },
+    {
+      "anios": 2,
+      "momento": "2 años",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.255,
+      "bajo": 1.138,
+      "alto": 1.371
+    },
+    {
+      "anios": 2.0833,
+      "momento": "2 años y 1 mes",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.34,
+      "bajo": 1.22,
+      "alto": 1.461
+    },
+    {
+      "anios": 2.1667,
+      "momento": "2 años y 2 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.423,
+      "bajo": 1.299,
+      "alto": 1.547
+    },
+    {
+      "anios": 2.25,
+      "momento": "2 años y 3 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.518,
+      "bajo": 1.389,
+      "alto": 1.646
+    },
+    {
+      "anios": 2.3333,
+      "momento": "2 años y 4 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.623,
+      "bajo": 1.491,
+      "alto": 1.756
+    },
+    {
+      "anios": 2.4167,
+      "momento": "2 años y 5 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.72,
+      "bajo": 1.584,
+      "alto": 1.857
+    },
+    {
+      "anios": 2.5,
+      "momento": "2 años y 6 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.803,
+      "bajo": 1.664,
+      "alto": 1.943
+    },
+    {
+      "anios": 2.5833,
+      "momento": "2 años y 7 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 1.892,
+      "bajo": 1.749,
+      "alto": 2.035
+    },
+    {
+      "anios": 2.6667,
+      "momento": "2 años y 8 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.012,
+      "bajo": 1.865,
+      "alto": 2.159
+    },
+    {
+      "anios": 2.75,
+      "momento": "2 años y 9 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.101,
+      "bajo": 1.95,
+      "alto": 2.251
+    },
+    {
+      "anios": 2.8333,
+      "momento": "2 años y 10 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.183,
+      "bajo": 2.03,
+      "alto": 2.336
+    },
+    {
+      "anios": 2.9167,
+      "momento": "2 años y 11 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.306,
+      "bajo": 2.149,
+      "alto": 2.464
+    },
+    {
+      "anios": 3,
+      "momento": "3 años",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.389,
+      "bajo": 2.229,
+      "alto": 2.549
+    },
+    {
+      "anios": 3.0833,
+      "momento": "3 años y 1 mes",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.486,
+      "bajo": 2.323,
+      "alto": 2.649
+    },
+    {
+      "anios": 3.1667,
+      "momento": "3 años y 2 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.561,
+      "bajo": 2.395,
+      "alto": 2.726
+    },
+    {
+      "anios": 3.25,
+      "momento": "3 años y 3 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.652,
+      "bajo": 2.484,
+      "alto": 2.82
+    },
+    {
+      "anios": 3.3333,
+      "momento": "3 años y 4 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.729,
+      "bajo": 2.558,
+      "alto": 2.9
+    },
+    {
+      "anios": 3.4167,
+      "momento": "3 años y 5 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.847,
+      "bajo": 2.672,
+      "alto": 3.021
+    },
+    {
+      "anios": 3.5,
+      "momento": "3 años y 6 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 2.924,
+      "bajo": 2.747,
+      "alto": 3.1
+    },
+    {
+      "anios": 3.5833,
+      "momento": "3 años y 7 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.029,
+      "bajo": 2.85,
+      "alto": 3.209
+    },
+    {
+      "anios": 3.6667,
+      "momento": "3 años y 8 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.112,
+      "bajo": 2.93,
+      "alto": 3.294
+    },
+    {
+      "anios": 3.75,
+      "momento": "3 años y 9 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.215,
+      "bajo": 3.03,
+      "alto": 3.4
+    },
+    {
+      "anios": 3.8333,
+      "momento": "3 años y 10 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.335,
+      "bajo": 3.147,
+      "alto": 3.523
+    },
+    {
+      "anios": 3.9167,
+      "momento": "3 años y 11 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.435,
+      "bajo": 3.244,
+      "alto": 3.626
+    },
+    {
+      "anios": 4,
+      "momento": "4 años",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.558,
+      "bajo": 3.364,
+      "alto": 3.752
+    },
+    {
+      "anios": 4.0833,
+      "momento": "4 años y 1 mes",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.652,
+      "bajo": 3.456,
+      "alto": 3.849
+    },
+    {
+      "anios": 4.1667,
+      "momento": "4 años y 2 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.755,
+      "bajo": 3.556,
+      "alto": 3.954
+    },
+    {
+      "anios": 4.25,
+      "momento": "4 años y 3 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.878,
+      "bajo": 3.676,
+      "alto": 4.08
+    },
+    {
+      "anios": 4.3333,
+      "momento": "4 años y 4 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 3.987,
+      "bajo": 3.782,
+      "alto": 4.192
+    },
+    {
+      "anios": 4.4167,
+      "momento": "4 años y 5 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 4.078,
+      "bajo": 3.871,
+      "alto": 4.285
+    },
+    {
+      "anios": 4.5,
+      "momento": "4 años y 6 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 4.21,
+      "bajo": 3.999,
+      "alto": 4.42
+    },
+    {
+      "anios": 4.5833,
+      "momento": "4 años y 7 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 4.338,
+      "bajo": 4.125,
+      "alto": 4.552
+    },
+    {
+      "anios": 4.6667,
+      "momento": "4 años y 8 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 4.421,
+      "bajo": 4.206,
+      "alto": 4.636
+    },
+    {
+      "anios": 4.75,
+      "momento": "4 años y 9 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 4.547,
+      "bajo": 4.328,
+      "alto": 4.765
+    },
+    {
+      "anios": 4.8333,
+      "momento": "4 años y 10 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 4.667,
+      "bajo": 4.446,
+      "alto": 4.888
+    },
+    {
+      "anios": 4.9167,
+      "momento": "4 años y 11 meses",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 4.77,
+      "bajo": 4.546,
+      "alto": 4.993
+    },
+    {
+      "anios": 5,
+      "momento": "5 años",
+      "grupo": "Todos los matrimonios",
+      "porcentaje": 4.899,
+      "bajo": 4.672,
+      "alto": 5.124
+    }
+  ]
+}
