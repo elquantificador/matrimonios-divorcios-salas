@@ -14,7 +14,7 @@ tags:
 - INEC
 - REMD
 description: Christian Salas sigue durante cinco años 34.990 matrimonios inscritos en Ecuador en 2020 y analiza cuáles aparecen después en el registro de divorcios.
-doc_id: QNT-17A6-5848-E6B8
+doc_id: QNT-E732-8DC4-8B7B
 edition: Julio-Diciembre 2026
 ---
 
@@ -134,4 +134,4 @@ Cinco años no cuentan toda la historia de un matrimonio, pero sí permiten resp
 
 *Este artículo utiliza los registros REMD del INEC de 2015 a 2025 para la comparación descriptiva y sigue los matrimonios inscritos en 2020 durante los cinco años posteriores. El código, las tablas y los gráficos utilizados en el análisis están disponibles en [GitHub](https://github.com/elquantificador/matrimonios-divorcios-salas). Las ediciones consultadas están disponibles en los catálogos del INEC: [2015](https://anda.inec.gob.ec/anda5/index.php/catalog/572), [2016](https://anda.inec.gob.ec/anda5/index.php/catalog/596), [2017](https://anda.inec.gob.ec/anda5/index.php/catalog/651), [2018](https://anda.inec.gob.ec/anda5/index.php/catalog/739), [2019](https://anda.inec.gob.ec/anda5/index.php/catalog/815), [2020](https://anda.inec.gob.ec/anda5/index.php/catalog/892), [2021](https://anda.inec.gob.ec/anda5/index.php/catalog/923), [2022](https://anda.inec.gob.ec/anda5/index.php/catalog/972), [2023](https://anda.inec.gob.ec/anda5/index.php/catalog/1038), [2024](https://anda.inec.gob.ec/anda5/index.php/catalog/1134) y [2025](https://anda.inec.gob.ec/anda5/index.php/catalog/1315).*
 
-Nota: [EcuDataMCP](https://elquantificador.org/meta/ecudatamcp-datos-publicos-ecuador/) ayudó a localizar las fuentes públicas usadas en este análisis. La nota explica su papel y los pasos analíticos que se documentan en el repositorio.
+Nota: [EcuDataMCP](https://elquantificador.org/post/tecnologia/ecudatamcp-datos-publicos-ecuador/) ayudó a localizar las fuentes públicas usadas en este análisis. La nota explica su papel y los pasos analíticos que se documentan en el repositorio.
